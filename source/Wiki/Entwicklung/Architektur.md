@@ -8,7 +8,7 @@
 
 ![Systemarchitecture(rough)](../../Images/systemarchitecture_rough.png)
 
-### Erkl�rung
+### Erklärung
 
 
 **Physischer Aufbau**
@@ -61,6 +61,6 @@ Der geplante Ablauf unterscheidet mehrere Use-Cases
 
 ![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png)
 
-### Erkl�rung
+### Erklärung
 
 *Comming soon...*
