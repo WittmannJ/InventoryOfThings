@@ -59,7 +59,7 @@ Der geplante Ablauf unterscheidet mehrere Use-Cases
 
 ### Bild
 
-![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png =800x)
+![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png =1000x)
 
 ### Erklärung
 
