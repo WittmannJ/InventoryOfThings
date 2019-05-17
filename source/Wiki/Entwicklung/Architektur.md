@@ -6,7 +6,7 @@
 
 ### Bild
 
-![Systemarchitecture(rough)](../../Images/systemarchitecture_rough.png)
+![Systemarchitecture(rough)](../../Images/systemarchitecture_rough.png =800x)
 
 ### Erklärung
 
@@ -59,7 +59,7 @@ Der geplante Ablauf unterscheidet mehrere Use-Cases
 
 ### Bild
 
-![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png)
+![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png =800x)
 
 ### Erklärung
 
