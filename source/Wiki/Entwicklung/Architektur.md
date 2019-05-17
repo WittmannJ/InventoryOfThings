@@ -22,8 +22,8 @@ Diese Station besteht aus folgenden Komponenten:
 * Maus
 * QR-Code Drucker
 
-Z�hlt nicht direkt zu den Komponenten, ist jedoch trotzdem ein wichtiger Bestandteil:
-* sechs Aufbewahrungsschr�nke f�r die "Items"
+Zählt nicht direkt zu den Komponenten, ist jedoch trotzdem ein wichtiger Bestandteil:
+* sechs Aufbewahrungsschränke f�r die "Items"
 * sinnvolle Unterteilung dieser Schr�nke mittels Beschriftungen z.B. f�r die verschiedenen Etagen eines Schranks
 * ggf. normierte Boxen zur Aufbewahrung der "Items" innerhalb der Schr�nke z.B. Gro�e, mittlere und kleine Boxen
 
