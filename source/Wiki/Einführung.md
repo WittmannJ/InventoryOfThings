@@ -11,3 +11,9 @@
 * Product Owner
 	* Prof. Dr. Khelil
 	* Tobias Piller
+
+
+Coming soon...
+- Beschreibung des Projekts
+- Beschreibung der Ziele
+- Beschreibung des Nutzens
