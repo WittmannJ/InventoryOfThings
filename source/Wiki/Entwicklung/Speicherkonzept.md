@@ -5,8 +5,8 @@ Es muss noch in Absprache mit den PO's entschieden werden, welches Modell besser
 
 ## 1. Option
 
-![1. Option](../../Images/Klassendiagramm_Container.png)
+![1. Option](../../Images/Klassendiagramm_Container.png =500x)
 
 ## 2. Option
 
-![2. Option](../../Images/Klassendiagramm_Container_WithConcreteChildren.png)
+![2. Option](../../Images/Klassendiagramm_Container_WithConcreteChildren.png =800x)
