@@ -3,6 +3,6 @@
   
 
 Verwendete Technologien:
-* ASP.NET Core 2.1 (2.1.604)
+* Dotnet Core 2.1 (2.1.604)
 * Sqlite/ SqlServer
 * Razor Pages
