@@ -2,6 +2,10 @@
 
 ##Idea 1
 Jeder Nutzer des IoT-Labs bekommt eine NCF/ RFID-Karte welche zum Ausleihen von Devices verwendet werden kann.
+Vorteile:
+* Kein Passwörter müssen gespeichert werden
+* Ausgeliehene Items können eindeutig dem Besitzer einer RFID-Karte zugeordnet werden
+* Kontrolle wer Ausleihen darf (muss eine Karte haben)
 
 ##Idea 2
 Es gibt lediglich zwei Benutzerrollen:
