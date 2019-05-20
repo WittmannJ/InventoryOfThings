@@ -15,4 +15,5 @@ Notwendige Schritte:
 5. cd source
 6. cd Code
 7. cd inventoryofthings
-8. open "InventoryOfThings.sln" with visual studio 2019
+8. öffne "InventoryOfThings.sln" mit visual studio 2019
+9. Drücke Strg+F5 um die App zu starten
