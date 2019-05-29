@@ -3,8 +3,8 @@
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
-      "applicationUrl": "http://localhost:61183",
-      "sslPort": 44341
+      "applicationUrl": "http://localhost:14759",
+      "sslPort": 44303
     }
   },
   "profiles": {
@@ -27,9 +27,9 @@
       "commandName": "Docker",
       "launchBrowser": true,
       "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
-      "httpPort": 61184,
+      "httpPort": 14760,
       "useSSL": true,
-      "sslPort": 44342
+      "sslPort": 44304
     }
   }
 }
