@@ -36,9 +36,9 @@ namespace InventoryOfThings
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
             services.AddProgressiveWebApp(new PwaOptions
             {
+                Strategy = ServiceWorkerStrategy.Minimal,
                 RegisterServiceWorker = false,
-                RegisterWebmanifest = false,
-                OfflineRoute = "offline"
+                RegisterWebmanifest = false
             });
         }
 
