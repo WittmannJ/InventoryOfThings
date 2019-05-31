@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WebEssentials.AspNetCore.Pwa;
 
 namespace InventoryOfThings
 {
@@ -33,6 +34,12 @@ namespace InventoryOfThings
 
 
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+            services.AddProgressiveWebApp(new PwaOptions
+            {
+                RegisterServiceWorker = false,
+                RegisterWebmanifest = false,
+                OfflineRoute = "offline"
+            });
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
