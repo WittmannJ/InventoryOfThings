@@ -1,0 +1,19 @@
+{
+  "name": "Inventory of Things",
+  "short_name": "IoT",
+  "description": "Demo PWA application in ASP.NET Core.",
+  "icons": [
+    {
+      "src": "/images/icons/logo192.jpg",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "images/icons/logo512.jpg",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "display": "standalone",
+  "start_url": "/"
+}
