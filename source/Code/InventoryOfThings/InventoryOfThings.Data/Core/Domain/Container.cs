@@ -10,6 +10,8 @@ namespace InventoryOfThings.Data.Core.Domain
         
         // lol
         public List<Component> Children { get; set; }
+
+        public string test { get; set; }
         #endregion
     }
 }
