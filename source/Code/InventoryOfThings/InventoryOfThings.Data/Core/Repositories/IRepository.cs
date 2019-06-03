@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Text;
+
+namespace InventoryOfThings.Data.Core.Repositories
+{
+    public interface IRepository<TEntity> where TEntity : class
+    {
+        TEntity Get(Guid id);
+
+        IEnumerable<TEntity> GetAll();
+
+        TEntity FindOne(Expression<Func<TEntity, bool>> predicate);
+
+        void Add(TEntity entity);
+
+        void AddRange(IEnumerable<TEntity> entities);
+
+        void Remove(TEntity entity);
+
+        void RemoveRange(IEnumerable<TEntity> entities);
+
+        void Edit(TEntity entity);
+
+        void Attach(TEntity entity);
+
+        bool HasChanges();
+    }
+}
