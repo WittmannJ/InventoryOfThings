@@ -9,55 +9,33 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 {
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
     {
+        //TODO: Inject Context => IDatabaseContext
         protected Repository(InventoryOfThingsContext context)
         {
             this.Context = context;
         }
 
+        //TODO: Inject Context => IDatabaseContext
         protected InventoryOfThingsContext Context { get; set; }
 
-
-        //TODO: Implement given functions from the interface
-        //TODO: Test this functions. I have used "this.Context.Set<TEntity>.Add(entity);
         public void Add(TEntity entity) => this.Context.Set<TEntity>().Add(entity);
 
-        public void AddRange(IEnumerable<TEntity> entities)
-        {
-            this.Context.AddRange(entities);
-        }
+        public void AddRange(IEnumerable<TEntity> entities) => this.Context.Set<TEntity>().AddRange(entities);
 
-        public void Attach(TEntity entity)
-        {
-            throw new NotImplementedException();
-        }
+        public void Attach(TEntity entity) => this.Context.Set<TEntity>().Attach(entity);
 
-        public void Edit(TEntity entity)
-        {
-            throw new NotImplementedException();
-        }
+        public void Edit(TEntity entity) => this.Context.Entry(entity).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
 
-        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate)
-        {
-            throw new NotImplementedException();
-        }
+        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate) => (TEntity)this.Context.Set<TEntity>().Where(predicate);
 
         public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
 
         public IEnumerable<TEntity> GetAll() => this.Context.Set<TEntity>().ToList();
 
-        public bool HasChanges()
-        {
-            throw new NotImplementedException();
-        }
+        public bool HasChanges() => this.Context.ChangeTracker.HasChanges();
 
-        public void Remove(TEntity entity)
-        {
-            throw new NotImplementedException();
-        }
+        public void Remove(TEntity entity) => this.Context.Set<TEntity>().Remove(entity);
 
-        public void RemoveRange(IEnumerable<TEntity> entities)
-        {
-            throw new NotImplementedException();
-        }
+        public void RemoveRange(IEnumerable<TEntity> entities) => this.Context.Set<TEntity>().RemoveRange(entities);
     }
 }
