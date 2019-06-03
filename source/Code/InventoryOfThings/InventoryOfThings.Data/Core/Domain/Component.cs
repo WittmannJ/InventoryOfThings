@@ -17,8 +17,16 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public Guid? QR { get; set; }
 
-        // TODO: Container als Parent, da Produkt kein Parent sein kann
-        //public Component? Parent { get; set; }
+        public Component Parent { get; set; }
+
+        //[Display(AutoGenerateField = false)]
+        public string DiscriminatorValue
+        {
+            get
+            {
+                return this.GetType().Name.Split('_')[0];
+            }
+        }
         #endregion
     }
 }
