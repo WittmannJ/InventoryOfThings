@@ -8,6 +8,7 @@ namespace InventoryOfThings.Data.Core.Domain
     {
         #region Properties
         
+        // lol
         public List<Component> Children { get; set; }
         #endregion
     }
