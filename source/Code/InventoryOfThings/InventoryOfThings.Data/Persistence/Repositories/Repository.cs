@@ -26,7 +26,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public void Edit(TEntity entity) => this.Context.Entry(entity).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
 
-        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate) => (TEntity)this.Context.Set<TEntity>().Where(predicate);
+        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate)
+        {
+            return (TEntity)Context.Set<TEntity>().Where(predicate).FirstOrDefault();
+        }
 
         public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
 

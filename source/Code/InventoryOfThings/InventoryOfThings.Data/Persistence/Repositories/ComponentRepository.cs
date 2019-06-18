@@ -13,6 +13,6 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         {
         }
 
-        //TODO: Add logic for declared functions in IComponentRepository
+       //TODO: Add logic for declared functions in IComponentRepository
     }
 }

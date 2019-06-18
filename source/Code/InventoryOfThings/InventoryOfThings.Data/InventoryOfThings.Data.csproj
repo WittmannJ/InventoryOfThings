@@ -5,7 +5,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="2.2.4" />
+    <Compile Remove="Migrations\20190617155438_InitialTest.cs" />
+    <Compile Remove="Migrations\20190617155438_InitialTest.Designer.cs" />
+    <Compile Remove="Migrations\20190617160637_InitialTest.cs" />
+    <Compile Remove="Migrations\20190617160637_InitialTest.Designer.cs" />
+    <Compile Remove="Migrations\20190617163104_Initial.cs" />
+    <Compile Remove="Migrations\20190617163104_Initial.Designer.cs" />
+    <Compile Remove="Migrations\20190618070246_InitialDBSetup.cs" />
+    <Compile Remove="Migrations\20190618070246_InitialDBSetup.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="2.1.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="2.1.11" />
   </ItemGroup>
 
 </Project>

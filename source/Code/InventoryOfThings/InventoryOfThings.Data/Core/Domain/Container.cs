@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿//using System;
+//using System.Collections.Generic;
+//using System.Text;
 
-namespace InventoryOfThings.Data.Core.Domain
-{
-    public class Container : Component
-    {
-        #region Properties
-        public List<Component> Children { get; set; }
-        #endregion
-    }
-}
+//namespace InventoryOfThings.Data.Core.Domain
+//{
+//    public class Container : Component
+//    {
+//        #region Properties
+//        public virtual ICollection<Component> Children { get; set; }
+//        #endregion
+//    }
+//}

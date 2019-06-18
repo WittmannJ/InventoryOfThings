@@ -9,6 +9,7 @@ namespace InventoryOfThings.Data.Persistence.EntityConfig
 {
     public class ComponentConfiguration : IEntityTypeConfiguration<Component>
     {
+        // TODO: delete if unecessary - test before
         //out of date
         //public ComponentConfiguration(EntityTypeBuilder<Component> entity)
         //{
