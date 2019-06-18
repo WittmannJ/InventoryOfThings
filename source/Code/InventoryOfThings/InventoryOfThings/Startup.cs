@@ -30,11 +30,11 @@ namespace InventoryOfThings
                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true);
 
 
-            using (var db = new InventoryOfThingsContext())
-            {
-                db.Database.EnsureCreated();
-                db.Database.Migrate();
-            }
+            //using (var db = new InventoryOfThingsContext())
+            //{
+            //    db.Database.EnsureCreated();
+            //    db.Database.Migrate();
+            //}
 
         }
 
