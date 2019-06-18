@@ -22,14 +22,6 @@ namespace InventoryOfThings
 {
     public class Startup
     {
-        // TODO: Delete if unecessary - test before
-        //OLD
-        //public Startup(IConfiguration configuration)
-        //{
-        //    Configuration = configuration;
-        //}
-        //public IConfiguration Configuration { get; }
-
         public Startup(IHostingEnvironment env)
         {
             // Set up configuration sources.
@@ -38,11 +30,11 @@ namespace InventoryOfThings
                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true);
 
 
-            using (var db = new InventoryOfThingsContext())
-            {
-                db.Database.EnsureCreated();
-                db.Database.Migrate();
-            }
+            //using (var db = new InventoryOfThingsContext())
+            //{
+            //    db.Database.EnsureCreated();
+            //    db.Database.Migrate();
+            //}
 
         }
 
@@ -56,23 +48,13 @@ namespace InventoryOfThings
                 options.MinimumSameSitePolicy = SameSiteMode.None;
             });
 
-            //// TODO: Checken, ob das erforderlich ist, der Context wird bereits im UoW definiert und weiter an die Reposweitergereicht
-            //// Add DbContext and Sqlite connectionstring
-            //services.AddDbContextPool<InventoryOfThingsContext>(options =>
-            //{
-            //    options.UseSqlite(new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = "InventoryOfThings.db" }.ToString()));
-            //});
-
-            // TODO: Maybe inject more classes
+            // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IComponentRepository, ComponentRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
 
-            // TODO: Inject needed classes (e.g. services.AddScoped<IRestaurantData, SqlRestaurantData>();)
-
-            // TODO: Delete if unecessary - test before
-            // Add framework services.
+            // Add framework services. -  already done in InventoryOfThingsContext
             //services.AddMvc();
             //services.AddEntityFrameworkSqlite()
             //.AddDbContext<InventoryOfThingsContext>();

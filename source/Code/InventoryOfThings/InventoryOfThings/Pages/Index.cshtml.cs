@@ -37,7 +37,7 @@ namespace InventoryOfThings.Pages
             //uow.Dispose();
 
 
-            /// Get object by QR-Code
+            /// Get object by QR - Code
             //var test = uow.Products.FindOne(b => b.QR == "123456");
             /// Dispose
             //uow.Dispose();

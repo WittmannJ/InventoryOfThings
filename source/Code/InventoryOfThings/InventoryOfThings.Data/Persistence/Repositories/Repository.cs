@@ -9,13 +9,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 {
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
     {
-        //TODO: Inject Context => IDatabaseContext
         protected Repository(InventoryOfThingsContext context)
         {
             this.Context = context;
         }
 
-        //TODO: Inject Context => IDatabaseContext
         protected InventoryOfThingsContext Context { get; set; }
 
         public void Add(TEntity entity) => this.Context.Set<TEntity>().Add(entity);

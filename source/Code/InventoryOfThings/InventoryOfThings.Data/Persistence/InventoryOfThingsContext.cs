@@ -13,10 +13,6 @@ namespace InventoryOfThings.Data.Persistence
         #region Tables
         public DbSet<Component> Components { get; set; }
         public DbSet<Product> Products { get; set; }
-
-        // First approach for the inherited classes
-        //public DbSet<Container> Containers { get; set; }
-        //public DbSet<Product> Products { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -32,20 +28,9 @@ namespace InventoryOfThings.Data.Persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new ComponentConfiguration());
-
-            // Second approach to add the inherited classes
-            //modelBuilder.Entity<Component>()
-            //   //.HasOne(c => c.Parent)
-            //   //.WithOne()
-            //   /* .IsRequired(false)*/;
+            modelBuilder.ApplyConfiguration(new ProductConfiguration());
 
             modelBuilder.Entity<Component>();
-
-            //modelBuilder.Entity<Container>()
-                //.HasMany(c => c.Children)
-                //.WithOne()
-                /*.IsRequired(false)*/;
-
 
             // Fill the database
             modelBuilder.Entity<Product>().HasData(
