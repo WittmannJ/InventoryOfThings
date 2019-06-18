@@ -28,7 +28,7 @@
         <nav class="navbar navbar-expand-xl navbar-dark bg-dark">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">
-                    <img src="~/images/landshut_logo.jpg" width="50" height="50" class="d-inline-block align-top" alt=""/>
+                    <img src="~/images/landshut_logo.jpg" width="50" height="50" class="d-inline-block align-top" alt="" />
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -70,11 +70,11 @@
 
 
                     </ul>
-                        <form class="form-inline my-2 my-lg-0">
-                            <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search" />
-                            <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
-                        </form>
-                    
+                    <form class="form-inline my-2 my-lg-0">
+                        <input class="form-control mr-sm-2" id="scannerInput" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-primary my-2 my-sm-0" type="submit">Search</button>
+                    </form>
+
                 </div>
             </div>
         </nav>
@@ -111,6 +111,36 @@
         </script>
     </environment>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/jquery.scannerdetection.js"></script>
+    @*<script>
+        $(document).scannerDetection({
+
+            //https://github.com/kabachello/jQuery-Scanner-Detection
+
+            timeBeforeScanTest: 200, // wait for the next character for upto 200ms
+            avgTimeByChar: 40, // it's not a barcode if a character takes longer than 100ms
+            preventDefault: true,
+
+            endChar: [13],
+            onComplete: function (barcode, qty) {
+                validScan = true;
+
+
+                //$('#scannerInput').val(barcode);
+                alert(barcode);
+
+            } // main callback function	,
+            ,
+            onError: function (string, qty) {
+
+                $('#userInput').val($('#userInput').val() + string);
+
+
+            }
+
+
+        });
+    </script>*@
 
     @RenderSection("Scripts", required: false)
 </body>
