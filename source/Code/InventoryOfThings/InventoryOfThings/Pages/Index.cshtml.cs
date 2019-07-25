@@ -17,24 +17,24 @@ namespace InventoryOfThings.Pages
         {
             /// Show-case for adding a object to database
             /// Create object
-            //var p = new Product()
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Amount = 1,
-            //    Description = "long description123",
-            //    IsAvailable = true,
-            //    IsWorking = true,
-            //    Name = "RaspberryPi",
-            //    Parent = null,
-            //    ShortDescription = "short descriptio123n",
-            //    QR = "123456"
-            //};
+            var p = new Product()
+            {
+                Id = Guid.NewGuid(),
+                Amount = 1,
+                Description = "andi stinkt!",
+                IsAvailable = true,
+                IsWorking = true,
+                Name = "RaspberryPi",
+                Parent = null,
+                ShortDescription = "short descriptio123n",
+                QR = "123456"
+            };
             /// Add to context
-            //uow.Products.Add(p);
+            uow.Products.Add(p);
             /// Confirm
-            //uow.Complete();
+            uow.Complete();
             /// Dispose
-            //uow.Dispose();
+            uow.Dispose();
 
 
             /// Get object by QR - Code
