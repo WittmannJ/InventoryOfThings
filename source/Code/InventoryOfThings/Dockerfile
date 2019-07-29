@@ -2,13 +2,13 @@ FROM microsoft/dotnet:2.1-sdk AS build
 WORKDIR /app
 
 # copy csproj and restore as distinct layers
-COPY ../*.sln .
-COPY ../InventoryOfThings/*.csproj ./InventoryOfThings/
-COPY ../InventoryOfThings.Core/*.csproj ./InventoryOfThings.Core/
-COPY ../InventoryOfThings.Data/*.csproj ./InventoryOfThings.Data/
+COPY *.sln .
+COPY InventoryOfThings/*.csproj ./InventoryOfThings/
+COPY InventoryOfThings.Core/*.csproj ./InventoryOfThings.Core/
+COPY InventoryOfThings.Data/*.csproj ./InventoryOfThings.Data/
 RUN dotnet restore
 
-COPY .. .
+COPY . .
 WORKDIR /app/InventoryOfThings
 RUN dotnet build
 
