@@ -11,3 +11,4 @@
 | docker container prune | löscht alle gestoppten Container -> sollte man regelmäßig machen |
 | docker image prune | Remove unused images |
 | dokcer image prune -a | Remove all unused images, not just dangling ones **Anmerkung:** Besonders dieser Befehl sollte man an einem Entwicklungs-PC des Öfteren durchführen... es sammeln sich so schnell viele und vor allem große Images|
+| sudo docker run --name inventoryofthingscontainer -d -p 8080:80 --restart unless-stopped inventoryofthings:latest
