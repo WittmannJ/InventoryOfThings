@@ -32,11 +32,11 @@ namespace InventoryOfThings
                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true);
 
 
-            //using (var db = new InventoryOfThingsContext())
-            //{
+            // using (var db = new InventoryOfThingsContext())
+            // {
             //    db.Database.EnsureCreated();
             //    db.Database.Migrate();
-            //}
+            // }
 
         }
 
@@ -58,8 +58,8 @@ namespace InventoryOfThings
 
             // Add framework services. -  already done in InventoryOfThingsContext
             //services.AddMvc();
-            //services.AddEntityFrameworkSqlite()
-            //.AddDbContext<InventoryOfThingsContext>();
+            services.AddEntityFrameworkSqlite()
+            .AddDbContext<InventoryOfThingsContext>();
 
             
             services.AddMvc(
