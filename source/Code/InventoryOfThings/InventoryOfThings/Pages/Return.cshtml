@@ -30,6 +30,16 @@
 <button type="button" class="btn btn-primary" onclick="returnProducts()">Zurückgeben</button>
 <button type="button" class="btn btn-danger" onclick="abort()">Abbrechen</button>
 
+<div>
+    To simulate a Scan-Event please enter the following code in the "console"-Tab of the respective development-tools (press F12) of your browser
+    <code>
+        $(document).scannerDetection('21a3a668-aafb-4967-8b31-1f796df32190');
+    </code>
+    <br>
+    if the guid inside "scannerDetection" does not work, then use a Guid from the "Bestand" page, any guid will do!
+    ==> a Demo-button which makes this whole process easier will eventually be implemented in the future!
+</div>
+
 @section Scripts {
 <script>
 

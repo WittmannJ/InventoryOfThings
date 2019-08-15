@@ -6,9 +6,16 @@
 
 <h2>Inventory</h2>
 
+<p>
+    <a asp-page="Index">Create New</a>
+</p>
+
 <table class="table table-striped">
     <thead>
         <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].Id)
+            </th>
             <th>
                 @Html.DisplayNameFor(model => model.Products[0].Name)
             </th>
@@ -24,7 +31,7 @@
             <th>
                 @Html.DisplayNameFor(model => model.Products[0].Amount)
             </th>
-            <th>
+            @*<th>
                 Aktionen
             </th>
             <th>
@@ -32,13 +39,16 @@
             </th>
             <th>
                 Kategorie
-            </th>
+            </th>*@
         </tr>
     </thead>
     <tbody>
         @foreach  (var product in Model.Products)
         {
         <tr>
+            <td>
+                @Html.DisplayFor(modelItem => product.Id)
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => product.Name)
             </td>
@@ -54,11 +64,11 @@
             <td>
                 @Html.DisplayFor(modelItem => product.Amount)
             </td>
-            <td>
+            @*<td>
                 <a>Edit</a> |
                 <a>Details</a> |
                 <a>Delete</a> |
-            </td>
+            </td>*@
         </tr>
         }
     </tbody>
