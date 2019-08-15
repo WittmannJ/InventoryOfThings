@@ -58,8 +58,8 @@ namespace InventoryOfThings
 
             // Add framework services. -  already done in InventoryOfThingsContext
             //services.AddMvc();
-            //services.AddEntityFrameworkSqlite()
-            //.AddDbContext<InventoryOfThingsContext>();
+            services.AddEntityFrameworkSqlite()
+            .AddDbContext<InventoryOfThingsContext>();
 
             
             services.AddMvc(

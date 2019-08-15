@@ -14,6 +14,9 @@ namespace InventoryOfThings.Data.Core.Domain
         public int? Amount { get; set; }
 
         public string Picture { get; set; }
+
+        //This property should include information about potential dangers of the respective device e.g. soldering tools, etc.
+        //public string SpecialInstructions { get; set; }
         #endregion
     }
 }
