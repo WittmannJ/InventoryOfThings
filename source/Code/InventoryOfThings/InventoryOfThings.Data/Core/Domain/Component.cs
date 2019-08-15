@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace InventoryOfThings.Data.Core.Domain
@@ -7,6 +8,7 @@ namespace InventoryOfThings.Data.Core.Domain
     public class Component
     {
         #region Properties
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public Guid Id { get; set; }
 
         public string Name { get; set; }
@@ -15,11 +17,14 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public string ShortDescription { get; set; }
 
-        public Guid? QR { get; set; }
+        //public Guid? QR { get; set; }
+        // Für Testzwecke wird ein String als QR-Code verwendet. Im produktiv Betrieb brauchen wir eine GUID.
+        public string QR { get; set; }
 
-        public Component Parent { get; set; }
+        public virtual Component Parent { get; set; }
 
-        //[Display(AutoGenerateField = false)]
+        public Guid? ParentId { get; set; }
+
         public string DiscriminatorValue
         {
             get

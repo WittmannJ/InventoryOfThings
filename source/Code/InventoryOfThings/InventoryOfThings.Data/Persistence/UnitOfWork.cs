@@ -18,9 +18,13 @@ namespace InventoryOfThings.Data.Persistence
             this.context = context;
 
             Components = new ComponentRepository(this.context);
+            Products = new ProductRepository(this.context);
         }
 
+        #region Repository for each table
         public IComponentRepository Components { get; private set; }
+        public IProductRepository Products { get; private set; }
+        #endregion
 
         #region Methods
         /// <summary>

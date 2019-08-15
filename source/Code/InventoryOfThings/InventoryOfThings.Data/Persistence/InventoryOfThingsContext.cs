@@ -1,5 +1,6 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Persistence.EntityConfig;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -11,18 +12,53 @@ namespace InventoryOfThings.Data.Persistence
     {
         #region Tables
         public DbSet<Component> Components { get; set; }
+        public DbSet<Product> Products { get; set; }
         #endregion
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "TEST.db" };
+            var connectionString = connectionStringBuilder.ToString();
+            var connection = new SqliteConnection(connectionString);
+
+            optionsBuilder.UseSqlite(connection);
+        }
 
         #region Configurations
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new ComponentConfiguration());
+            modelBuilder.ApplyConfiguration(new ProductConfiguration());
 
-            //out of date
-            //modelBuilder.ApplyConfiguration.Add(new ComponentConfiguration());
-            //TODO: Check how to add Model Configurations with EF-Core
-            //TODO: Database.setInitializer<CuveeContext>(null) => Was macht das genau und wie übersetze ich das ins EF-Core
-            //TODO: base.OnModelCreating(modelBuilder) => Was macht das genau und wie übersetze ich das in EF-Core
+            modelBuilder.Entity<Component>();
+
+            // Fill the database
+            modelBuilder.Entity<Product>().HasData(
+                new Product()
+                {
+                    Id = Guid.NewGuid(),
+                    Amount = 1,
+                    Description = "long description",
+                    IsAvailable = true,
+                    IsWorking = true,
+                    Name = "RaspberryPi",
+                    Parent = null,
+                    ShortDescription = "short description",
+                    QR = "1234"
+                },
+                new Product()
+                {
+                    Id = Guid.NewGuid(),
+                    Amount = 1,
+                    Description = "long description2",
+                    IsAvailable = false,
+                    IsWorking = false,
+                    Name = "RaspberryPi2",
+                    Parent = null,
+                    ShortDescription = "short description2",
+                    QR = "92362390432023"
+                }
+            );
             base.OnModelCreating(modelBuilder);
         }
         #endregion
