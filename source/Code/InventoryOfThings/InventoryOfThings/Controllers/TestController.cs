@@ -14,7 +14,7 @@ namespace InventoryOfThings.Controllers
         [HttpGet()]
         public string Products()
         {
-            return "it is too late...yaaayy!!! but just cant make a sound ...yaaaayayay!! I say it is too late to apologize!!";
+            return "hello World!";
         }
 
         private static string[] Summaries = new[]

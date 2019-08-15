@@ -27,7 +27,6 @@ namespace InventoryOfThings.Data.Core.Domain
         public int? Amount { get; set; }
 
         public string Picture { get; set; }
-
         #endregion
     }
 }

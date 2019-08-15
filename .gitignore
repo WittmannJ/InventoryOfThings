@@ -13,3 +13,4 @@
 /source/Code/.vs
 /source/Code/InventoryOfThings/InventoryOfThings.Core/bin/Debug/netcoreapp2.1
 /source/Code/InventoryOfThings/InventoryOfThings.Data/bin/Debug/netcoreapp2.1
+*.db
