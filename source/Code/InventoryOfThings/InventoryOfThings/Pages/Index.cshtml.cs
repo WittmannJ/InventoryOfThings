@@ -21,12 +21,12 @@ namespace InventoryOfThings.Pages
             {
                 Id = Guid.NewGuid(),
                 Amount = 1,
-                Description = "andi stinkt!",
+                Description = "Testeintrag für einen Raspberry Pi 4",
                 IsAvailable = true,
                 IsWorking = true,
                 Name = "RaspberryPi",
                 Parent = null,
-                ShortDescription = "short descriptio123n",
+                ShortDescription = "short description",
                 QR = "123456"
             };
             /// Add to context

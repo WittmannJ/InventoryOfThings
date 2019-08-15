@@ -45,6 +45,8 @@ namespace InventoryOfThings.Controllers
             return Ok(product);
         }
 
+        
+
         //// POST: api/Product
         //[HttpPost]
         //public void Post([FromBody] string value)

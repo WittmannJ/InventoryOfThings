@@ -27,8 +27,8 @@
     </tbody>
 </table>
 
-<button type="button" class="btn btn-primary">Zurückgeben</button>
-<button type="button" class="btn btn-danger">Abbrechen</button>
+<button type="button" class="btn btn-primary" onclick="returnProducts()">Zurückgeben</button>
+<button type="button" class="btn btn-danger" onclick="abort()">Abbrechen</button>
 
 @section Scripts {
 <script>
@@ -112,5 +112,15 @@
         };
         return productIsUnique;
     }
+
+    function abort() {
+        alert("abort");
+    }
+
+    function returnProducts () {
+        alert("return");
+    }
+
+
 </script>
 }
