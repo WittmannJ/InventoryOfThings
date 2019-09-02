@@ -45,7 +45,7 @@ namespace InventoryOfThings.Controllers
             return Ok(product);
         }
 
-        [HttpPut("/return/{id}", Name = "ReturnProduct")]
+        [HttpPut("return/{id}", Name = "ReturnProduct")]
         public async Task<IActionResult> ReturnProduct([FromRoute] Guid id)
         {
             if (!ModelState.IsValid)
@@ -63,7 +63,7 @@ namespace InventoryOfThings.Controllers
             }
         }
 
-        [HttpPut("/rent/{id}", Name = "RentProduct")]
+        [HttpPut("rent/{id}", Name = "RentProduct")]
         public async Task<IActionResult> RentProduct([FromRoute] Guid id)
         {
             if (!ModelState.IsValid)
