@@ -45,7 +45,42 @@ namespace InventoryOfThings.Controllers
             return Ok(product);
         }
 
-        
+        [HttpPut("return/{id}", Name = "ReturnProduct")]
+        public async Task<IActionResult> ReturnProduct([FromRoute] Guid id)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            if (_uow.Products.ReturnProduct(id))
+            {
+                _uow.Complete();
+                return Ok();
+            } else
+            {
+                return NotFound("something went wrong...");
+            }
+        }
+
+        [HttpPut("rent/{id}", Name = "RentProduct")]
+        public async Task<IActionResult> RentProduct([FromRoute] Guid id)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            if (_uow.Products.RentProduct(id))
+            {
+                _uow.Complete();
+                return Ok();
+            }
+            else
+            {
+                return NotFound("something went wrong...");
+            }
+        }
 
         //// POST: api/Product
         //[HttpPost]

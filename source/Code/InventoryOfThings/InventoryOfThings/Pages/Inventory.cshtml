@@ -32,45 +32,80 @@
                 @Html.DisplayNameFor(model => model.Products[0].Amount)
             </th>
             @*<th>
-                Aktionen
-            </th>
-            <th>
-                Standort
-            </th>
-            <th>
-                Kategorie
-            </th>*@
+                    Aktionen
+                </th>
+                <th>
+                    Standort
+                </th>
+                <th>
+                    Kategorie
+                </th>*@
         </tr>
     </thead>
     <tbody>
-        @foreach  (var product in Model.Products)
+        @foreach (var product in Model.Products)
         {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => product.Id)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => product.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => product.IsWorking)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => product.ShortDescription)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => product.IsAvailable)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => product.Amount)
-            </td>
-            @*<td>
-                <a>Edit</a> |
-                <a>Details</a> |
-                <a>Delete</a> |
-            </td>*@
-        </tr>
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.IsWorking)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.ShortDescription)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.IsAvailable)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Amount)
+                </td>
+                @*<td>
+                        <a>Edit</a> |
+                        <a>Details</a> |
+                        <a>Delete</a> |
+                    </td>*@
+            </tr>
         }
     </tbody>
 </table>
-       
+
+
+@section Scripts {
+    <script>
+
+    let productToAddToList;
+    var lastScannedBarcode = null;
+
+    $(document).scannerDetection({
+
+        //https://github.com/kabachello/jQuery-Scanner-Detection
+
+        timeBeforeScanTest: 200, // wait for the next character for upto 200ms
+        avgTimeByChar: 40, // it's not a barcode if a character takes longer than 100ms
+        preventDefault: true,
+
+        endChar: [13],
+        onComplete: function (barcode, qty) {
+
+            window.location.href = "/Rent";
+
+
+        } // main callback function	,
+        ,
+        onError: function (string, qty) {
+            $('#userInput').val($('#userInput').val() + string);
+        }
+    });
+
+    
+
+    
+
+
+    </script>
+}
