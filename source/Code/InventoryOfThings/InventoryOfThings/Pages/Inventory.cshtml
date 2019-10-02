@@ -6,90 +6,106 @@
 
 <h2>Inventory</h2>
 
+<p>
+    <a asp-page="Index">Create New</a>
+</p>
+
 <table class="table table-striped">
     <thead>
         <tr>
-            <th scope="col">#</th>
-            <th scope="col">Name</th>
-            <th scope="col">Status</th>
-            <th scope="col">Beschreibung</th>
-            <th scope="col">Entliehen</th>
-            <th scope="col">Standort</th>
-            <th scope="col">Kategorie</th>
-            <th scope="col">Aktionen</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].IsWorking)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].ShortDescription)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].IsAvailable)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Products[0].Amount)
+            </th>
+            @*<th>
+                    Aktionen
+                </th>
+                <th>
+                    Standort
+                </th>
+                <th>
+                    Kategorie
+                </th>*@
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Rasperry Pi 3</td>
-            <td>funktionsfähig</td>
-            <td>Rasperry</td>
-            <td>Nein</td>
-            <td>Schrank 1 - Regal 2</td>
-            <td>Mini Computer</td>
-            <td>-</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <th scope="row">4</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <th scope="row">5</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <th scope="row">6</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr>
-            <th scope="row">7</th>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.IsWorking)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.ShortDescription)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.IsAvailable)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => product.Amount)
+                </td>
+                @*<td>
+                        <a>Edit</a> |
+                        <a>Details</a> |
+                        <a>Delete</a> |
+                    </td>*@
+            </tr>
+        }
     </tbody>
 </table>
-       
+
+
+@section Scripts {
+    <script>
+
+    let productToAddToList;
+    var lastScannedBarcode = null;
+
+    $(document).scannerDetection({
+
+        //https://github.com/kabachello/jQuery-Scanner-Detection
+
+        timeBeforeScanTest: 200, // wait for the next character for upto 200ms
+        avgTimeByChar: 40, // it's not a barcode if a character takes longer than 100ms
+        preventDefault: true,
+
+        endChar: [13],
+        onComplete: function (barcode, qty) {
+
+            window.location.href = "/Rent";
+
+
+        } // main callback function	,
+        ,
+        onError: function (string, qty) {
+            $('#userInput').val($('#userInput').val() + string);
+        }
+    });
+
+    
+
+    
+
+
+    </script>
+}

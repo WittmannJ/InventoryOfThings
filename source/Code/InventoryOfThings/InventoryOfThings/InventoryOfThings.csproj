@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\InventoryOfThings.Core\InventoryOfThings.Core.csproj" />
+    <ProjectReference Include="..\InventoryOfThings.Data\InventoryOfThings.Data.csproj" />
   </ItemGroup>
 
 </Project>

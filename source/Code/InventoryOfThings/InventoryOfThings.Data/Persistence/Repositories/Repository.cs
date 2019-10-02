@@ -9,13 +9,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 {
     public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
     {
-        //TODO: Inject Context => IDatabaseContext
         protected Repository(InventoryOfThingsContext context)
         {
             this.Context = context;
         }
 
-        //TODO: Inject Context => IDatabaseContext
         protected InventoryOfThingsContext Context { get; set; }
 
         public void Add(TEntity entity) => this.Context.Set<TEntity>().Add(entity);
@@ -26,7 +24,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public void Edit(TEntity entity) => this.Context.Entry(entity).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
 
-        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate) => (TEntity)this.Context.Set<TEntity>().Where(predicate);
+        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate)
+        {
+            return (TEntity)Context.Set<TEntity>().Where(predicate).FirstOrDefault();
+        }
 
         public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
 

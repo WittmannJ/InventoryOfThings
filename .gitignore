@@ -14,3 +14,14 @@
 /source/Code/InventoryOfThings/InventoryOfThings.Core/bin/Debug/netcoreapp2.1
 /source/Code/InventoryOfThings/InventoryOfThings.Data/bin/Debug/netcoreapp2.1
 *.db
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/_ViewStart.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/_ViewImports.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/ShoppingCart.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Shared/_ValidationScriptsPartial.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Shared/_CookieConsentPartial.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Privacy.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Malfunction.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Inventory.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Index.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Error.g.cs
+/source/Code/InventoryOfThings/InventoryOfThings/Pages/Dashboard.g.cs
