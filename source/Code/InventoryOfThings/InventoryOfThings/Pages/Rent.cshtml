@@ -52,6 +52,7 @@
 
                 endChar: [13],
                 onComplete: function (barcode, qty) {
+                    barcode = barcode.replace(/ß/g, '-');
 
                     if (productNotAlreadyScanned(barcode)) {
                         lastScannedBarcode = barcode;

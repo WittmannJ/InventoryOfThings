@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using InventoryOfThings.Data.Core;
+using InventoryOfThings.Data.Core.Repositories;
+using InventoryOfThings.Data.Persistence;
+using InventoryOfThings.Data.Persistence.Repositories;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace InventoryOfThings.Installers
+{
+    public class DbInstaller : IInstaller
+    {
+        public void InstallServices(IServiceCollection services, IConfiguration configuration)
+        {
+            services.AddEntityFrameworkSqlite()
+            .AddDbContext<InventoryOfThingsContext>();
+
+            // Injected needed classes
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IComponentRepository, ComponentRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
+        }
+    }
+}
