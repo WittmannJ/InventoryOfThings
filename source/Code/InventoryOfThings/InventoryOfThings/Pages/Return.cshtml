@@ -4,7 +4,7 @@
     ViewData["Title"] = "Return";
 }
 
-<h2>Rückgabe</h2>
+<h2>Rückgabe...</h2>
 
 <table class="table table-striped">
     <thead>
@@ -59,6 +59,16 @@
 
         endChar: [13],
         onComplete: function (barcode, qty) {
+
+            barcode = barcode.replace(/ß/g, '-');
+            //let g1 = barcode.slice(0, 8);
+            //let g2 = barcode.slice(8, 12);
+            //let g3 = barcode.slice(12, 16);
+            //let g4 = barcode.slice(16, 20);
+            //let g5 = barcode.slice(20, 32);
+
+            //barcode = [g1, g2, g3, g4, g5].join('-');
+            console.log(barcode);
 
 
             if (productNotAlreadyScanned(barcode)) {
