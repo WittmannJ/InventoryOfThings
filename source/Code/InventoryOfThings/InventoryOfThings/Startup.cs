@@ -19,6 +19,7 @@ using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence.Repositories;
 using Swashbuckle.AspNetCore.Swagger;
 using InventoryOfThings.Helper;
+using System.IO;
 
 namespace InventoryOfThings
 {
@@ -111,6 +112,15 @@ namespace InventoryOfThings
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
+            #if DEBUG
+                try
+                {
+                    File.WriteAllText("browsersync-update.txt", DateTime.Now.ToString());
+                }
+                catch { 
+                    // ignore
+                }
+            #endif
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -119,11 +129,11 @@ namespace InventoryOfThings
             {
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
+                app.UseHttpsRedirection();
             }
 
-            app.UseHttpsRedirection();
             app.UseStaticFiles();
-            app.UseCookiePolicy();
+            //app.UseCookiePolicy();
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
             app.UseSwagger();
