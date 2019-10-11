@@ -57,7 +57,7 @@
                     if (productNotAlreadyScanned(barcode)) {
                         lastScannedBarcode = barcode;
                         IdsToReturn.push(lastScannedBarcode);
-                        $.ajax("/api/product/" + barcode)
+                        $.ajax("/api/v1/products/" + barcode)
                             .then(function (response) {
                                 productToAddToList = response;
 
@@ -126,7 +126,7 @@
 
             function rentProducts() {
                 IdsToReturn.forEach(function (item) {
-                    $.ajax({ url: '/api/Product/rent/' + item, method: 'PUT' })
+                    $.ajax({ url: '/api/v1/products/rent/' + item, method: 'PUT' })
                         .then(function (response) {
                             alert("sucessfully rented " + item);
                         });

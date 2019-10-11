@@ -2,19 +2,20 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using InventoryOfThings.Contracts.V1;
 using InventoryOfThings.Data.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryOfThings.Controllers
 {
-    [Route("api/[controller]")]
+    //[Route("api/[controller]")]
     [ApiController]
-    public class ProductController : ControllerBase
+    public class ProductsController : ControllerBase
     {
 
         private readonly IUnitOfWork _uow;
-        public ProductController(IUnitOfWork uow)
+        public ProductsController(IUnitOfWork uow)
         {
             this._uow = uow;
         }
@@ -27,15 +28,15 @@ namespace InventoryOfThings.Controllers
         //}
 
         // GET: api/Product/5
-        [HttpGet("{id}", Name = "Get")]
-        public async Task<IActionResult> Get([FromRoute] Guid id)
+        [HttpGet(ApiRoutes.Products.Get)]
+        public async Task<IActionResult> Get([FromRoute] Guid productId)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var product = _uow.Products.Get(id);
+            var product = _uow.Products.Get(productId);
 
             if(product == null)
             {
@@ -45,15 +46,15 @@ namespace InventoryOfThings.Controllers
             return Ok(product);
         }
 
-        [HttpPut("return/{id}", Name = "ReturnProduct")]
-        public async Task<IActionResult> ReturnProduct([FromRoute] Guid id)
+        [HttpPut(ApiRoutes.Products.Return)]
+        public async Task<IActionResult> ReturnProduct([FromRoute] Guid productId)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            if (_uow.Products.ReturnProduct(id))
+            if (_uow.Products.ReturnProduct(productId))
             {
                 _uow.Complete();
                 return Ok();
@@ -63,15 +64,15 @@ namespace InventoryOfThings.Controllers
             }
         }
 
-        [HttpPut("rent/{id}", Name = "RentProduct")]
-        public async Task<IActionResult> RentProduct([FromRoute] Guid id)
+        [HttpPut(ApiRoutes.Products.Rent)]
+        public async Task<IActionResult> RentProduct([FromRoute] Guid productId)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            if (_uow.Products.RentProduct(id))
+            if (_uow.Products.RentProduct(productId))
             {
                 _uow.Complete();
                 return Ok();
