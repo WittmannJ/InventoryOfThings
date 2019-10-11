@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{productId:Guid}"
 @model InventoryOfThings.Pages.RentModel
 @{
     ViewData["Title"] = "Rent";
@@ -17,6 +17,13 @@
         </tr>
     </thead>
     <tbody>
+        <tr id="1" guid="@Model.Product.Id">
+            <th scope="row">1</th>
+            <td>@Model.Product.Name</td>
+            <td>@Model.Product.Description</td>
+            <td>@Model.Product.Amount</td>
+            <td>@Model.Product.DiscriminatorValue</td>
+        </tr>
         @*<tr>ormatfffffffffffffffffffff
                 <th scope="row">1</th>
                 <td>Rasperry Pi 4</td>
@@ -37,8 +44,11 @@
 
             //array to store the Guids of all the products we wish to rent
             let IdsToReturn = [];
+            var productId = "@Model.Product.Id";
+            IdsToReturn.push(productId);
+        
 
-            let counter = 1;
+            let counter = 2;
             let productToAddToList;
             var lastScannedBarcode = null;
 
@@ -118,7 +128,7 @@
                     }
                 };
                 return productIsUnique;
-            }
+            }   
 
             function abort() {
                 alert("abort");
@@ -129,6 +139,7 @@
                     $.ajax({ url: '/api/v1/products/rent/' + item, method: 'PUT' })
                         .then(function (response) {
                             alert("sucessfully rented " + item);
+                            window.location.href = "/Inventory";
                         });
                 });
             }

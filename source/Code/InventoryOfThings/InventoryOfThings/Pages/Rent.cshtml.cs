@@ -11,9 +11,24 @@ namespace InventoryOfThings.Pages
 {
     public class RentModel : Microsoft.AspNetCore.Mvc.RazorPages.PageModel
     {
-        public void OnGet()
-        {
+        
+        private readonly IUnitOfWork _uow;
+        public Product Product { get; set; }
 
+        public RentModel(IUnitOfWork unitOfWork)
+        {
+            this._uow = unitOfWork;
+        }
+        public IActionResult OnGet(Guid productId)
+        {
+            Product = _uow.Products.Get(productId);
+
+            if(Product == null)
+            {
+                return RedirectToPage("./Error");
+            }
+
+            return Page();
         }
     }
 }
