@@ -21,13 +21,15 @@ using Swashbuckle.AspNetCore.Swagger;
 using InventoryOfThings.Helper;
 using System.IO;
 using InventoryOfThings.Installers;
+using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
+using Microsoft.Extensions.Hosting;
 
 namespace InventoryOfThings
 {
     public class Startup
     {
         public IConfiguration Configuration { get;  }
-        public Startup(IHostingEnvironment env, IConfiguration configuration)
+        public Startup(IWebHostEnvironment env, IConfiguration configuration)
         {
             var builder = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json")
@@ -43,12 +45,12 @@ namespace InventoryOfThings
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             #if DEBUG
                 try
                 {
-                //this line is necessary to enable the auto-refresh of the browser with the npm package 'browser-sync'. See this Link for more information: https://weblog.west-wind.com/posts/2019/May/18/Live-Reloading-Server-Side-ASPNET-Core-Apps 
+                //this line is necessary to enable the auto-refresh of the browser with the npm package 'browser-sync'. See this    Linkformoreinformation:https://weblog.west-wind.com/posts/2019/May/18/Live-Reloading-Server-Side-ASPNET-Core-Apps 
                 File.WriteAllText("browsersync-update.txt", DateTime.Now.ToString());
                 }
                 catch { 
@@ -69,12 +71,16 @@ namespace InventoryOfThings
             app.UseStaticFiles();
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
-            app.UseSwagger();
-
-            app.UseSwaggerUI(c =>
+            var swaggerOptions = new SwaggerOptions();
+            Configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
+            app.UseSwagger(options =>
             {
-                //Here we configure the path under which the swagger.json file can be found if the application is running.
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
+                options.RouteTemplate = swaggerOptions.JsonRoute;
+            });
+
+            app.UseSwaggerUI(options =>
+            {
+                options.SwaggerEndpoint(swaggerOptions.UIEndpoint, swaggerOptions.Description);
             });
 
             app.UseMvc();

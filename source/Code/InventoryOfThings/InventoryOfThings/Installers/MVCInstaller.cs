@@ -6,6 +6,7 @@ using InventoryOfThings.Helper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.Swagger;
 using WebEssentials.AspNetCore.Pwa;
 
@@ -20,8 +21,12 @@ namespace InventoryOfThings.Installers
                 //That is because the WebEssentials.PWA package is not fully compatible with Swashbuckle (nuget package for the swagger documentation)
                 //It basically disables some pwa functionality in order for swagger to work
                 //see more here: https://github.com/TrilonIO/aspnetcore-angular-universal/issues/656
-                c => c.Conventions.Add(new ApiExplorerIgnores())
-            ).SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+                c => {
+                    c.Conventions.Add(new ApiExplorerIgnores());
+                    c.EnableEndpointRouting = false;
+                }
+
+            ).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
 
             services.AddProgressiveWebApp(new PwaOptions
@@ -39,23 +44,10 @@ namespace InventoryOfThings.Installers
              */
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new Info
+                c.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
-                    Title = "ToDo API",
-                    Description = "A simple example ASP.NET Core Web API",
-                    TermsOfService = "None",
-                    Contact = new Contact
-                    {
-                        Name = "Shayne Boyer",
-                        Email = string.Empty,
-                        Url = "https://twitter.com/spboyer"
-                    },
-                    License = new License
-                    {
-                        Name = "Use under LICX",
-                        Url = "https://example.com/license"
-                    }
+                    Title = "ToDo API",                    
                 });
             });
         }
