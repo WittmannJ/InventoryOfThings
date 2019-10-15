@@ -16,6 +16,8 @@ namespace InventoryOfThings.Installers
     {
         public void InstallServices(IServiceCollection services, IConfiguration configuration)
         {
+            services.AddRazorPages();
+            services.AddServerSideBlazor();
             services.AddMvc(
                 //This line is necessary or else we get an error if we want to access the swagger.json file
                 //That is because the WebEssentials.PWA package is not fully compatible with Swashbuckle (nuget package for the swagger documentation)
