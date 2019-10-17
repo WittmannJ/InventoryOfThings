@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings", "Invent
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Data", "InventoryOfThings.Data\InventoryOfThings.Data.csproj", "{854DCFFF-71E6-4B2B-86AF-9E12FBC7BB5B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Core", "InventoryOfThings.Core\InventoryOfThings.Core.csproj", "{DBA2EB1A-68DB-4C3F-829A-AEA936E5C5F8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryOfThings.Shared", "InventoryOfThings.Shared\InventoryOfThings.Shared.csproj", "{A1FDDD74-27D4-4E80-8647-133844B0F6C9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +23,10 @@ Global
 		{854DCFFF-71E6-4B2B-86AF-9E12FBC7BB5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{854DCFFF-71E6-4B2B-86AF-9E12FBC7BB5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{854DCFFF-71E6-4B2B-86AF-9E12FBC7BB5B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DBA2EB1A-68DB-4C3F-829A-AEA936E5C5F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DBA2EB1A-68DB-4C3F-829A-AEA936E5C5F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DBA2EB1A-68DB-4C3F-829A-AEA936E5C5F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DBA2EB1A-68DB-4C3F-829A-AEA936E5C5F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -36,8 +36,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\InventoryOfThings.Core\InventoryOfThings.Core.csproj" />
     <ProjectReference Include="..\InventoryOfThings.Data\InventoryOfThings.Data.csproj" />
+    <ProjectReference Include="..\InventoryOfThings.Shared\InventoryOfThings.Shared.csproj" />
   </ItemGroup>
 
 </Project>
