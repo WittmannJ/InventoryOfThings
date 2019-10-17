@@ -1,5 +1,21 @@
 ﻿@page "/"
+@inject IJSRuntime JsRuntime
+@using InventoryOfThings.JsInterOpClasses
 
 <h1>Hello, world!</h1>
 
 Welcome to your new app.
+
+@code
+{
+    [JSInvokable]
+    public static Task<int[]> CallAnotherCsharpMethodToReturnJavascriptInput(string inputFromScanner)
+    {
+        var test = 1;
+        return Task.FromResult(new int[] { 1, 2, 3 });
+        //var exampleJsInterop = new ExampleJsInterop(JsRuntime);
+        //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
+    }
+
+
+}
