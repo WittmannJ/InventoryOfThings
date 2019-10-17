@@ -1,9 +1,11 @@
 ﻿using InventoryOfThings.Data.Core.Repositories;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Persistence.Repositories
 {
@@ -31,7 +33,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
 
-        public IEnumerable<TEntity> GetAll() => this.Context.Set<TEntity>().ToList();
+        public async Task<IEnumerable<TEntity>> GetAll() => await this.Context.Set<TEntity>().ToListAsync();
 
         public bool HasChanges() => this.Context.ChangeTracker.HasChanges();
 

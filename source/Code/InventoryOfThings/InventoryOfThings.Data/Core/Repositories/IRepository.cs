@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Core.Repositories
 {
@@ -9,7 +10,7 @@ namespace InventoryOfThings.Data.Core.Repositories
     {
         TEntity Get(Guid id);
 
-        IEnumerable<TEntity> GetAll();
+        Task<IEnumerable<TEntity>> GetAll();
 
         TEntity FindOne(Expression<Func<TEntity, bool>> predicate);
 

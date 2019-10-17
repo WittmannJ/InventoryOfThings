@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using InventoryOfThings.Contracts.V1;
 using InventoryOfThings.Data.Core;
+using InventoryOfThings.Data.Core.Repositories;
+using InventoryOfThings.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,9 +17,11 @@ namespace InventoryOfThings.Controllers
     {
 
         private readonly IUnitOfWork _uow;
-        public ProductsController(IUnitOfWork uow)
+        private readonly IProductService _productService;
+        public ProductsController(IUnitOfWork uow, IProductService productService)
         {
             this._uow = uow;
+            _productService = productService;
         }
 
         //// GET: api/Product
@@ -28,6 +32,13 @@ namespace InventoryOfThings.Controllers
         //}
 
         // GET: api/Product/5
+
+        [HttpGet(ApiRoutes.Products.GetAll)]
+        public async Task<IActionResult> GetAllAsync()
+        {
+            return Ok(await _productService.GetProductsAsync());
+        }
+
         [HttpGet(ApiRoutes.Products.Get)]
         public async Task<IActionResult> Get([FromRoute] Guid productId)
         {
