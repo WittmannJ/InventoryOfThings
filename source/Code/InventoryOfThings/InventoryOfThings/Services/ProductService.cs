@@ -90,6 +90,18 @@ namespace InventoryOfThings.Services
             return products;
         }
 
+        public async Task<bool> RentProduct(Guid id)
+        {
+            var success = await _productRepository.RentProduct(id);
+            return success;
+        }
+
+        public async Task<bool> ReturnProduct(Guid id)
+        {
+            var success = await _productRepository.ReturnProduct(id);
+            return success;
+        }
+
         public Task<bool> UpdateProductAsync(ProductDto productToUpdate)
         {
             throw new NotImplementedException();

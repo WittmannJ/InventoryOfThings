@@ -21,9 +21,9 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         /// <returns>   true => operation successful
         ///             false => operation failed (Product couldn`t be found, status mismatch) 
         /// </returns>
-        public bool RentProduct(Guid id)
+        public async Task<bool> RentProduct(Guid id)
         {
-            var product = this.Context.Set<Product>().Find(id);
+            var product = await this.Context.Set<Product>().FindAsync(id);
 
             if(product == null)
             {
@@ -46,9 +46,9 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         /// <returns>   true => operation successful
         ///             false => operation failed (Product couldn`t be found, status mismatch) 
         /// </returns>
-        public bool ReturnProduct(Guid id)
+        public async Task<bool> ReturnProduct(Guid id)
         {
-            var product = this.Context.Set<Product>().Find(id);
+            var product = await this.Context.Set<Product>().FindAsync(id);
 
             if (product == null)
             {

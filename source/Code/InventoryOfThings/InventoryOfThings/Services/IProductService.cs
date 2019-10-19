@@ -20,6 +20,10 @@ namespace InventoryOfThings.Services
         Task<bool> DeleteProductAsync(Guid productId);
 
         Task<int> GetCountOfProducts();
+
+        Task<bool> ReturnProduct(Guid id);
+
+        Task<bool> RentProduct(Guid id);
         
     }
 }

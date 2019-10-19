@@ -65,7 +65,7 @@ namespace InventoryOfThings.Controllers
                 return BadRequest(ModelState);
             }
 
-            if (_uow.Products.ReturnProduct(productId))
+            if (await _uow.Products.ReturnProduct(productId))
             {
                 _uow.Complete();
                 return Ok();
@@ -83,7 +83,7 @@ namespace InventoryOfThings.Controllers
                 return BadRequest(ModelState);
             }
 
-            if (_uow.Products.RentProduct(productId))
+            if (await _uow.Products.RentProduct(productId))
             {
                 _uow.Complete();
                 return Ok();
