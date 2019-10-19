@@ -6,7 +6,7 @@ $(document).scannerDetection({
 
     timeBeforeScanTest: 200, // wait for the next character for upto 200ms
     avgTimeByChar: 40, // it's not a barcode if a character takes longer than 100ms
-    preventDefault: true,
+    preventDefault: false,
 
     endChar: [13],
     onComplete: function (barcode, qty) {
@@ -21,7 +21,8 @@ $(document).scannerDetection({
     } // main callback function	,
     ,
     onError: function (string, qty) {
-        console.log(error);
+        //Todo: at the moment this onError-Event gets triggered everytime the user inputs characters via his/ her keyboard
+        //--> we need to find a way to disable the scanner when it is not needed e.g. if someone wants to enter/ create a new product..if someone would scan an item at that moment, than all user input is lost..
     }
 });
 

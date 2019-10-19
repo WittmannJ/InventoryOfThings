@@ -1,5 +1,6 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
+using InventoryOfThings.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,6 +12,13 @@ namespace InventoryOfThings.Data.Persistence.Repositories
     {
         public ProductRepository(InventoryOfThingsContext context) : base(context)
         {
+        }
+
+        public async Task<bool> CreateProduct(Product product)
+        {
+            await this.Context.AddAsync(product);
+            var created = await this.Context.SaveChangesAsync();
+            return created > 0;
         }
 
         /// <summary>

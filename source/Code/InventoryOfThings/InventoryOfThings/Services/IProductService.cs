@@ -11,7 +11,7 @@ namespace InventoryOfThings.Services
     {
         Task<List<ProductDto>> GetProductsAsync();
 
-        Task<bool> CreateProductAsync();
+        Task<bool> CreateProductAsync(ProductDto productToCreate);
 
         Task<ProductDto> GetProductByIdAsync(Guid productId);
 
@@ -24,6 +24,8 @@ namespace InventoryOfThings.Services
         Task<bool> ReturnProduct(Guid id);
 
         Task<bool> RentProduct(Guid id);
+
         
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
+using InventoryOfThings.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,5 +13,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         Task<bool> ReturnProduct(Guid id);
 
         Task<bool> RentProduct(Guid id);
+
+        Task<bool> CreateProduct(Product product);
     }
 }

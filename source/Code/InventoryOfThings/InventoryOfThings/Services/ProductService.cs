@@ -21,9 +21,29 @@ namespace InventoryOfThings.Services
             _productRepository = uow.Products;
         }
 
-        public Task<bool> CreateProductAsync()
+        public async Task<bool> CreateProductAsync(ProductDto productToCreate)
         {
-            throw new NotImplementedException();
+            var newProductId = Guid.NewGuid();
+            var product = new Product
+            {
+                Id = newProductId,
+                Name = productToCreate.Name,
+                Amount = productToCreate.Amount,
+                Description = productToCreate.Description,
+                IsAvailable = productToCreate.IsAvailable,
+                IsWorking = productToCreate.IsWorking,
+                ParentId = productToCreate.ParentId,
+                Picture = null,
+                QR = productToCreate.QR,
+                //ToDo: delete this attribute or make it dynamic/ meaningful
+                Parent = null,
+                ShortDescription = productToCreate.ShortDescription
+            };
+
+            var success = await _productRepository.CreateProduct(product);
+
+            return success;
+
         }
 
         public Task<bool> DeleteProductAsync(Guid productId)
