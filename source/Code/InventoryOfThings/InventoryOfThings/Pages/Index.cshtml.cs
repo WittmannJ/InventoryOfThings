@@ -17,24 +17,24 @@ namespace InventoryOfThings.Pages
         {
             /// Show-case for adding a object to database
             /// Create object
-            var p = new Product()
-            {
-                Id = Guid.NewGuid(),
-                Amount = 1,
-                Description = "Testeintrag für einen Raspberry Pi 4",
-                IsAvailable = true,
-                IsWorking = true,
-                Name = "RaspberryPi",
-                Parent = null,
-                ShortDescription = "short description",
-                QR = "123456"
-            };
-            /// Add to context
-            uow.Products.Add(p);
-            /// Confirm
-            uow.Complete();
-            /// Dispose
-            uow.Dispose();
+            //var p = new Product()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Amount = 1,
+            //    Description = "Testeintrag für einen Raspberry Pi 4",
+            //    IsAvailable = true,
+            //    IsWorking = true,
+            //    Name = "RaspberryPi",
+            //    Parent = null,
+            //    ShortDescription = "short description",
+            //    QR = "123456"
+            //};
+            ///// Add to context
+            //uow.Products.Add(p);
+            ///// Confirm
+            //uow.Complete();
+            ///// Dispose
+            //uow.Dispose();
 
 
             /// Get object by QR - Code
