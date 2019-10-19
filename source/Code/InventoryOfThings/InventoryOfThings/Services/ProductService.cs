@@ -26,7 +26,7 @@ namespace InventoryOfThings.Services
             throw new NotImplementedException();
         }
 
-        public Task<bool> DeleteProductAsync(ProductDto productId)
+        public Task<bool> DeleteProductAsync(Guid productId)
         {
             throw new NotImplementedException();
         }
@@ -37,9 +37,31 @@ namespace InventoryOfThings.Services
             return countOfProducts; 
         }
 
-        public Task<ProductDto> GetProductByIdAsync(ProductDto productId)
+        public async Task<ProductDto> GetProductByIdAsync(Guid productId)
         {
-            throw new NotImplementedException();
+            var productFromDatabase = await _productRepository.Get(productId);
+
+            if (productFromDatabase == null)
+            {
+                return null;
+            }
+
+            var product = new ProductDto
+            {
+                Name = productFromDatabase.Name,
+                Id = productFromDatabase.Id,
+                Amount = productFromDatabase.Amount,
+                Description = productFromDatabase.Description,
+                DiscriminatorValue = productFromDatabase.DiscriminatorValue,
+                IsAvailable = productFromDatabase.IsAvailable,
+                IsWorking = productFromDatabase.IsWorking,
+                ParentId = productFromDatabase.ParentId,
+                Picture = productFromDatabase.Picture,
+                QR = productFromDatabase.QR,
+                ShortDescription = productFromDatabase.ShortDescription
+            };
+
+            return product;
         }
 
         public async Task<List<ProductDto>> GetProductsAsync()

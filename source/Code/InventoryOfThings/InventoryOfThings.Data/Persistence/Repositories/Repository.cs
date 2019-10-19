@@ -31,7 +31,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             return (TEntity)Context.Set<TEntity>().Where(predicate).FirstOrDefault();
         }
 
-        public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
+        public async Task<TEntity> Get(Guid id) => await this.Context.Set<TEntity>().FindAsync(id);
 
         public async Task<IEnumerable<TEntity>> GetAll() => await this.Context.Set<TEntity>().ToListAsync();
 

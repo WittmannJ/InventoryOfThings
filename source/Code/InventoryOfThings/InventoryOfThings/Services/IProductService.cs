@@ -13,11 +13,11 @@ namespace InventoryOfThings.Services
 
         Task<bool> CreateProductAsync();
 
-        Task<ProductDto> GetProductByIdAsync(ProductDto productId);
+        Task<ProductDto> GetProductByIdAsync(Guid productId);
 
         Task<bool> UpdateProductAsync(ProductDto productToUpdate);
 
-        Task<bool> DeleteProductAsync(ProductDto productId);
+        Task<bool> DeleteProductAsync(Guid productId);
 
         Task<int> GetCountOfProducts();
         

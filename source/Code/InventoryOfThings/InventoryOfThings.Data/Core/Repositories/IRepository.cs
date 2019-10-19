@@ -8,7 +8,7 @@ namespace InventoryOfThings.Data.Core.Repositories
 {
     public interface IRepository<TEntity> where TEntity : class
     {
-        TEntity Get(Guid id);
+        Task<TEntity> Get(Guid id);
 
         Task<IEnumerable<TEntity>> GetAll();
 

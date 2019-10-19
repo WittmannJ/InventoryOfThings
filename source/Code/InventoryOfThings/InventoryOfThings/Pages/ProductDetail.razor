@@ -1,0 +1,25 @@
+﻿@page "/product/{productId:guid}"
+@using InventoryOfThings.Services
+@inject IProductService ProductService
+
+<h3>The product Id is @productId!</h3>
+
+
+@code {
+
+    [Parameter]
+    public Guid productId { get; set; }
+
+
+
+    ProductDto Product = new ProductDto();
+
+    protected async override Task OnParametersSetAsync()
+    {
+        Product = await ProductService.GetProductByIdAsync(productId);
+    }
+
+
+
+
+}

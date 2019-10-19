@@ -1,7 +1,15 @@
 ﻿@page "/product/create"
+@inject NavigationManager NavigationManager
 
 <h3>Neues Produkt</h3>
 
+<button @onclick="goBack">Gehe zurück!</button>
+
 @code {
+
+    public void goBack()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
 
 }

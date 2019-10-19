@@ -14,7 +14,8 @@ $(document).scannerDetection({
         barcode = barcode.replace(/ß/g, '-');
 
         //pass the barcode to the jsinterop-script to be processed
-        window.exampleJsFunctions.SendQrCodeToCsharp(barcode);
+        //window.exampleJsFunctions.SendQrCodeToCsharp(barcode);
+        window.exampleJsFunctions.SendQrCodeToCsharpInstance(barcode);
         
 
     } // main callback function	,
