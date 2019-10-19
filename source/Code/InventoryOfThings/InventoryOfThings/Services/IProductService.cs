@@ -18,6 +18,8 @@ namespace InventoryOfThings.Services
         Task<bool> UpdateProductAsync(ProductDto productToUpdate);
 
         Task<bool> DeleteProductAsync(ProductDto productId);
+
+        Task<int> GetCountOfProducts();
         
     }
 }

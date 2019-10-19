@@ -9,9 +9,17 @@ a, .btn-link {
 }
 
 .btn-primary {
-    color: #fff;
+    /*color: #fff;*/
     background-color: #1b6ec2;
     border-color: #1861ac;
+}
+
+.btn-success {
+    color: white !important;
+}
+
+.btn-danger {
+    color: white !important;
 }
 
 app {

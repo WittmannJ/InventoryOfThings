@@ -1,8 +1,13 @@
 ﻿@page "/inventory"
 @using InventoryOfThings.Services
+@using System.Threading
 @inject IProductService ProductService
 
-<h1>Bestand</h1>
+<h3>Bestand</h3>
+
+<div>
+    <a class="btn btn-success" href="product/create">Neues Produkt!</a>
+</div>
 
 @if (Products != null)
 {
@@ -36,6 +41,10 @@
                 {
                 <tr>
                     <td>
+                        <a button class="btn btn-success">Edit</a>
+                        <a button class="btn btn-danger">Delete</a>
+                    </td>
+                    <td>
                         @product.Id
                     </td>
                     <td>
@@ -67,6 +76,15 @@ else
 @code {
     IList<ProductDto> Products;
 
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    if (firstRender)
+    //    {
+    //        await LoadData();
+    //    }
+    //}
+
     protected override async Task OnInitializedAsync()
     {
         await LoadData();
@@ -74,6 +92,7 @@ else
 
     async Task LoadData()
     {
+
         Products = await ProductService.GetProductsAsync();
     }
 }

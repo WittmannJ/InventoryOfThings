@@ -1,25 +1,43 @@
 ﻿@page "/"
 @inject IJSRuntime JsRuntime
+@using InventoryOfThings.Services
 @using InventoryOfThings.JsInterOpClasses
+@inject IProductService ProductService
 
 <h1>Hello, world!</h1>
-
 Welcome to your new app.
 
-<h1>Scan QR-Code to get started!</h1>
+<h3>Scan QR-Code to get started!</h3>
+<img src="/images/SampleQRCode.png" />
 
 <h2>Statistiken</h2>
 
 <div>
-    <p>Items in Inventar: 100</p>
+    @if (ProductCount != null)
+    {
+        <p>Items in Inventar: @ProductCount </p>
+    }
 </div>
 
 @code
 {
+    public int ProductCount { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        LoadData();
+    }
+
+    private async void LoadData()
+    {
+        ProductCount = await ProductService.GetCountOfProducts();
+    }
+
+
+
     [JSInvokable]
     public static Task<int[]> CallAnotherCsharpMethodToReturnJavascriptInput(string inputFromScanner)
     {
-        var test = 1;
         return Task.FromResult(new int[] { 1, 2, 3 });
         //var exampleJsInterop = new ExampleJsInterop(JsRuntime);
         //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);

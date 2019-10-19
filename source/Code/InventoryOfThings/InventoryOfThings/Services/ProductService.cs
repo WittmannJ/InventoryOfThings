@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Domain;
@@ -28,6 +29,12 @@ namespace InventoryOfThings.Services
         public Task<bool> DeleteProductAsync(ProductDto productId)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<int> GetCountOfProducts()
+        {
+            var countOfProducts = await _productRepository.GetCount();
+            return countOfProducts; 
         }
 
         public Task<ProductDto> GetProductByIdAsync(ProductDto productId)
@@ -57,6 +64,7 @@ namespace InventoryOfThings.Services
 
 
             }
+           
             return products;
         }
 

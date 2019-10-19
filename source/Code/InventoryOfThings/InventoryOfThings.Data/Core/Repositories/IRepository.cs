@@ -27,5 +27,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         void Attach(TEntity entity);
 
         bool HasChanges();
+
+        Task<int> GetCount();
     }
 }
