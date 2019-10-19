@@ -4,7 +4,7 @@ WORKDIR /app
 # copy csproj and restore as distinct layers
 COPY *.sln .
 COPY InventoryOfThings/*.csproj ./InventoryOfThings/
-COPY InventoryOfThings.Core/*.csproj ./InventoryOfThings.Core/
+COPY InventoryOfThings.Shared/*.csproj ./InventoryOfThings.Shared/
 COPY InventoryOfThings.Data/*.csproj ./InventoryOfThings.Data/
 RUN dotnet restore
 
