@@ -1,4 +1,5 @@
 .dockerignore
+*.db
 .env
 .git
 .gitignore
