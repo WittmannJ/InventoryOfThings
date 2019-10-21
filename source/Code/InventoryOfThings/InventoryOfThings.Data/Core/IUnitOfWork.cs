@@ -8,8 +8,10 @@ namespace InventoryOfThings.Data.Core
     public interface IUnitOfWork : IDisposable
     {
         #region IRepositories for each table
-        IComponentRepository Components { get; }
+        //IComponentRepository Components { get; }
         IProductRepository Products { get; }
+
+        IContainerRepository Containers { get; }
         #endregion
 
         bool IsContextDisabled { get; }

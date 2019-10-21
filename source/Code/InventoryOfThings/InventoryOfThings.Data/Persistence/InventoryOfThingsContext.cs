@@ -11,8 +11,10 @@ namespace InventoryOfThings.Data.Persistence
     public class InventoryOfThingsContext : DbContext 
     {
         #region Tables
-        public DbSet<Component> Components { get; set; }
+        //public DbSet<Component> Components { get; set; }
         public DbSet<Product> Products { get; set; }
+
+        public DbSet<Container> Container { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -27,38 +29,40 @@ namespace InventoryOfThings.Data.Persistence
         #region Configurations
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new ComponentConfiguration());
+            //modelBuilder.ApplyConfiguration(new ComponentConfiguration());
             modelBuilder.ApplyConfiguration(new ProductConfiguration());
+            modelBuilder.ApplyConfiguration(new ContainerConfiguration());
 
-            modelBuilder.Entity<Component>();
+
+            //modelBuilder.Entity<Component>();
 
             // Fill the database
-            modelBuilder.Entity<Product>().HasData(
-                new Product()
-                {
-                    Id = Guid.NewGuid(),
-                    Amount = 1,
-                    Description = "long description",
-                    IsAvailable = true,
-                    IsWorking = true,
-                    Name = "RaspberryPi",
-                    Parent = null,
-                    ShortDescription = "short description",
-                    QR = "1234"
-                },
-                new Product()
-                {
-                    Id = Guid.NewGuid(),
-                    Amount = 1,
-                    Description = "long description2",
-                    IsAvailable = false,
-                    IsWorking = false,
-                    Name = "RaspberryPi2",
-                    Parent = null,
-                    ShortDescription = "short description2",
-                    QR = "92362390432023"
-                }
-            );
+            //modelBuilder.Entity<Product>().HasData(
+            //    new Product()
+            //    {
+            //        Id = Guid.NewGuid(),
+            //        Amount = 1,
+            //        Description = "long description",
+            //        IsAvailable = true,
+            //        IsWorking = true,
+            //        Name = "RaspberryPi",
+            //        Parent = null,
+            //        ShortDescription = "short description",
+            //        QR = "1234"
+            //    },
+            //    new Product()
+            //    {
+            //        Id = Guid.NewGuid(),
+            //        Amount = 1,
+            //        Description = "long description2",
+            //        IsAvailable = false,
+            //        IsWorking = false,
+            //        Name = "RaspberryPi2",
+            //        Parent = null,
+            //        ShortDescription = "short description2",
+            //        QR = "92362390432023"
+            //    }
+            //);
             base.OnModelCreating(modelBuilder);
         }
         #endregion
