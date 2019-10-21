@@ -22,6 +22,11 @@
         @(await Html.RenderComponentAsync<App>(RenderMode.ServerPrerendered))
     </app>
 
+    <script src="~/js/interop.js"></script>
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/jquery.scannerdetection.js"></script>
+    <script src="~/js/blazorScanner.js"></script>
     <script src="~/_framework/blazor.server.js" autostart="false"></script>
     <script>
         Blazor.start({

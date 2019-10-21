@@ -1,0 +1,80 @@
+﻿@page "/product/{productId:guid}"
+@using InventoryOfThings.Services
+@inject IProductService ProductService
+@inject NavigationManager NavigationManager
+
+<h3>The product Id is @productId!</h3>
+@if (Product != null)
+{
+    <div>
+        Status: @if (Product.IsAvailable)
+        {
+            <a>verfügbar</a>
+            <button @onclick="RentProduct">ausleihen</button>
+        }
+        else
+        {
+            <a>ausgeliehen</a>
+            <button @onclick="ReturnProduct">zurückgeben</button>
+        }
+    </div>
+}
+
+@if (Message != null)
+{
+    <div class="alert alert-success" role="alert">
+        @Message
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="gotoAllProducts">Alle Produkte</button>
+
+
+
+
+@code {
+
+    [Parameter]
+    public Guid productId { get; set; }
+
+    public string Message { get; set; }
+
+    ProductDto Product = new ProductDto();
+
+    protected async override Task OnParametersSetAsync()
+    {
+        Product = await ProductService.GetProductByIdAsync(productId);
+    }
+
+    public async void RentProduct()
+    {
+        var success = await ProductService.RentProduct(Product.Id);
+        if (success)
+        {
+            Product.IsAvailable = false;
+            Message = "Produkt wurde erfolgreich ausgeliehen!";
+        }
+    }
+
+    public async void ReturnProduct()
+    {
+        var success = await ProductService.ReturnProduct(Product.Id);
+        if (success)
+        {
+            Product.IsAvailable = true;
+            Message = "Produkt wurde erfolgreich zurückgegeben!";
+        }
+        else
+        {
+            Message = "Fehler...";
+        }
+
+    }
+
+    public async void gotoAllProducts()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+
+}

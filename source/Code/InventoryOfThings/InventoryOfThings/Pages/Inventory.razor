@@ -1,0 +1,102 @@
+﻿@page "/inventory"
+@using InventoryOfThings.Services
+@using System.Threading
+@inject IProductService ProductService
+
+<h3>Bestand</h3>
+
+<div>
+    <a class="btn btn-success" href="product/create">Neues Produkt!</a>
+</div>
+
+@if (Products != null)
+{
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        Aktionen
+                    </th>
+                    <th>
+                        Id
+                    </th>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        IsWorking
+                    </th>
+                    <th>
+                        ShortDescription
+                    </th>
+                    <th>
+                        IsAvailable
+                    </th>
+                    <th>
+                        Amount
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Products)
+                {
+                <tr>
+                    <td>
+                        <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
+                        <a button class="btn btn-success">Edit</a>
+                        <a button class="btn btn-danger">Delete</a>
+                    </td>
+                    <td>
+                        @product.Id
+                    </td>
+                    <td>
+                        @product.Name
+                    </td>
+                    <td>
+                        @product.IsWorking
+                    </td>
+                    <td>
+                        @product.ShortDescription
+                    </td>
+                    <td>
+                        @product.IsAvailable
+                    </td>
+                    <td>
+                        @product.Amount
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p>Loading product data...</p>
+}
+
+@code {
+    IList<ProductDto> Products;
+
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    if (firstRender)
+    //    {
+    //        await LoadData();
+    //    }
+    //}
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    async Task LoadData()
+    {
+
+        Products = await ProductService.GetProductsAsync();
+    }
+}

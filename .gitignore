@@ -50,3 +50,6 @@
 /source/Code/InventoryOfThings/InventoryOfThings/bin/Release/netcoreapp3.0
 /source/Code/InventoryOfThings/InventoryOfThings.Core/bin/Release/netcoreapp3.0
 /source/Code/InventoryOfThings/InventoryOfThings.Data/bin/Release/netcoreapp3.0
+/source/Code/InventoryOfThings/InventoryOfThings.Shared/obj/Debug/netstandard2.0
+/source/Code/InventoryOfThings/InventoryOfThings.Shared/bin/Debug/netstandard2.0
+/source/Code/InventoryOfThings/InventoryOfThings.Shared/obj

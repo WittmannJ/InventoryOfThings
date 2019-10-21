@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Core.Repositories
 {
     public interface IRepository<TEntity> where TEntity : class
     {
-        TEntity Get(Guid id);
+        Task<TEntity> Get(Guid id);
 
-        IEnumerable<TEntity> GetAll();
+        Task<IEnumerable<TEntity>> GetAll();
 
         TEntity FindOne(Expression<Func<TEntity, bool>> predicate);
 
@@ -26,5 +27,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         void Attach(TEntity entity);
 
         bool HasChanges();
+
+        Task<int> GetCount();
     }
 }

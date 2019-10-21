@@ -6,6 +6,7 @@ using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
 using InventoryOfThings.Data.Persistence.Repositories;
+using InventoryOfThings.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -23,6 +24,7 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IComponentRepository, ComponentRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
+            services.AddScoped<IProductService, ProductService>();
         }
     }
 }

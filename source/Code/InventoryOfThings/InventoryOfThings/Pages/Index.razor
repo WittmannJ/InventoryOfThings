@@ -1,5 +1,82 @@
 ﻿@page "/"
+@inject IJSRuntime JsRuntime
+@using InventoryOfThings.Services
+@using InventoryOfThings.JsInterOpClasses
+@inject IProductService ProductService
+@inject NavigationManager NavigationManager
 
 <h1>Hello, world!</h1>
-
 Welcome to your new app.
+
+<h3>Scan QR-Code to get started!</h3>
+<div><button @onclick="SimulateScan">Simuliere Scan!</button></div>
+<img src="/images/SampleQRCode.png" />
+
+<h2>Statistiken</h2>
+
+<div>
+    
+    
+    <p>Items in Inventar: @ProductCount </p>
+    
+</div>
+
+@code
+{
+    public int ProductCount { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+
+        LoadData();
+    }
+
+    public async void SimulateScan()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SimulateScan");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            EstablishConnectionWithJavascript();
+        }
+    }
+
+    private async void LoadData()
+    {
+        ProductCount = await ProductService.GetCountOfProducts();
+    }
+
+    public async void EstablishConnectionWithJavascript()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.InitializeConnectionToCsharp", DotNetObjectReference.Create(this));
+    }
+
+
+
+    [JSInvokable]
+    public static Task<int[]> CallAnotherCsharpMethodToReturnJavascriptInput(string inputFromScanner)
+    {
+        return Task.FromResult(new int[] { 1, 2, 3 });
+        //var exampleJsInterop = new ExampleJsInterop(JsRuntime);
+        //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
+    }
+
+    [JSInvokable]
+    public async Task<string> CA(string inputFromScanner)
+    {
+        return inputFromScanner;
+        //var exampleJsInterop = new ExampleJsInterop(JsRuntime);
+        //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
+    }
+
+    [JSInvokable]
+    public void NavigateToProductDetailPage(string productId)
+    {
+        NavigationManager.NavigateTo($"/blazor/product/{productId}");
+    }
+
+
+}

@@ -19,9 +19,9 @@ namespace InventoryOfThings.Pages
         {
             this._uow = unitOfWork;
         }
-        public IActionResult OnGet(Guid productId)
+        public async Task<IActionResult> OnGet(Guid productId)
         {
-            Product = _uow.Products.Get(productId);
+            Product = await _uow.Products.Get(productId);
 
             if(Product == null)
             {
