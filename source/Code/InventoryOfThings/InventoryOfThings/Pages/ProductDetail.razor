@@ -34,6 +34,9 @@
 
 @code {
 
+
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid productId { get; set; }
 
@@ -41,6 +44,12 @@
 
     ProductDto Product = new ProductDto();
 
+    /// <summary>
+    /// If the Parameter productId is set then this method gets called.
+    /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
+    /// </summary>
+    /// <returns></returns>
+    /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductService.GetProductByIdAsync(productId);
