@@ -1,6 +1,7 @@
-﻿using InventoryOfThings.Shared;
+﻿using InventoryOfThings.Data.Persistence;
+using InventoryOfThings.Shared;
 using Microsoft.EntityFrameworkCore;
-using ReadRfidTagService;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

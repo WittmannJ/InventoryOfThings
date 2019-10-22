@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
@@ -10,7 +11,7 @@ using InventoryOfThings.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ReadRfidTagService;
+
 
 namespace InventoryOfThings.Installers
 {
@@ -32,7 +33,10 @@ namespace InventoryOfThings.Installers
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();
 
-            services.AddSingleton<AppDbContext, AppDbContext>();
+
+            services.AddHostedService<ConsumeScopedServiceHostedService>();
+            services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
+            services.AddScoped<AppDbContext, AppDbContext>();
         }
     }
 }

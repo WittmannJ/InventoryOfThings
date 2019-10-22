@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReadRfidTagService
+namespace InventoryOfThings.Data.Persistence
 {
     public class AppDbContext : DbContext
     {

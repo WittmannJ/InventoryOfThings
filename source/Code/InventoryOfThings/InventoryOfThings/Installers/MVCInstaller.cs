@@ -59,7 +59,7 @@ namespace InventoryOfThings.Installers
                 });
             });
 
-            services.AddHostedService<Worker>();
+            //services.AddHostedService<Worker>();
         }
     }
 }
