@@ -7,8 +7,10 @@ using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
 using InventoryOfThings.Data.Persistence.Repositories;
 using InventoryOfThings.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using ReadRfidTagService;
 
 namespace InventoryOfThings.Installers
 {
@@ -16,8 +18,12 @@ namespace InventoryOfThings.Installers
     {
         public void InstallServices(IServiceCollection services, IConfiguration configuration)
         {
+            services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDb"));
+
             services.AddEntityFrameworkSqlite()
             .AddDbContext<InventoryOfThingsContext>();
+
+            
 
             // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -25,6 +31,8 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();
+
+            services.AddSingleton<AppDbContext, AppDbContext>();
         }
     }
 }
