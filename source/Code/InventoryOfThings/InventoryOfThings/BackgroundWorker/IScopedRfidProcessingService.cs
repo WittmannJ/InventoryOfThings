@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using InventoryOfThings.Services;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System;
@@ -19,10 +20,12 @@ namespace InventoryOfThings.BackgroundWorker
     {
         private int executionCount = 0;
         private readonly ILogger _logger;
+        private readonly IRfidReaderService rfidReaderService;
 
-        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger)
+        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
         {
             _logger = logger;
+            this.rfidReaderService = rfidReaderService;
         }
 
         public async Task DoWork(CancellationToken stoppingToken)
@@ -34,6 +37,9 @@ namespace InventoryOfThings.BackgroundWorker
                 _logger.LogInformation(
                     "Scoped Processing Service is working. Count: {Count}", executionCount);
 
+                var testoutput = await rfidReaderService.getFirstProduct();
+                _logger.LogInformation($"Product-Id: {testoutput.Id}");
+
                 await Task.Delay(10000, stoppingToken);
             }
         }
@@ -42,6 +48,7 @@ namespace InventoryOfThings.BackgroundWorker
     public class ConsumeScopedServiceHostedService : BackgroundService
     {
         private readonly ILogger<ConsumeScopedServiceHostedService> _logger;
+        
 
         public ConsumeScopedServiceHostedService(IServiceProvider services, ILogger<ConsumeScopedServiceHostedService> logger)
         {

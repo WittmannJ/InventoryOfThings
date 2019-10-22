@@ -32,11 +32,13 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();
-
+            services.AddScoped<IRfidReaderService, RfidReaderService>();
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
             services.AddScoped<AppDbContext, AppDbContext>();
+
+            
         }
     }
 }

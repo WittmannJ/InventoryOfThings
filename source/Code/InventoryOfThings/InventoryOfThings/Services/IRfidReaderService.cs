@@ -11,5 +11,7 @@ namespace InventoryOfThings.Services
     {
         Task<List<RfidCard>> GetIds();
         Task<bool> AddId(string id);
+
+        Task<ProductDto> getFirstProduct();
     }
 }
