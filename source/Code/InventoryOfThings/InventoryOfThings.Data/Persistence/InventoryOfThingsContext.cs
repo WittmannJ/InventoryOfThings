@@ -23,7 +23,7 @@ namespace InventoryOfThings.Data.Persistence
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "InventoryOfThingsDb.db" };
+            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "InventoryOfThingsDbTest.db" };
             var connectionString = connectionStringBuilder.ToString();
             var connection = new SqliteConnection(connectionString);
 
@@ -50,6 +50,7 @@ namespace InventoryOfThings.Data.Persistence
             //        Id = Guid.NewGuid(),
             //        Amount = 1,
             //        Description = "long description",
+
             //        IsAvailable = true,
             //        IsWorking = true,
             //        Name = "RaspberryPi",
@@ -104,38 +105,53 @@ namespace InventoryOfThings.Data.Persistence
             //    Name = "Scanner",
             //};
 
-            //Container schrank1 = new Container()
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Name = "Schrank3",
-            //    Parent = null,
-            //};
+            Container Schrank1 = new Container()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Schrank1",
+                Description = "bla",
+                ShortDescription = "blub",
+                QR = null,
+                //Products = null,
+                //Parent = null,
+                ParentID = null
+            };
 
-            //Container schrank1Regal1 = new Container()
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Name = "Schrank1Regal1",
-            //    Parent = schrank1,
-            //    Products = new List<Product>()
-            //};
+            Container Regalfach1 = new Container()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Regalfach1",
+                Description = "Regalfach1 Kommentar",
+                ShortDescription = "Kurzer Regalfach1 Kommentar",
+                QR = null,
+                //Parent = Schrank1,
+                Products = null,
+                ParentID = Schrank1.Id
+            };
 
-            //Container schrank1Regal2 = new Container()
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Name = "Schrank1Regal2",
-            //    Parent = schrank1,
-            //    Products = new List<Product>()
+            Container Regalfach2 = new Container()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Regalfach2",
+                Description = "Regalfach2 Kommentar",
+                ShortDescription = "Kurzer Regalfach2 Kommentar",
+                QR = null,
+                //Parent = Schrank1,
+                Products = null,
+                ParentID = Schrank1.Id
+            };
 
-            //};
-
-            //Container schrank1Regal3 = new Container()
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Name = "Schrank1Regal3",
-            //    Parent = schrank1,
-            //    Products = new List<Product>()
-            //};
-
+            Container Regalfach3 = new Container()
+            {
+                Id = Guid.NewGuid(),
+                Name = "Regalfach3",
+                Description = "Regalfach3 Kommentar",
+                ShortDescription = "Kurzer Regalfach3 Kommentar",
+                QR = null,
+                //Parent = Schrank1,
+                Products = null,
+                ParentID = Schrank1.Id
+            };
             //schrank1Regal1.Products.Add(a);
             //a.Container = schrank1Regal1;
 
@@ -148,8 +164,7 @@ namespace InventoryOfThings.Data.Persistence
             //schrank1Regal3.Products.Add(d);
             //d.Container = schrank1Regal3;
 
-            //modelBuilder.Entity<Product>().HasData(a, b, c, d);
-            //modelBuilder.Entity<Container>().HasData(schrank1Regal1, schrank1Regal2, schrank1Regal3);
+            modelBuilder.Entity<Container>().HasData(Schrank1, Regalfach1, Regalfach2, Regalfach3);
 
             base.OnModelCreating(modelBuilder);
         }
