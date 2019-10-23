@@ -32,7 +32,7 @@ namespace InventoryOfThings.BackgroundWorker
         {
             while (!stoppingToken.IsCancellationRequested)
             {
-                executionCount++;
+                executionCount = (executionCount + 1) % 1000;
 
                 _logger.LogInformation(
                     "Scoped Processing Service is working. Count: {Count}", executionCount);
