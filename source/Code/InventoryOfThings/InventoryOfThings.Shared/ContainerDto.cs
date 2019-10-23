@@ -23,7 +23,7 @@ namespace InventoryOfThings.Shared
 
         public List<ProductDto> Products { get; set; }
 
-        //public Container Parent { get; set; }
+        public ContainerDto Parent { get; set; }
 
         public Guid? ParentID { get; set; }
     }

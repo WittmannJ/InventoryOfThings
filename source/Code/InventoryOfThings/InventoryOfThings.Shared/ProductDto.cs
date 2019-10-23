@@ -21,23 +21,17 @@ namespace InventoryOfThings.Shared
         public string ShortDescription { get; set; }
 
         [Required]
-        public string QR { get; set; }
-
-        public Guid? ParendId { get; set; }
-
-        public string DiscriminatorValue { get; set; }
-
-
-        [Required]
         public bool IsWorking { get; set; }
 
         [Required]
         public bool IsAvailable { get; set; }
-
+        
         [Required]
         public int? Amount { get; set; }
 
-        
         public string Picture { get; set; }
+
+        [Required]
+        public string QR { get; set; }
     }
 }
