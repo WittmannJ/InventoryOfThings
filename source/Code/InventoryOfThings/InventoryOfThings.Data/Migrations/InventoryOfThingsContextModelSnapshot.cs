@@ -14,62 +14,139 @@ namespace InventoryOfThings.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.1.11-servicing-32099");
+                .HasAnnotation("ProductVersion", "3.0.0");
 
-            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Component", b =>
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd();
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
 
-                    b.Property<string>("Description");
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
 
-                    b.Property<string>("Discriminator")
-                        .IsRequired();
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
 
-                    b.Property<string>("Name");
+                    b.Property<Guid?>("ParentID")
+                        .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("ParentId");
+                    b.Property<Guid?>("QR")
+                        .HasColumnType("TEXT");
 
-                    b.Property<string>("QR");
-
-                    b.Property<string>("ShortDescription");
+                    b.Property<string>("ShortDescription")
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ParentId");
+                    b.HasIndex("ParentID");
 
-                    b.ToTable("Components");
+                    b.ToTable("Containers");
 
-                    b.HasDiscriminator<string>("Discriminator").HasValue("Component");
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
+                            Description = "bla",
+                            Name = "Schrank1",
+                            ShortDescription = "blub"
+                        },
+                        new
+                        {
+                            Id = new Guid("c33a5a49-9e03-4704-9303-a33fbd42a526"),
+                            Description = "Regalfach1 Kommentar",
+                            Name = "Regalfach1",
+                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
+                            ShortDescription = "Kurzer Regalfach1 Kommentar"
+                        },
+                        new
+                        {
+                            Id = new Guid("6d860242-5cb8-4cfb-a2f9-44f5023184b5"),
+                            Description = "Regalfach2 Kommentar",
+                            Name = "Regalfach2",
+                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
+                            ShortDescription = "Kurzer Regalfach2 Kommentar"
+                        },
+                        new
+                        {
+                            Id = new Guid("491870ed-e655-47ce-98e6-da4e6d3dcb51"),
+                            Description = "Regalfach3 Kommentar",
+                            Name = "Regalfach3",
+                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
+                            ShortDescription = "Kurzer Regalfach3 Kommentar"
+                        });
+                });
+
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.ContainerProduct", b =>
+                {
+                    b.Property<Guid>("ContainerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ContainerId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ContainerProducts");
                 });
 
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Product", b =>
                 {
-                    b.HasBaseType("InventoryOfThings.Data.Core.Domain.Component");
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
 
-                    b.Property<int?>("Amount");
+                    b.Property<int?>("Amount")
+                        .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsAvailable");
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsWorking");
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("INTEGER");
 
-                    b.Property<string>("Picture");
+                    b.Property<bool>("IsWorking")
+                        .HasColumnType("INTEGER");
 
-                    b.ToTable("Product");
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
 
-                    b.HasDiscriminator().HasValue("Product");
+                    b.Property<string>("Picture")
+                        .HasColumnType("TEXT");
 
-                    b.HasData(
-                        new { Id = new Guid("21a3a668-aafb-4967-8b31-1f796df32190"), Description = "long description", Name = "RaspberryPi", QR = "1234", ShortDescription = "short description", Amount = 1, IsAvailable = true, IsWorking = true },
-                        new { Id = new Guid("e74ee33b-086c-4032-a545-ff553e86a17d"), Description = "long description2", Name = "RaspberryPi2", QR = "92362390432023", ShortDescription = "short description2", Amount = 1, IsAvailable = false, IsWorking = false }
-                    );
+                    b.Property<string>("QR")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShortDescription")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Component", b =>
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
-                    b.HasOne("InventoryOfThings.Data.Core.Domain.Component", "Parent")
+                    b.HasOne("InventoryOfThings.Data.Core.Domain.Container", "Parent")
                         .WithMany()
-                        .HasForeignKey("ParentId");
+                        .HasForeignKey("ParentID");
+                });
+
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.ContainerProduct", b =>
+                {
+                    b.HasOne("InventoryOfThings.Data.Core.Domain.Container", "Container")
+                        .WithMany("Products")
+                        .HasForeignKey("ContainerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

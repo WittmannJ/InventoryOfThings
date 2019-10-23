@@ -11,8 +11,6 @@ namespace InventoryOfThings.Data.Persistence.EntityConfig
     {
         public void Configure(EntityTypeBuilder<Product> builder)
         {
-            //Set characteristics for Component attributes
-            //e.g. builder.Property(b => b.Description).IsRequired().HasMaxLength(30);
         }
     }
 }

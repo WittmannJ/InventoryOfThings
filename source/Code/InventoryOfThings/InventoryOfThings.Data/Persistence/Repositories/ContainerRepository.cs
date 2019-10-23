@@ -6,9 +6,9 @@ using System.Text;
 
 namespace InventoryOfThings.Data.Persistence.Repositories
 {
-    public class ComponentRepository : Repository<Component>, IComponentRepository
+    public class ContainerRepository : Repository<Container>, IContainerRepository
     {
-        public ComponentRepository(InventoryOfThingsContext context) : base(context)
+        public ContainerRepository(InventoryOfThingsContext context) : base(context)
         {
         }
     }
