@@ -19,13 +19,13 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public Guid? QR { get; set; }
         
-        public virtual List<Container> Children { get; set; }
+        //public virtual List<ContainerContainer> Containers { get; set; }
 
-        public virtual List<Product> Products { get; set; }
+        public virtual List<ContainerProduct> Products { get; set; }
 
         public virtual Container Parent { get; set; }
 
-        public Guid ParentId { get; set; }
+        public Guid? ParentID { get; set; }
         #endregion
     }
 }

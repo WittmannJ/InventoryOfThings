@@ -27,10 +27,6 @@ namespace InventoryOfThings.Data.Core.Domain
         
         public string QR { get; set; }
 
-        public virtual Container Container { get; set; }
-
-        public Guid? ContainerId { get; set; }
-
         //This property should include information about potential dangers of the respective device e.g. soldering tools, etc.
         //public string SpecialInstructions { get; set; }
         #endregion

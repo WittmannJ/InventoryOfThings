@@ -13,6 +13,17 @@ namespace InventoryOfThings.Data.Persistence.EntityConfig
         {
             //Set characteristics for Component attributes
             //e.g. builder.Property(b => b.Description).IsRequired().HasMaxLength(30);
+
+            //builder.HasMany(c => c.Products)
+            //    .WithOne().HasForeignKey(c => c.ProductId);
+
+            //builder.HasMany(c => c.Containers)
+            //    .WithOne().HasForeignKey(c => c.ParentContainerId);
+
+            //builder.HasMany(c => c.Containers)
+            //    .WithOne().HasForeignKey(c => c.ChildContainerId);
+
+            //builder.HasOne(c => c.Parent).WithOne();
         }
     }
 }

@@ -14,12 +14,16 @@ namespace InventoryOfThings.Data.Persistence
         //public DbSet<Component> Components { get; set; }
         public DbSet<Product> Products { get; set; }
 
-        public DbSet<Container> Container { get; set; }
+        public DbSet<Container> Containers { get; set; }
+
+        public DbSet<ContainerProduct> ContainerProducts { get; set; }
+
+        //public DbSet<ContainerContainer> ContainerContainers { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "TEST.db" };
+            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "InventoryOfThingsDb.db" };
             var connectionString = connectionStringBuilder.ToString();
             var connection = new SqliteConnection(connectionString);
 
@@ -32,6 +36,9 @@ namespace InventoryOfThings.Data.Persistence
             //modelBuilder.ApplyConfiguration(new ComponentConfiguration());
             modelBuilder.ApplyConfiguration(new ProductConfiguration());
             modelBuilder.ApplyConfiguration(new ContainerConfiguration());
+            //modelBuilder.ApplyConfiguration(new ContainerContainerConfiguration());
+            modelBuilder.ApplyConfiguration(new ContainerProductConfiguration());
+
 
 
             //modelBuilder.Entity<Component>();
@@ -63,6 +70,87 @@ namespace InventoryOfThings.Data.Persistence
             //        QR = "92362390432023"
             //    }
             //);
+
+            /*1 Schrank
+             3 Regale
+             4 Produkte
+             Produkte sind jeweil den 3 Regalen zugeordnet
+             ParentId von Product wurde nicht gesetzt, sondern nur der Parten
+             */
+
+            //TODO: Klären, ob ich die ProductListe abfragen kann
+            //TODO: Komm ich vom Product auf die Location?
+            //Product a = new Product()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "RaspberryPi",
+            //};
+
+            //Product b = new Product()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "ArduinoKit",
+            //};
+
+            //Product c = new Product()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "AmazonDashButton",
+            //};
+
+            //Product d = new Product()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Scanner",
+            //};
+
+            //Container schrank1 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Schrank3",
+            //    Parent = null,
+            //};
+
+            //Container schrank1Regal1 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Schrank1Regal1",
+            //    Parent = schrank1,
+            //    Products = new List<Product>()
+            //};
+
+            //Container schrank1Regal2 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Schrank1Regal2",
+            //    Parent = schrank1,
+            //    Products = new List<Product>()
+
+            //};
+
+            //Container schrank1Regal3 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Schrank1Regal3",
+            //    Parent = schrank1,
+            //    Products = new List<Product>()
+            //};
+
+            //schrank1Regal1.Products.Add(a);
+            //a.Container = schrank1Regal1;
+
+            //schrank1Regal1.Products.Add(b);
+            //b.Container = schrank1Regal1;
+
+            //schrank1Regal2.Products.Add(c);
+            //c.Container = schrank1Regal2;
+
+            //schrank1Regal3.Products.Add(d);
+            //d.Container = schrank1Regal3;
+
+            //modelBuilder.Entity<Product>().HasData(a, b, c, d);
+            //modelBuilder.Entity<Container>().HasData(schrank1Regal1, schrank1Regal2, schrank1Regal3);
+
             base.OnModelCreating(modelBuilder);
         }
         #endregion

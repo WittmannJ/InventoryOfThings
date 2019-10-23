@@ -32,11 +32,9 @@ namespace InventoryOfThings.Services
                 Description = productToCreate.Description,
                 IsAvailable = productToCreate.IsAvailable,
                 IsWorking = productToCreate.IsWorking,
-                ParentId = productToCreate.ParentId,
                 Picture = null,
                 QR = productToCreate.QR,
                 //ToDo: delete this attribute or make it dynamic/ meaningful
-                Parent = null,
                 ShortDescription = productToCreate.ShortDescription
             };
 
@@ -72,10 +70,8 @@ namespace InventoryOfThings.Services
                 Id = productFromDatabase.Id,
                 Amount = productFromDatabase.Amount,
                 Description = productFromDatabase.Description,
-                DiscriminatorValue = productFromDatabase.DiscriminatorValue,
                 IsAvailable = productFromDatabase.IsAvailable,
                 IsWorking = productFromDatabase.IsWorking,
-                ParentId = productFromDatabase.ParentId,
                 Picture = productFromDatabase.Picture,
                 QR = productFromDatabase.QR,
                 ShortDescription = productFromDatabase.ShortDescription
