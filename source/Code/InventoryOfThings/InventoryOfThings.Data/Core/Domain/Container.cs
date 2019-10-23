@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace InventoryOfThings.Data.Core.Domain
 {
@@ -19,8 +18,6 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public Guid? QR { get; set; }
         
-        //public virtual List<ContainerContainer> Containers { get; set; }
-
         public virtual List<ContainerProduct> Products { get; set; }
 
         public virtual Container Parent { get; set; }
