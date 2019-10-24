@@ -56,12 +56,9 @@ namespace InventoryOfThings.Services
                 Id = product.Id,
                 Description = product.Description,
                 Amount = product.Amount,
-
                 IsAvailable = product.IsAvailable,
                 IsWorking = product.IsWorking,
                 ShortDescription = product.ShortDescription,
-                DiscriminatorValue = null,
-                ParentId = null,
                 Picture = null,
                 QR = null
 
