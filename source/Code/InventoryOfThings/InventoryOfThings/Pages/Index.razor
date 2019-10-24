@@ -4,6 +4,8 @@
 @using InventoryOfThings.JsInterOpClasses
 @inject IProductService ProductService
 @inject NavigationManager NavigationManager
+@using MatBlazor
+@using System.Threading
 
 <h1>Hello, world!</h1>
 Welcome to your new app.
@@ -20,6 +22,34 @@ Welcome to your new app.
     <p>Items in Inventar: @ProductCount </p>
     
 </div>
+
+
+<MatButton OnClick="@OpenDialogFromCode" Raised="true">Pick one</MatButton>
+
+
+<ol>
+    <li>
+        <MatTextField Label="What's your name?" @bind-Value="@name"></MatTextField>
+    </li>
+    <li>
+        <MatButton OnClick="@OpenDialog" Raised="true">Pick one</MatButton>
+    </li>
+    @if (animal != null)
+    {
+        <li>You chose: @animal</li>
+    }
+</ol>
+        <MatDialog @bind-IsOpen="@dialogIsOpen">
+            <MatDialogTitle>Hi @name</MatDialogTitle>
+            <MatDialogContent>
+                <p>What's your favorite animal?</p>
+                <MatTextField @bind-Value="@dialogAnimal"></MatTextField>
+            </MatDialogContent>
+            <MatDialogActions>
+                <MatButton OnClick="@(e => { dialogIsOpen = false; })">No Thanks</MatButton>
+                <MatButton OnClick="@OkClick">OK</MatButton>
+            </MatDialogActions>
+        </MatDialog>
 
 @code
 {
@@ -74,6 +104,28 @@ Welcome to your new app.
         return inputFromScanner;
         //var exampleJsInterop = new ExampleJsInterop(JsRuntime);
         //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
+    }
+
+    bool dialogIsOpen = false;
+    string name = null;
+    string animal = null;
+    string dialogAnimal = null;
+
+    void OpenDialog()
+    {
+        dialogAnimal = null;
+        dialogIsOpen = true;
+    }
+
+    void OkClick()
+    {
+        animal = dialogAnimal;
+        dialogIsOpen = false;
+    }
+    
+    
+    public void OpenDialogFromCode(){
+       dialogIsOpen = true;
     }
 
     [JSInvokable]
