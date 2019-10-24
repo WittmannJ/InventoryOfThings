@@ -5,23 +5,22 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Migrations\20190617155438_InitialTest.cs" />
-    <Compile Remove="Migrations\20190617155438_InitialTest.Designer.cs" />
-    <Compile Remove="Migrations\20190617160637_InitialTest.cs" />
-    <Compile Remove="Migrations\20190617160637_InitialTest.Designer.cs" />
-    <Compile Remove="Migrations\20190617163104_Initial.cs" />
-    <Compile Remove="Migrations\20190617163104_Initial.Designer.cs" />
-    <Compile Remove="Migrations\20190618070246_InitialDBSetup.cs" />
-    <Compile Remove="Migrations\20190618070246_InitialDBSetup.Designer.cs" />
+    <!--<PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.0.0" />-->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="3.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="3.0.0" />
+    <ProjectReference Include="..\InventoryOfThings.Shared\InventoryOfThings.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\InventoryOfThings.Shared\InventoryOfThings.Shared.csproj" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
 </Project>

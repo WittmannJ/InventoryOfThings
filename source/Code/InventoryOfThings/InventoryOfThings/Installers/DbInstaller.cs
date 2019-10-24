@@ -28,7 +28,7 @@ namespace InventoryOfThings.Installers
 
             // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-            services.AddScoped<IComponentRepository, ComponentRepository>();
+            services.AddScoped<IContainerRepository, ContainerRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();

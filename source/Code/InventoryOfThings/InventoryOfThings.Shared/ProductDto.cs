@@ -7,18 +7,31 @@ using System.Threading.Tasks;
 
 namespace InventoryOfThings.Shared
 {
-    public class ProductDto : ComponentDto
+    public class ProductDto
     {
+        public Guid Id { get; set; }
+
+        [Required]
+        public string Name { get; set; }
+
+        [Required]
+        public string Description { get; set; }
+
+        [Required]
+        public string ShortDescription { get; set; }
+
         [Required]
         public bool IsWorking { get; set; }
 
         [Required]
         public bool IsAvailable { get; set; }
-
+        
         [Required]
         public int? Amount { get; set; }
 
-        
         public string Picture { get; set; }
+
+        [Required]
+        public string QR { get; set; }
     }
 }
