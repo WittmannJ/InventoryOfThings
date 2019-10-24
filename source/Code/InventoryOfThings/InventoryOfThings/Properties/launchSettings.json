@@ -27,8 +27,8 @@
       "launchBrowser": true,
       "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
       "httpPort": 14760,
-      "useSSL": true,
-      "sslPort": 44304
+      "sslPort": 44304,
+      "useSSL": true
     }
   }
 }

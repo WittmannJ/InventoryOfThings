@@ -23,6 +23,7 @@ using System.IO;
 using InventoryOfThings.Installers;
 using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
 using Microsoft.Extensions.Hosting;
+using EmbeddedBlazorContent;
 
 namespace InventoryOfThings
 {
@@ -84,6 +85,8 @@ namespace InventoryOfThings
             });
 
             app.UseRouting();
+
+            app.UseEmbeddedBlazorContent(typeof(MatBlazor.BaseMatComponent).Assembly);
 
             app.UseEndpoints(endpoints =>
             {
