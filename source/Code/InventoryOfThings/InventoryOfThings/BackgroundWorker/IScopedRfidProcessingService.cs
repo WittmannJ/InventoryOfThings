@@ -65,8 +65,8 @@ namespace InventoryOfThings.BackgroundWorker
 
                 _logger.LogInformation(
                     "Scoped Processing Service is working. Count: {Count}", executionCount);
+                this.rfidReaderService.SaveRfidId($"Demo Id from ScopedRfidProcessingService: {executionCount}");
 
-                
                 //var testoutput = await rfidReaderService.getFirstProduct();
                 //_logger.LogInformation($"Product-Id: {testoutput.Id}");
 

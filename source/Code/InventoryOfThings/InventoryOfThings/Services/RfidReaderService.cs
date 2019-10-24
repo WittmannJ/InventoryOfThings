@@ -14,7 +14,10 @@ namespace InventoryOfThings.Services
 {
     public class RfidReaderService : IRfidReaderService
     {
-
+        public RfidReaderService()
+        {
+            LastReadRfidId = "Constructor";
+        }
         public string LastReadRfidId { get; set; }
 
         //private readonly IProductRepository _productRepository;
