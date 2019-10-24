@@ -19,7 +19,7 @@ namespace InventoryOfThings.Installers
     {
         public void InstallServices(IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDb"));
+            //services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDb"));
 
             services.AddEntityFrameworkSqlite()
             .AddDbContext<InventoryOfThingsContext>();
@@ -32,7 +32,7 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();
-            services.AddScoped<IRfidReaderService, RfidReaderService>();
+            services.AddSingleton<IRfidReaderService, RfidReaderService>();
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();

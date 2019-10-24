@@ -24,7 +24,7 @@ namespace InventoryOfThings.BackgroundWorker
             _rfidReaderService = rfidReaderService;
         }
 
-        private async void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        private void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             //"1523286142\r\n1523286142\r\n"
             // Write the incoming data

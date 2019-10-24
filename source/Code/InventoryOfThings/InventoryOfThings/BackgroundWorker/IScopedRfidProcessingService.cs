@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.IO.Ports;
 
 namespace InventoryOfThings.BackgroundWorker
 {
@@ -21,15 +22,43 @@ namespace InventoryOfThings.BackgroundWorker
         private int executionCount = 0;
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
+        //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
+        private readonly SerialPort port = new SerialPort("COM5", 9600);
+        
 
         public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
         {
             _logger = logger;
             this.rfidReaderService = rfidReaderService;
+            port.ReadBufferSize = 4;
+            port.DataReceived += new SerialDataReceivedEventHandler(port_DataReceived);
+        }
+
+        private void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            byte[] rfidIdInBytesBuffer = new byte[4];
+            var numberOfBytesRead = port.Read(rfidIdInBytesBuffer,0,4);
+            if(numberOfBytesRead < 4 || numberOfBytesRead > 4)
+            {
+                //we expect 4 bytes since a rfid-card's id consists of exactly that amount, so if we do not get 4 Bytes, then something went wrong!
+                return;
+            }
+            var rfidId = BitConverter.ToUInt32(rfidIdInBytesBuffer,0);
+            _logger.LogInformation($"Saved the RfidId: {rfidId} in the rfidReaderService");
+            _logger.LogInformation($"This Id: [{this.rfidReaderService.getLastScannedRfidId()}] was saved in the rfidReaderService");
+            this.rfidReaderService.SaveRfidId(""+rfidId);
         }
 
         public async Task DoWork(CancellationToken stoppingToken)
         {
+            try
+            {
+                port.Open();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+            }
             while (!stoppingToken.IsCancellationRequested)
             {
                 executionCount = (executionCount + 1) % 1000;
@@ -37,10 +66,11 @@ namespace InventoryOfThings.BackgroundWorker
                 _logger.LogInformation(
                     "Scoped Processing Service is working. Count: {Count}", executionCount);
 
-                var testoutput = await rfidReaderService.getFirstProduct();
-                _logger.LogInformation($"Product-Id: {testoutput.Id}");
+                
+                //var testoutput = await rfidReaderService.getFirstProduct();
+                //_logger.LogInformation($"Product-Id: {testoutput.Id}");
 
-                await Task.Delay(10000, stoppingToken);
+                await Task.Delay(5000, stoppingToken);
             }
         }
     }

@@ -10,8 +10,12 @@ namespace InventoryOfThings.Services
     public interface IRfidReaderService
     {
         Task<List<RfidCard>> GetIds();
-        Task<bool> AddId(string id);
+        Task<bool> AddId(string id);        
 
         Task<ProductDto> getFirstProduct();
+
+        bool SaveRfidId(string rfidId);
+
+        string getLastScannedRfidId();
     }
 }

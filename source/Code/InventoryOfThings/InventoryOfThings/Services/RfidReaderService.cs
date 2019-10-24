@@ -15,12 +15,14 @@ namespace InventoryOfThings.Services
     public class RfidReaderService : IRfidReaderService
     {
 
-        private readonly IProductRepository _productRepository;
+        public string LastReadRfidId { get; set; }
 
-        public RfidReaderService(IUnitOfWork uow)
-        {
-            _productRepository = uow.Products;
-        }
+        //private readonly IProductRepository _productRepository;
+
+        //public RfidReaderService(IUnitOfWork uow)
+        //{
+        //    _productRepository = uow.Products;
+        //}
 
         //private readonly AppDbContext appDbContext;
 
@@ -31,40 +33,42 @@ namespace InventoryOfThings.Services
         
         public async Task<bool> AddId(string id)
         {
-            var success = await _productRepository.CreateProduct(new Data.Core.Domain.Product());
+            //var success = await _productRepository.CreateProduct(new Data.Core.Domain.Product());
 
-            return success;
-            //await appDbContext.rfidCards.AddAsync(new RfidCard(id));
-            //return await appDbContext.SaveChangesAsync() > 0;
-            //throw new NotImplementedException();
+            //return success;
+            ////await appDbContext.rfidCards.AddAsync(new RfidCard(id));
+            ////return await appDbContext.SaveChangesAsync() > 0;
+            throw new NotImplementedException();
         }
 
         public async Task<ProductDto> getFirstProduct()
         {
-            //var product = await _productRepository.Get(Guid.Parse("21a3a668-aafb-4967-8b31-1f796df32190"));
-            var products = await _productRepository.GetAll();
-            var product = products.FirstOrDefault();
+            ////var product = await _productRepository.Get(Guid.Parse("21a3a668-aafb-4967-8b31-1f796df32190"));
+            //var products = await _productRepository.GetAll();
+            //var product = products.FirstOrDefault();
 
-            if(product == null)
-            {
-                return new ProductDto { Id = Guid.NewGuid() };
-            }
+            //if(product == null)
+            //{
+            //    return new ProductDto { Id = Guid.NewGuid() };
+            //}
 
-            var productdto = new ProductDto
-            {
-                Name = product.Name,
-                Id = product.Id,
-                Description = product.Description,
-                Amount = product.Amount,
-                IsAvailable = product.IsAvailable,
-                IsWorking = product.IsWorking,
-                ShortDescription = product.ShortDescription,
-                Picture = null,
-                QR = null
+            //var productdto = new ProductDto
+            //{
+            //    Name = product.Name,
+            //    Id = product.Id,
+            //    Description = product.Description,
+            //    Amount = product.Amount,
+            //    IsAvailable = product.IsAvailable,
+            //    IsWorking = product.IsWorking,
+            //    ShortDescription = product.ShortDescription,
+            //    Picture = null,
+            //    QR = null
 
-            };
+            //};
 
-            return productdto;
+            //return productdto;
+            throw new NotImplementedException();
+
         }
 
         public async Task<List<RfidCard>> GetIds()
@@ -73,6 +77,23 @@ namespace InventoryOfThings.Services
             throw new NotImplementedException();
         }
 
-        
+        public bool SaveRfidId(string rfidId)
+        {
+            try
+            {
+                this.LastReadRfidId = rfidId;
+                return true;
+            }
+            catch
+            {
+                //Todo: use ILogger to log error
+                return false;
+            }
+        }
+
+        public string getLastScannedRfidId()
+        {
+            return this.LastReadRfidId;
+        }
     }
 }
