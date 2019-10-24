@@ -58,7 +58,7 @@ Welcome to your new app.
 
     ProductDto Product = new ProductDto();
 
-    string message = "Falsch";
+    //string message = "Falsch";
 
     protected override async Task OnInitializedAsync()
     {
@@ -134,25 +134,36 @@ Welcome to your new app.
     public async void NavigateToProductDetailPage(string productId)
     {
         //Überprüfung, ob es sich beim eingescannten Code um eine valide Guid handelt
-        if (productId.Length != 32 || (productId.ElementAt(8).Equals("-") == false || productId.ElementAt(12).Equals("-") == false
-            || productId.ElementAt(16).Equals("-") == false || productId.ElementAt(20).Equals("-") == false))
+        /* if (productId.Length != 32 || (productId.ElementAt(8).Equals("-") == false || productId.ElementAt(12).Equals("-") == false
+             || productId.ElementAt(16).Equals("-") == false || productId.ElementAt(20).Equals("-") == false))
+         {
+             await JsRuntime.InvokeAsync<object>("ShowAlert", message);
+         }*/
+
+        try
         {
-            await JsRuntime.InvokeAsync<object>("ShowAlert", message);
+            Guid productGuiD = new Guid(productId);
+
+            Product = await ProductService.GetProductByIdAsync(productGuiD);
+
+            //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
+            if (Product == null)
+                {
+                    await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicht im Inventar");
+                }
+            else
+                {
+            //Weiterleitung auf die ProductDetailPage
+                    NavigationManager.NavigateTo($"/blazor/product/{productId}");
+                }
+        } 
+        //Geht in den Catch-Block wenn beim Einlesen des QR Codes ein Fehler auftritt.
+        catch (Exception ex)
+        {
+            await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
         }
 
-        Guid productGuiD = new Guid(productId);
-
-        Product = await ProductService.GetProductByIdAsync(productGuiD);
-
-        //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
-        if (Product == null)
-        {
-            await JsRuntime.InvokeAsync<object>("ShowAlert", message);
-        }
-        else
-        {
-            NavigationManager.NavigateTo($"/blazor/product/{productId}");
-        }
+        
 
 
     }
