@@ -17,13 +17,13 @@ Welcome to your new app.
 <h2>Statistiken</h2>
 
 <div>
-    
-    
+
+
     <p>Items in Inventar: @ProductCount </p>
-    
+
 </div>
 
-
+<!--
 <MatButton OnClick="@OpenDialogFromCode" Raised="true">Pick one</MatButton>
 
 
@@ -50,6 +50,7 @@ Welcome to your new app.
                 <MatButton OnClick="@OkClick">OK</MatButton>
             </MatDialogActions>
         </MatDialog>
+-->
 
 @code
 {
@@ -122,17 +123,18 @@ Welcome to your new app.
         animal = dialogAnimal;
         dialogIsOpen = false;
     }
-    
-    
-    public void OpenDialogFromCode(){
-       dialogIsOpen = true;
+
+
+    public void OpenDialogFromCode()
+    {
+        dialogIsOpen = true;
     }
 
     [JSInvokable]
     public async void NavigateToProductDetailPage(string productId)
     {
         //Überprüfung, ob es sich beim eingescannten Code um eine valide Guid handelt
-        if(productId.Length != 32 || (productId.ElementAt(8).Equals("-") == false || productId.ElementAt(12).Equals("-") == false
+        if (productId.Length != 32 || (productId.ElementAt(8).Equals("-") == false || productId.ElementAt(12).Equals("-") == false
             || productId.ElementAt(16).Equals("-") == false || productId.ElementAt(20).Equals("-") == false))
         {
             await JsRuntime.InvokeAsync<object>("ShowAlert", message);
@@ -143,7 +145,7 @@ Welcome to your new app.
         Product = await ProductService.GetProductByIdAsync(productGuiD);
 
         //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
-        if(Product == null)
+        if (Product == null)
         {
             await JsRuntime.InvokeAsync<object>("ShowAlert", message);
         }
