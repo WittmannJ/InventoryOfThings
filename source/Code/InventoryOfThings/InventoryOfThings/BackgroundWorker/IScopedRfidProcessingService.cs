@@ -23,30 +23,44 @@ namespace InventoryOfThings.BackgroundWorker
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
         //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
-        private readonly SerialPort port = new SerialPort("COM5", 9600);
+        private readonly SerialPort port = new SerialPort("COM5", 9600,Parity.None,8,StopBits.One);
         
 
         public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
         {
             _logger = logger;
             this.rfidReaderService = rfidReaderService;
-            port.ReadBufferSize = 4;
+            //port.ReadBufferSize = 4;
             port.DataReceived += new SerialDataReceivedEventHandler(port_DataReceived);
+            //port.DtrEnable = true;
+            port.RtsEnable = true;
+            port.Handshake = Handshake.None;
+
         }
 
         private void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            byte[] rfidIdInBytesBuffer = new byte[4];
-            var numberOfBytesRead = port.Read(rfidIdInBytesBuffer,0,4);
-            if(numberOfBytesRead < 4 || numberOfBytesRead > 4)
+            //byte[] rfidIdInBytesBuffer = new byte[4];
+            //var numberOfBytesRead = port.Read(rfidIdInBytesBuffer,0,4);
+            var bufferSize = port.BytesToRead;
+            if (bufferSize >= 4)
             {
-                //we expect 4 bytes since a rfid-card's id consists of exactly that amount, so if we do not get 4 Bytes, then something went wrong!
-                return;
+                byte[] data = new byte[bufferSize];
+                port.Read(data, 0, bufferSize);
+                UInt32 result = BitConverter.ToUInt32(data, 0);
+                Console.WriteLine(result);
+
             }
-            var rfidId = BitConverter.ToUInt32(rfidIdInBytesBuffer,0);
-            _logger.LogInformation($"Saved the RfidId: {rfidId} in the rfidReaderService");
-            _logger.LogInformation($"This Id: [{this.rfidReaderService.getLastScannedRfidId()}] was saved in the rfidReaderService");
-            this.rfidReaderService.SaveRfidId(""+rfidId);
+            //if(numberOfBytesRead < 4 || numberOfBytesRead > 4)
+            //{
+            //    //we expect 4 bytes since a rfid-card's id consists of exactly that amount, so if we do not get 4 Bytes, then something went wrong!
+            //    return;
+            //}
+            //var rfidId = BitConverter.ToUInt32(rfidIdInBytesBuffer,0);
+            //port.DiscardInBuffer();
+            //_logger.LogInformation($"Saved the RfidId: {rfidId} in the rfidReaderService");
+            //_logger.LogInformation($"This Id: [{this.rfidReaderService.getLastScannedRfidId()}] was saved in the rfidReaderService");
+            //this.rfidReaderService.SaveRfidId(""+rfidId);
         }
 
         public async Task DoWork(CancellationToken stoppingToken)
@@ -65,7 +79,7 @@ namespace InventoryOfThings.BackgroundWorker
 
                 _logger.LogInformation(
                     "Scoped Processing Service is working. Count: {Count}", executionCount);
-                this.rfidReaderService.SaveRfidId($"Demo Id from ScopedRfidProcessingService: {executionCount}");
+                //this.rfidReaderService.SaveRfidId($"Demo Id from ScopedRfidProcessingService: {executionCount}");
 
                 //var testoutput = await rfidReaderService.getFirstProduct();
                 //_logger.LogInformation($"Product-Id: {testoutput.Id}");

@@ -102,8 +102,12 @@ void dump_byte_array_old(byte *buffer, byte bufferSize) {
   
 }
 
-void dump_byte_array(byte *buffer, byte bufferSize){
+void dump_byte_array_old2(byte *buffer, byte bufferSize){
   for(byte i = 0; i < bufferSize; i++){
     Serial.write(buffer[i]);
   }
+}
+
+void dump_byte_array(byte *buffer, byte bufferSize){
+  Serial.write(buffer, bufferSize);
 }
