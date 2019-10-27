@@ -33,7 +33,6 @@ Welcome to your new app.
 
     protected override async Task OnInitializedAsync()
     {
-
         LoadData();
     }
 
@@ -41,8 +40,7 @@ Welcome to your new app.
     {
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SimulateScan");
     }
-
-    
+     
     private async void LoadData()
     {
         ProductCount = await ProductService.GetCountOfProducts();
@@ -65,7 +63,6 @@ Welcome to your new app.
     }
 
     
-
     [JSInvokable]
     public async void NavigateToProductDetailPage(string productId)
     {
@@ -75,11 +72,10 @@ Welcome to your new app.
          {
              await JsRuntime.InvokeAsync<object>("ShowAlert", message);
          }*/
-
+        
         try
         {
             Guid productGuiD = new Guid(productId);
-
             Product = await ProductService.GetProductByIdAsync(productGuiD);
 
             //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
@@ -98,11 +94,5 @@ Welcome to your new app.
         {
             await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
         }
-
-        
-
-
     }
-
-
 }
