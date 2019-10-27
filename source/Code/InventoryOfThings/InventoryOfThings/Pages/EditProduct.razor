@@ -34,19 +34,19 @@
         <label>Ist verfügbar:</label>
         <div>
             <InputCheckbox @bind-Value="@product.IsAvailable" />
-            <ValidationMessage For="@(() => Product.IsAvailable)" />
+            <ValidationMessage For="@(() => product.IsAvailable)" />
         </div>
     </div><div class="form-field">
         <label>Ist einsatzbereit:</label>
         <div>
             <InputCheckbox @bind-Value="@product.IsWorking" />
-            <ValidationMessage For="@(() => Product.IsWorking)" />
+            <ValidationMessage For="@(() => product.IsWorking)" />
         </div>
     </div><div class="form-field">
         <label>QR Code:</label>
         <div>
             <InputText @bind-Value="@product.QR" />
-            <ValidationMessage For="@(() => Product.QR)" />
+            <ValidationMessage For="@(() => product.QR)" />
         </div>
     </div><div class="form-field">
         <label>Menge:</label>
@@ -71,7 +71,7 @@
 
     public string Message { get; set; }
 
-    ProductDto Product = new ProductDto();
+    //ProductDto Product = new ProductDto();
 
     ProductDto product = new ProductDto();
 
@@ -90,11 +90,6 @@
 
     async Task UpdateProductPls()
     {
-
-        product = await ProductService.GetProductByIdAsync(productId);
-
-        product.Name = "jbusse.de";
-
         var success = await ProductService.UpdateProductAsync(product);
         NavigationManager.NavigateTo("/blazor/inventory");
     }
