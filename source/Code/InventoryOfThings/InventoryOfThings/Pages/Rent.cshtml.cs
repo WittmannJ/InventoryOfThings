@@ -21,7 +21,7 @@ namespace InventoryOfThings.Pages
         }
         public async Task<IActionResult> OnGet(Guid productId)
         {
-            Product = await _uow.Products.Get(productId);
+            Product = await _uow.Products.GetAsync(productId);
 
             if(Product == null)
             {

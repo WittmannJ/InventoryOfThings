@@ -1,5 +1,6 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Shared;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,6 +15,8 @@ namespace InventoryOfThings.Data.Core.Repositories
 
         Task<bool> RentProduct(Guid id);
 
-        Task<bool> CreateProduct(Product product);
+        void CreateProduct(Product product);
+
+        void UpdateProduct(ProductDto productWithChanges);
     }
 }
