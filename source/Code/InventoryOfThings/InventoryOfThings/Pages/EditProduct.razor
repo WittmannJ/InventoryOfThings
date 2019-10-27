@@ -91,10 +91,6 @@
     async Task UpdateProductPls()
     {
 
-        product = await ProductService.GetProductByIdAsync(productId);
-
-        product.Name = "jbusse.de";
-
         var success = await ProductService.UpdateProductAsync(product);
         NavigationManager.NavigateTo("/blazor/inventory");
     }
