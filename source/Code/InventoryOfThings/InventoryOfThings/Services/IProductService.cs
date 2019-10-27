@@ -24,8 +24,5 @@ namespace InventoryOfThings.Services
         Task<bool> ReturnProduct(Guid id);
 
         Task<bool> RentProduct(Guid id);
-
-        
-
     }
 }

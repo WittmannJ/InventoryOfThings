@@ -19,20 +19,28 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public void Add(TEntity entity) => this.Context.Set<TEntity>().Add(entity);
 
+        public async void AddAsync(TEntity entity) => await this.Context.Set<TEntity>().AddAsync(entity);
+
         public void AddRange(IEnumerable<TEntity> entities) => this.Context.Set<TEntity>().AddRange(entities);
+
+        public async void AddRangeAsync(IEnumerable<TEntity> entities) => await this.Context.Set<TEntity>().AddRangeAsync(entities);
 
         public void Attach(TEntity entity) => this.Context.Set<TEntity>().Attach(entity);
 
         public void Edit(TEntity entity) => this.Context.Entry(entity).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
 
-        public TEntity FindOne(Expression<Func<TEntity, bool>> predicate)
+        public async Task<TEntity> FindOneAsync(Expression<Func<TEntity, bool>> predicate)
         {
-            return (TEntity)Context.Set<TEntity>().Where(predicate).FirstOrDefault();
+            return await Context.Set<TEntity>().Where(predicate).FirstOrDefaultAsync();
         }
 
-        public async Task<TEntity> Get(Guid id) => await this.Context.Set<TEntity>().FindAsync(id);
+        public TEntity Get(Guid id) => this.Context.Set<TEntity>().Find(id);
 
-        public async Task<IEnumerable<TEntity>> GetAll() => await this.Context.Set<TEntity>().ToListAsync();
+        public async Task<TEntity> GetAsync(Guid id) => await this.Context.Set<TEntity>().FindAsync(id);
+
+        public IEnumerable<TEntity> GetAll() => this.Context.Set<TEntity>().ToList();
+
+        public async Task<IEnumerable<TEntity>> GetAllAsync() => await this.Context.Set<TEntity>().ToListAsync();
 
         public bool HasChanges() => this.Context.ChangeTracker.HasChanges();
 
@@ -40,6 +48,6 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public void RemoveRange(IEnumerable<TEntity> entities) => this.Context.Set<TEntity>().RemoveRange(entities);
 
-        public async Task<int> GetCount() => await this.Context.Set<TEntity>().CountAsync();
+        public async Task<int> GetCountAsync() => await this.Context.Set<TEntity>().CountAsync();
     }
 }

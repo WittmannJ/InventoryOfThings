@@ -1,6 +1,7 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,11 +15,20 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         {
         }
 
-        public async Task<bool> CreateProduct(Product product)
+        /// <summary>
+        /// Create a new product in the database
+        /// </summary>
+        /// <param name="product">product which should be created in the database</param>
+        /// <returns></returns>
+        //public async Task<bool> CreateProduct(Product product)
+        //{
+        //    await this.Context.AddAsync(product);
+        //    var created = await this.Context.SaveChangesAsync();
+        //    return created > 0;
+        //}
+        public void CreateProduct(Product product)
         {
-            await this.Context.AddAsync(product);
-            var created = await this.Context.SaveChangesAsync();
-            return created > 0;
+            this.Context.AddAsync(product);
         }
 
         /// <summary>
@@ -40,6 +50,8 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             else if (product.IsAvailable)
             {
                 product.IsAvailable = false;
+                //TODO: Testen, ob das funktioniert - eventuell auch mit EDIT möglich
+                this.Context.Update(product);
                 return true;
             }
 
@@ -65,10 +77,34 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             else if (!product.IsAvailable)
             {
                 product.IsAvailable = true;
+                this.Context.Update(product);
                 return true;
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Update product record in database
+        /// </summary>
+        /// <param name="productWithChanges">Object with the needed changes</param>
+        public void UpdateProduct (ProductDto productWithChanges)
+        {
+            // Get product from db
+            Product product = GetAsync(productWithChanges.Id).Result;
+
+            // Modify product
+            product.Name = productWithChanges.Name;
+            product.Description = productWithChanges.Description;
+            product.ShortDescription = productWithChanges.ShortDescription;
+            product.IsWorking = productWithChanges.IsWorking;
+            product.IsAvailable = productWithChanges.IsAvailable;
+            product.Amount = productWithChanges.Amount;
+            product.Picture = productWithChanges.Picture;
+            product.QR = productWithChanges.QR;
+
+            // Update-Function 
+            Context.Update(product);
         }
     }
 }

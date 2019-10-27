@@ -8,15 +8,23 @@ namespace InventoryOfThings.Data.Core.Repositories
 {
     public interface IRepository<TEntity> where TEntity : class
     {
-        Task<TEntity> Get(Guid id);
+        TEntity Get(Guid id);
 
-        Task<IEnumerable<TEntity>> GetAll();
+        Task<TEntity> GetAsync(Guid id);
 
-        TEntity FindOne(Expression<Func<TEntity, bool>> predicate);
+        IEnumerable<TEntity> GetAll();
+
+        Task<IEnumerable<TEntity>> GetAllAsync();
+
+        Task<TEntity> FindOneAsync(Expression<Func<TEntity, bool>> predicate);
 
         void Add(TEntity entity);
 
+        void AddAsync(TEntity entity);
+
         void AddRange(IEnumerable<TEntity> entities);
+
+        void AddRangeAsync(IEnumerable<TEntity> entities);
 
         void Remove(TEntity entity);
 
@@ -28,6 +36,6 @@ namespace InventoryOfThings.Data.Core.Repositories
 
         bool HasChanges();
 
-        Task<int> GetCount();
+        Task<int> GetCountAsync();
     }
 }
