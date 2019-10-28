@@ -45,10 +45,13 @@ namespace InventoryOfThings.BackgroundWorker
             var bufferSize = port.BytesToRead;
             if (bufferSize >= 4)
             {
-                byte[] data = new byte[bufferSize];
-                port.Read(data, 0, bufferSize);
-                UInt32 result = BitConverter.ToUInt32(data, 0);
-                Console.WriteLine(result);
+                //byte[] data = new byte[bufferSize];
+                //port.Read(data, 0, bufferSize);
+                var data = port.ReadLine();
+                //UInt32 result = BitConverter.ToUInt32(data, 0);
+                this.rfidReaderService.SaveRfidId("" + data);
+                _logger.LogInformation($"Saved the RfidId: {data} in the rfidReaderService");
+
 
             }
             //if(numberOfBytesRead < 4 || numberOfBytesRead > 4)

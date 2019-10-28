@@ -43,6 +43,11 @@ MFRC522 mfrc522[NR_OF_READERS];   // Create MFRC522 instance.
 /**
  * Initialize.
  */
+
+ union ArrayToInteger {
+  byte array[4];
+ uint32_t integer;
+};
 void setup() {
 
   Serial.begin(9600); // Initialize serial communications with the PC
@@ -108,6 +113,20 @@ void dump_byte_array_old2(byte *buffer, byte bufferSize){
   }
 }
 
+void dump_byte_array_old3(byte *buffer, byte bufferSize){
+  for(byte i = 0; i < bufferSize; i++){
+    uint8_t byte2send = buffer[i];
+    Serial.write(byte2send);
+  }
+  Serial.println();
+  //Serial.write(buffer, bufferSize);
+  //Serial.println(buffer);
+}
 void dump_byte_array(byte *buffer, byte bufferSize){
-  Serial.write(buffer, bufferSize);
+   ArrayToInteger converter; //Create a converter
+  for(byte i = 0; i< bufferSize; i++){
+    converter.array[i] = buffer[i];
+  }
+  Serial.println(converter.integer);
+   
 }
