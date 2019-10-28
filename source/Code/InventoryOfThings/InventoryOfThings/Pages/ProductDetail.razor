@@ -3,9 +3,37 @@
 @inject IProductService ProductService
 @inject NavigationManager NavigationManager
 
-<h3>The product Id is @productId!</h3>
+<h3>Sie haben das folgende Item ausgewählt:</h3>
+
+<br />
+
 @if (Product != null)
 {
+    <div>
+        ID: @productId
+    </div>
+    <div>
+        Name: @Product.Name
+    </div>
+    <div>
+        Beschreibung: @Product.Description
+    </div>
+    <div>
+        Zustand: @if (Product.IsWorking)
+        {
+            <a>Funktionsfähig</a>
+        }
+        else
+        {
+            <a>Nicht funktionsfähig</a>
+        }
+    </div>
+    <div>
+        Anzahl: @Product.Amount
+    </div>
+
+    <br />
+
     <div>
         Status: @if (Product.IsAvailable)
         {

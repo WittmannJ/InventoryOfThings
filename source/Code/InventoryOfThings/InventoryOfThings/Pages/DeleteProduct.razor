@@ -1,0 +1,104 @@
+﻿@page "/product/delete/{productId:guid}"
+@using InventoryOfThings.Services
+@inject IProductService ProductService
+@inject NavigationManager NavigationManager
+
+<h3>Wollen Sie das folgende Item wirklich löschen?</h3>
+
+<br />
+
+@if (Product != null)
+{
+    <div>
+        ID: @productId
+    </div>
+    <div>
+        Name: @Product.Name
+    </div>
+    <div>
+        Beschreibung: @Product.Description
+    </div>
+    <div>
+        Zustand: @if (Product.IsWorking)
+        {
+            <a>Funktionsfähig</a>
+        }
+        else
+        {
+            <a>Nicht funktionsfähig</a>
+        }
+    </div>
+    <div>
+        Status: @if (Product.IsAvailable)
+        {
+            <a>verfügbar</a>
+        }
+        else
+        {
+            <a>ausgeliehen</a>
+        }
+    </div>
+    <div>
+        Anzahl: @Product.Amount
+    </div>
+    <br />
+
+    <button class="btn btn-danger" @onclick="DeleteProductAsync">Ja</button>
+}
+
+@if (Message != null)
+{
+    <div class="alert alert-success" role="alert">
+        @Message
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="gotoAllProducts">Zurück</button>
+
+
+
+
+@code {
+
+
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
+    [Parameter]
+    public Guid productId { get; set; }
+
+    public string Message { get; set; }
+
+    ProductDto Product = new ProductDto();
+
+    /// <summary>
+    /// If the Parameter productId is set then this method gets called.
+    /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
+    /// </summary>
+    /// <returns></returns>
+    /// <exception></exception>
+    protected async override Task OnParametersSetAsync()
+    {
+        Product = await ProductService.GetProductByIdAsync(productId);
+    }
+
+    public async void DeleteProductAsync()
+    {
+        var success = await ProductService.DeleteProductAsync(productId);
+        if (success)
+        {
+            Message = "Produkt wurde erfolgreich gelöscht!";
+        }
+        else
+        {
+            Message = "Fehler...";
+        }
+
+    }
+
+    public async void gotoAllProducts()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+
+}
