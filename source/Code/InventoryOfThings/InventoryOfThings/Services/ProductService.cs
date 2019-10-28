@@ -16,17 +16,19 @@ namespace InventoryOfThings.Services
 
         private readonly IProductRepository _productRepository;
 
+        private readonly IUnitOfWork _unitOfWork;
+
         public ProductService(IUnitOfWork uow)
         {
             _productRepository = uow.Products;
+            _unitOfWork = uow;
         }
 
         public async Task<bool> CreateProductAsync(ProductDto productToCreate)
         {
-            var newProductId = Guid.NewGuid();
             var product = new Product
             {
-                Id = newProductId,
+                Id = Guid.NewGuid(),
                 Name = productToCreate.Name,
                 Amount = productToCreate.Amount,
                 Description = productToCreate.Description,
@@ -38,26 +40,32 @@ namespace InventoryOfThings.Services
                 ShortDescription = productToCreate.ShortDescription
             };
 
-            var success = await _productRepository.CreateProduct(product);
+            _productRepository.CreateProduct(product);
+            var success = await _unitOfWork.CompleteAsync();
 
-            return success;
-
+            return success > 0;
         }
 
-        public Task<bool> DeleteProductAsync(Guid productId)
+        public async Task<bool> DeleteProductAsync(Guid productId)
         {
-            throw new NotImplementedException();
+            var product = await _productRepository.GetAsync(productId);
+
+            _productRepository.Remove(product);
+
+            var databaseOperationResult = await _unitOfWork.CompleteAsync();
+
+            return databaseOperationResult > 0;
         }
 
         public async Task<int> GetCountOfProducts()
         {
-            var countOfProducts = await _productRepository.GetCount();
+            var countOfProducts = await _productRepository.GetCountAsync();
             return countOfProducts; 
         }
 
         public async Task<ProductDto> GetProductByIdAsync(Guid productId)
         {
-            var productFromDatabase = await _productRepository.Get(productId);
+            var productFromDatabase = await _productRepository.GetAsync(productId);
 
             if (productFromDatabase == null)
             {
@@ -84,7 +92,7 @@ namespace InventoryOfThings.Services
         {
             List<ProductDto> products = new List<ProductDto>();
 
-            var productsFromDatabase = await _productRepository.GetAll();
+            var productsFromDatabase = await _productRepository.GetAllAsync();
 
             foreach(Product productFromDatabase in productsFromDatabase)
             {
@@ -100,7 +108,6 @@ namespace InventoryOfThings.Services
                 };
                 products.Add(productDtoToAdd);
 
-
             }
            
             return products;
@@ -109,18 +116,29 @@ namespace InventoryOfThings.Services
         public async Task<bool> RentProduct(Guid id)
         {
             var success = await _productRepository.RentProduct(id);
-            return success;
+            int databaseOperationSuccess = 0;
+
+            if (success)
+            {
+                 databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            }
+
+            return databaseOperationSuccess > 0;
         }
 
         public async Task<bool> ReturnProduct(Guid id)
         {
             var success = await _productRepository.ReturnProduct(id);
-            return success;
+            var databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            return databaseOperationSuccess > 0;
         }
 
-        public Task<bool> UpdateProductAsync(ProductDto productToUpdate)
+        public async Task<bool> UpdateProductAsync(ProductDto productWithChanges)
         {
-            throw new NotImplementedException();
+            _productRepository.UpdateProduct(productWithChanges);
+            var databaseOperationResult = await _unitOfWork.CompleteAsync();
+
+            return databaseOperationResult > 0;
         }
     }
 }

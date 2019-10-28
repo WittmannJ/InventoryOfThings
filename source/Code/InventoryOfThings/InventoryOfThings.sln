@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings", "Invent
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Data", "InventoryOfThings.Data\InventoryOfThings.Data.csproj", "{854DCFFF-71E6-4B2B-86AF-9E12FBC7BB5B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryOfThings.Shared", "InventoryOfThings.Shared\InventoryOfThings.Shared.csproj", "{A1FDDD74-27D4-4E80-8647-133844B0F6C9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Shared", "InventoryOfThings.Shared\InventoryOfThings.Shared.csproj", "{A1FDDD74-27D4-4E80-8647-133844B0F6C9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

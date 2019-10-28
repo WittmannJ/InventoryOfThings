@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Helper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -57,6 +58,8 @@ namespace InventoryOfThings.Installers
                     Title = "ToDo API",                    
                 });
             });
+
+            //services.AddHostedService<Worker>();
         }
     }
 }

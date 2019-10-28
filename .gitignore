@@ -53,4 +53,7 @@
 /source/Code/InventoryOfThings/InventoryOfThings.Shared/obj/Debug/netstandard2.0
 /source/Code/InventoryOfThings/InventoryOfThings.Shared/bin/Debug/netstandard2.0
 /source/Code/InventoryOfThings/InventoryOfThings.Shared/obj
+/source/Code/InventoryOfThings/ReadRfidTagService/bin/Debug/netcoreapp3.0
+/source/Code/InventoryOfThings/ReadRfidTagService/obj/Debug/netcoreapp3.0
+/source/Code/InventoryOfThings/ReadRfidTagService/obj
 /source/Code/InventoryOfThings/InventoryOfThings/Properties/launchSettings.json

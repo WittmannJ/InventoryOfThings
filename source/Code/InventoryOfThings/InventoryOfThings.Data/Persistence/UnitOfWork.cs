@@ -4,6 +4,7 @@ using InventoryOfThings.Data.Persistence.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Persistence
 {
@@ -56,6 +57,8 @@ namespace InventoryOfThings.Data.Persistence
         ///     to the database
         /// </exception>
         public int Complete() => this.context.SaveChanges();
+
+        public async Task<int> CompleteAsync() => await this.context.SaveChangesAsync();
 
         /// <summary>
         /// The dispose.
