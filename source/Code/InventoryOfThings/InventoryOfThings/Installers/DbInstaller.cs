@@ -2,13 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
 using InventoryOfThings.Data.Persistence.Repositories;
 using InventoryOfThings.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
 
 namespace InventoryOfThings.Installers
 {
@@ -16,8 +19,12 @@ namespace InventoryOfThings.Installers
     {
         public void InstallServices(IServiceCollection services, IConfiguration configuration)
         {
+            //services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDb"));
+
             services.AddEntityFrameworkSqlite()
             .AddDbContext<InventoryOfThingsContext>();
+
+            
 
             // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -25,6 +32,13 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
             services.AddScoped<IProductService, ProductService>();
+            services.AddSingleton<IRfidReaderService, RfidReaderService>();
+
+            services.AddHostedService<ConsumeScopedServiceHostedService>();
+            services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
+            services.AddScoped<AppDbContext, AppDbContext>();
+
+            
         }
     }
 }

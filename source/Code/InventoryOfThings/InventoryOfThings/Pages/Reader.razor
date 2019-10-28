@@ -1,0 +1,20 @@
+﻿@page "/reader"
+@using InventoryOfThings.Services
+@inject IRfidReaderService RfidReaderService
+
+
+<h1>hi</h1>
+
+@RfidId
+
+<button @onclick="getLastScannedRfid">Get Data from background worker</button>
+
+@code{
+    public string RfidId { get; set; }
+
+    public void getLastScannedRfid()
+    {
+        this.RfidId = RfidReaderService.getLastScannedRfidId();
+    }
+
+}

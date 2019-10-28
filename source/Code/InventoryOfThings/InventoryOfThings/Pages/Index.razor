@@ -4,6 +4,8 @@
 @using InventoryOfThings.JsInterOpClasses
 @inject IProductService ProductService
 @inject NavigationManager NavigationManager
+@using MatBlazor
+@using System.Threading
 
 <h1>Hello, world!</h1>
 Welcome to your new app.
@@ -15,19 +17,22 @@ Welcome to your new app.
 <h2>Statistiken</h2>
 
 <div>
-    
-    
+   
     <p>Items in Inventar: @ProductCount </p>
-    
+
 </div>
+
 
 @code
 {
     public int ProductCount { get; set; }
 
+    ProductDto Product = new ProductDto();
+
+    //string message = "Falsch";
+
     protected override async Task OnInitializedAsync()
     {
-
         LoadData();
     }
 
@@ -35,26 +40,11 @@ Welcome to your new app.
     {
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SimulateScan");
     }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (firstRender)
-        {
-            EstablishConnectionWithJavascript();
-        }
-    }
-
+     
     private async void LoadData()
     {
         ProductCount = await ProductService.GetCountOfProducts();
     }
-
-    public async void EstablishConnectionWithJavascript()
-    {
-        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.InitializeConnectionToCsharp", DotNetObjectReference.Create(this));
-    }
-
-
 
     [JSInvokable]
     public static Task<int[]> CallAnotherCsharpMethodToReturnJavascriptInput(string inputFromScanner)
@@ -72,11 +62,37 @@ Welcome to your new app.
         //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
     }
 
+    
     [JSInvokable]
-    public void NavigateToProductDetailPage(string productId)
+    public async void NavigateToProductDetailPage(string productId)
     {
-        NavigationManager.NavigateTo($"/blazor/product/{productId}");
+        //Überprüfung, ob es sich beim eingescannten Code um eine valide Guid handelt
+        /* if (productId.Length != 32 || (productId.ElementAt(8).Equals("-") == false || productId.ElementAt(12).Equals("-") == false
+             || productId.ElementAt(16).Equals("-") == false || productId.ElementAt(20).Equals("-") == false))
+         {
+             await JsRuntime.InvokeAsync<object>("ShowAlert", message);
+         }*/
+        
+        try
+        {
+            Guid productGuiD = new Guid(productId);
+            Product = await ProductService.GetProductByIdAsync(productGuiD);
+
+            //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
+            if (Product == null)
+                {
+                    await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicht im Inventar");
+                }
+            else
+                {
+            //Weiterleitung auf die ProductDetailPage
+                    NavigationManager.NavigateTo($"/blazor/product/{productId}");
+                }
+        } 
+        //Geht in den Catch-Block wenn beim Einlesen des QR Codes ein Fehler auftritt.
+        catch (Exception ex)
+        {
+            await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
+        }
     }
-
-
 }

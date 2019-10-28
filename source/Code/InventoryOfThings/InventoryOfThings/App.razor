@@ -1,4 +1,10 @@
-﻿<Router AppAssembly="@typeof(Program).Assembly">
+﻿@inject IJSRuntime JsRuntime
+@inject NavigationManager NavigationManager
+@inject IProductService ProductService
+@using InventoryOfThings.Services
+@using MatBlazor
+
+<Router AppAssembly="@typeof(Program).Assembly">
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
     </Found>
@@ -10,3 +16,78 @@
         </CascadingAuthenticationState>
     </NotFound>
 </Router>
+
+<ol>
+</ol>
+    <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
+        <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
+        <MatDialogContent>
+            <p  >Die eingescannte ID ist nicht in der Datenbank vorhanden</p>
+        </MatDialogContent>
+        <MatDialogActions>
+            <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+        </MatDialogActions>
+    </MatDialog>
+
+@code
+{
+    
+    public int ProductCount { get; set; }
+    ProductDto Product = new ProductDto();
+    
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            EstablishConnectionWithJavascript();
+        }
+    }
+
+    public async void EstablishConnectionWithJavascript()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.InitializeConnectionToCsharp", DotNetObjectReference.Create(this));
+    }
+
+    
+    bool dialogIsOpen = false;
+    string name = null;
+    
+    void OpenDialog()
+    {
+        dialogIsOpen = true;
+    }
+
+    void OkClick()
+    {
+        dialogIsOpen = false;
+    }
+    
+    public void OpenDialogFromCode(){
+        dialogIsOpen = true;
+    }
+    
+    [JSInvokable]
+    public async void NavigateToProductDetailPage(string productId)
+    {
+        try{
+            Guid productGuiD = new Guid(productId);
+            Product = await ProductService.GetProductByIdAsync(productGuiD);
+            if(Product == null)
+            {
+                // old Javascript Popup
+                //await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicth im Inventar")
+                // new Popup
+                OpenDialogFromCode();
+                StateHasChanged();
+            }
+            else
+            {
+                NavigationManager.NavigateTo($"/blazor/product/{productId}");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
+        }
+    }
+}

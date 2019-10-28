@@ -23,6 +23,8 @@ using System.IO;
 using InventoryOfThings.Installers;
 using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
 using Microsoft.Extensions.Hosting;
+using EmbeddedBlazorContent;
+
 
 namespace InventoryOfThings
 {
@@ -41,7 +43,9 @@ namespace InventoryOfThings
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.InstallServicesInAssembly(Configuration);         
+            services.InstallServicesInAssembly(Configuration);
+
+            
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -84,6 +88,8 @@ namespace InventoryOfThings
             });
 
             app.UseRouting();
+
+            app.UseEmbeddedBlazorContent(typeof(MatBlazor.BaseMatComponent).Assembly);
 
             app.UseEndpoints(endpoints =>
             {
