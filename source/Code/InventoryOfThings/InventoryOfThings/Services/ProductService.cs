@@ -140,5 +140,26 @@ namespace InventoryOfThings.Services
 
             return databaseOperationResult > 0;
         }
+
+        public ProductDto GetProductByQRCode(string qrCode)
+        {
+            var product = _productRepository.FindOneAsync(b => b.QR == qrCode).Result;
+
+            var productDTO = new ProductDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Amount = product.Amount,
+                Description = product.Description,
+                IsAvailable = product.IsAvailable,
+                IsWorking = product.IsWorking,
+                Picture = product.Picture,
+                QR = product.QR,
+                //ToDo: delete this attribute or make it dynamic/ meaningful
+                ShortDescription = product.ShortDescription
+            };
+
+            return productDTO;
+        }
     }
 }
