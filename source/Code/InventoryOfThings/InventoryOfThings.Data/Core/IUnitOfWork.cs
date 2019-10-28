@@ -1,5 +1,6 @@
 ﻿using InventoryOfThings.Data.Core.Repositories;
 using System;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Core
 {
@@ -14,5 +15,7 @@ namespace InventoryOfThings.Data.Core
         bool IsContextDisabled { get; }
 
         int Complete();
+
+        Task<int> CompleteAsync();
     }
 }

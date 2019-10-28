@@ -21,7 +21,7 @@ namespace InventoryOfThings.Pages
         public Product GetItemByGuid(string barcode)
         {
             /// Get object by QR - Code
-            var product = uow.Products.FindOne(b => b.QR == barcode);
+            var product = uow.Products.FindOneAsync(b => b.QR == barcode).Result;
             /// Dispose
             uow.Dispose();
 
