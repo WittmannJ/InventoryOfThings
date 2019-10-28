@@ -21,5 +21,10 @@ window.exampleJsFunctions = {
     },
     SimulateScan: function () {
         $(document).scannerDetection('21a3a668-aafb-4967-8b31-1f796df32190');
-    }
+    } 
 }
+
+window.ShowAlert = (message) => {
+    alert(message);
+}
+
