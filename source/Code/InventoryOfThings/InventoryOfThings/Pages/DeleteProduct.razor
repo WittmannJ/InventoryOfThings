@@ -43,7 +43,7 @@
     </div>
     <br />
 
-    <button @onclick="DeleteProduct">Ja</button>
+    <button class="btn btn-danger" @onclick="DeleteProductAsync">Ja</button>
 }
 
 @if (Message != null)
@@ -81,7 +81,7 @@
         Product = await ProductService.GetProductByIdAsync(productId);
     }
 
-    public async void DeleteProduct()
+    public async void DeleteProductAsync()
     {
         var success = await ProductService.DeleteProductAsync(productId);
         if (success)
