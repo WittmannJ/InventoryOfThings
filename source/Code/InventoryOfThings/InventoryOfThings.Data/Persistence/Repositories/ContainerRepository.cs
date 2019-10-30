@@ -1,9 +1,7 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
+using InventoryOfThings.Shared;
 using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Persistence.Repositories
 {
@@ -13,29 +11,35 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         {
         }
 
-        public void CreateContainer(Container container)
+        public void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer)
+        {
+            Container container = GetAsync(childContainer.Id).Result;
+
+            container.ParentID = parentContainer.Id;
+
+            Context.Update(container);
+        }
+
+        //TODO: Definieren welche Delete-Operationen ausgeführt werden müssen, bevor der Container gelöscht werden kann (FK-Beziehungen)
+        public void DeleteContainer(ContainerDto container)
         {
             throw new NotImplementedException();
         }
 
-        public void DeleteContainer(Container container)
+        public void UpdateContainer(ContainerDto containerWithChanges)
         {
-            throw new NotImplementedException();
-        }
+            // Get product from db
+            Container container = GetAsync(containerWithChanges.Id).Result;
 
-        public Task<List<Container>> GetAllContainers()
-        {
-            throw new NotImplementedException();
-        }
+            // Modify product
+            container.Name = containerWithChanges.Name;
+            container.Description = containerWithChanges.Description;
+            container.ShortDescription = containerWithChanges.ShortDescription;
+            container.QR = containerWithChanges.QR;
+            container.ParentID = containerWithChanges.ParentID;
 
-        public Task<Container> GetContainerById(Guid id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void UpdateContainer(Container container)
-        {
-            throw new NotImplementedException();
+            // Update-Function 
+            Context.Update(container);
         }
     }
 }
