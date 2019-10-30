@@ -19,7 +19,7 @@ namespace InventoryOfThings.Data.Persistence
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "InventoryOfThingsDbTest.db" };
+            var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "database/InventoryOfThingsDbTest.db" };
             var connectionString = connectionStringBuilder.ToString();
             var connection = new SqliteConnection(connectionString);
 
