@@ -1,0 +1,65 @@
+﻿@page "/container/{containerId:guid}"
+@using InventoryOfThings.Services
+@inject IContainerService ContainerService
+@inject NavigationManager NavigationManager
+
+<h3>Sie haben den folgenden Container ausgewählt:</h3>
+
+<br />
+
+@if (Container != null)
+{
+    <div>
+        ID: @containerId
+    </div>
+    <div>
+        Name: @Container.Name
+    </div>
+    <div>
+        Beschreibung: @Container.Description
+    </div>
+}
+
+@if (Message != null)
+{
+    <div class="alert alert-success" role="alert">
+        @Message
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="gotoAllProducts">Zurück</button>
+
+
+
+
+@code {
+
+
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
+    [Parameter]
+    public Guid containerId { get; set; }
+
+    public string Message { get; set; }
+
+    ContainerDto Container = new ContainerDto();
+
+    /// <summary>
+    /// If the Parameter productId is set then this method gets called.
+    /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
+    /// </summary>
+    /// <returns></returns>
+    /// <exception></exception>
+    protected async override Task OnParametersSetAsync()
+    {
+        Container = await ContainerService.GetContainerByIdAsync(containerId);
+    }
+
+
+    public async void gotoAllProducts()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+
+}

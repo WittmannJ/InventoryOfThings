@@ -21,7 +21,7 @@ namespace InventoryOfThings.Shared
         [Required]
         public string ShortDescription { get; set; }
 
-        [Required]
+       // [Required]
         public Guid? QR { get; set; }
 
         //public virtual List<ContainerContainer> Containers { get; set; }
