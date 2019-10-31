@@ -11,6 +11,12 @@ namespace InventoryOfThings.Data.Core.Repositories
     public interface IContainerRepository : IRepository<Container>
     {
         /// <summary>
+        /// Creates a Container in the database
+        /// </summary>
+        /// <param name="container">Container object which should be created in the database</param>
+        void CreateContainer(Container container);
+
+        /// <summary>
         /// Updates the given container object in the database
         /// </summary>
         /// <param name="container">Container object which should be updated in the database</param>

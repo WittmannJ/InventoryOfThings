@@ -11,6 +11,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         {
         }
 
+        public void CreateContainer(Container container)
+        {
+            this.Context.AddAsync(container);
+        }
+
         public void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer)
         {
             Container container = GetAsync(childContainer.Id).Result;
