@@ -76,6 +76,13 @@
 
     ProductDto product = new ProductDto();
 
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            deactivateScanner();
+        }
+    }
 
 
     /// <summary>
@@ -103,6 +110,21 @@
     public void goBack()
     {
         NavigationManager.NavigateTo("/inventory");
+    }
+
+    public async void deactivateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
+    }
+
+    public async void activateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+    }
+
+    public void Dispose()
+    {
+        activateScanner();
     }
 
 }
