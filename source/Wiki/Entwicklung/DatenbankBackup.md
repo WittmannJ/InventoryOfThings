@@ -36,6 +36,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 <span style="text-decoration: underline;">Aufbau der Cronjob-Einträge</span>:
 _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
+<span style="text-decoration: underline;">Inhalt des Cronjobs:</span>
 
 `*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh`
 
