@@ -22,8 +22,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
 `nano flashbackup.py`
 
--> siehe [flashbackup.py](../../Code/Python)
-[flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FWiki%2FEntwicklung%2FDatenbankBackup.md&version=GBdevelopment&_a=contents)
+-> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FWiki%2FEntwicklung%2FDatenbankBackup.md&version=GBdevelopment&_a=contents)
 
 <span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
 
