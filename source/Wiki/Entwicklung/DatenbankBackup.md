@@ -1,7 +1,7 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
-`nano rfidread.sh`
+`nano dbbackup.sh`
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
 
