@@ -24,28 +24,19 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 
 -> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FPython%2Fflashbackup.py&version=GBdevelopment&_a=contents)
 
-<span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
+## <span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
 
 `chmod u+x flashbackup.py`
 
-(Erweiterung der Autostart - Datei)
-sudo nano /etc/rc.local
+## <span style="text-decoration: underline;"> Cronjob erstellen (Als pi user einstellen)</span>:
+`crontab -e` 
 
-(Ergänzung der Autostart - Datei)
-/home/pi/InventoryOfThings/source/Code/Bash/rfidread.sh
+<span style="text-decoration: underline;">Erklärung</span>: Erzeugt für den aktuellen Nutzer einen neuen Cronjob (wichtig ist, dass z.b. der Nutzer pi Ausführungsberechtigungen für die entsprechen Skripte besitzt)
 
-Alternativ: 
-crontab -e
-@reboot /home/pi/MeinScript.sh
-"Das vorangestellte @reboot definiert das dieser Befehl nach jedem (neu)start einmal automatisch ausgeführt wird."
-
-Cronjob erstellen (Als pi user einstellen):
-crontab -e 
-Erklärung: erzeugt für den aktuellen Nutzer einen neuen Cronjob (wichtig ist, dass z.b. der Nutzer pi Ausführungsberechtigungen für die entsprechen Skripte besitzt)
-
-Aufbau der Job-Einträge:
-Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl
+<span style="text-decoration: underline;">Aufbau der Cronjob-Einträge</span>:
+_Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 
-*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh
+`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh`
+
 -> Ausführung alle 15 min
