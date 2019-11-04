@@ -39,4 +39,5 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 `*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh`
 
--> Ausführung alle 15 min
+<span style="text-decoration: underline;">Erklärung:</span>
+Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
