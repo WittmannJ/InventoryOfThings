@@ -38,7 +38,7 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 <span style="text-decoration: underline;">Inhalt des Cronjobs:</span>
 
-`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ dbbackup.sh`
+`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./dbbackup.sh`
 
 <span style="text-decoration: underline;">Erklärung:</span>
 Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
