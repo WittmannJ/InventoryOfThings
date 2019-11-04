@@ -3,7 +3,7 @@
 
 `nano rfidread.sh`
 
-Inhalt: 
+<span style="text-decoration: underline;">Inhalt des Skripts</span>: 
 
 `#!/bin/sh`
 python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
