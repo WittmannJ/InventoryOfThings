@@ -3,6 +3,8 @@
 @inject IProductService ProductService
 @using InventoryOfThings.Services
 @using MatBlazor
+@using System.Timers
+@implements IDisposable
 
 <Router AppAssembly="@typeof(Program).Assembly">
     <Found Context="routeData">
@@ -19,23 +21,38 @@
 
 <ol>
 </ol>
-    <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
-        <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
-        <MatDialogContent>
-            <p  >@Fehlernachricht</p>
-        </MatDialogContent>
-        <MatDialogActions>
-            <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
-        </MatDialogActions>
-    </MatDialog>
+<MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
+    <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
+    <MatDialogContent>
+        <p>@Fehlernachricht</p>
+    </MatDialogContent>
+    <MatDialogActions>
+        <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+    </MatDialogActions>
+</MatDialog>
 
 @code
 {
-    
+    Timer timer;
+    int counter;
+
+    protected override void OnInitialized()
+    {
+        timer = new Timer();
+        timer.Interval = 10000;
+        timer.Elapsed += TimerOnElapsed;
+        timer.Start();
+    }
+
+    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
+    {
+        Console.WriteLine($"Hello from App: {counter++}");
+    }
+
     public int ProductCount { get; set; }
     ProductDto Product = new ProductDto();
     string Fehlernachricht = null;
-    
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -49,10 +66,10 @@
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.InitializeConnectionToCsharp", DotNetObjectReference.Create(this));
     }
 
-    
+
     bool dialogIsOpen = false;
     string name = null;
-    
+
     void OpenDialog()
     {
         dialogIsOpen = true;
@@ -62,18 +79,20 @@
     {
         dialogIsOpen = false;
     }
-    
-    public void OpenDialogFromCode(){
+
+    public void OpenDialogFromCode()
+    {
         dialogIsOpen = true;
     }
-    
+
     [JSInvokable]
     public async void NavigateToProductDetailPage(string productId)
     {
-        try{
+        try
+        {
             Guid productGuiD = new Guid(productId);
             Product = await ProductService.GetProductByIdAsync(productGuiD);
-            if(Product == null)
+            if (Product == null)
             {
                 // old Javascript Popup
                 //await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicth im Inventar")
@@ -95,6 +114,14 @@
 
             //Old
             //await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
+        }
+    }
+
+    public void Dispose()
+    {
+        if (timer != null)
+        {
+            timer.Dispose();
         }
     }
 }

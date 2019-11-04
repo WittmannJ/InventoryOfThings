@@ -3,6 +3,8 @@
 @using InventoryOfThings.Services
 @inject IProductService  ProductService
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JsRuntime
+@implements IDisposable
 
 <h3>Neues Produkt</h3>
 
@@ -57,11 +59,19 @@
     </button>
 </EditForm>
 
-<button @onclick="goBack" >Gehe zurück!</button>
+<button @onclick="goBack">Gehe zurück!</button>
 
 @code {
 
     ProductDto product = new ProductDto();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            deactivateScanner();
+        }
+    }
 
     async Task CreateProductPls()
     {
@@ -73,6 +83,21 @@
     public void goBack()
     {
         NavigationManager.NavigateTo("/inventory");
+    }
+
+    public async void deactivateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
+    }
+
+    public async void activateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+    }
+
+    public void Dispose()
+    {
+        activateScanner();
     }
 
 }
