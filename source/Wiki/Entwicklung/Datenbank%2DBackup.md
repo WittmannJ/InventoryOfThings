@@ -22,7 +22,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
 `nano flashbackup.py`
 
--> siehe [flashbackup.py](../../Code/Python/flashbackup.py) 
+-> siehe [flashbackup.py](../Code/Python/flashbackup.py) 
 
 <span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
 
