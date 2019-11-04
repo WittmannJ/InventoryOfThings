@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace InventoryOfThings.Shared
 {
+
+    //ZU Container Klasse vielleicht noch ein Attribut "Anzahl" hinzufügen?
+
     public class ContainerDto
     {
         

@@ -31,10 +31,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             throw new NotImplementedException();
         }
 
-        public void UpdateContainer(ContainerDto containerWithChanges)
+        public async void UpdateContainer(ContainerDto containerWithChanges)
         {
             // Get product from db
-            Container container = GetAsync(containerWithChanges.Id).Result;
+            Container container = await GetAsync(containerWithChanges.Id);
 
             // Modify product
             container.Name = containerWithChanges.Name;

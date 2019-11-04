@@ -41,6 +41,14 @@ namespace InventoryOfThings.Services
             return success > 0;
         }
 
+        public async Task<bool> UpdateContainerAsync(ContainerDto containerWithChanges)
+        {
+            _containerRepository.UpdateContainer(containerWithChanges);
+            var databaseOperationResult = await _unitOfWork.CompleteAsync();
+
+            return databaseOperationResult > 0;
+        }
+
         public async Task<ContainerDto> GetContainerByIdAsync(Guid containerId)
         {
             var containerfromDatabase = await _containerRepository.GetAsync(containerId);
@@ -52,7 +60,7 @@ namespace InventoryOfThings.Services
 
             var container = new ContainerDto
             {
-                Id = Guid.NewGuid(),
+                Id = containerId,
                 Name = containerfromDatabase.Name,
                 Description = containerfromDatabase.Description,
                 QR = containerfromDatabase.QR,
@@ -60,6 +68,28 @@ namespace InventoryOfThings.Services
             };
 
             return container;
+        }
+
+        public async Task<List<ContainerDto>> GetContainersAsync()
+        {
+            List<ContainerDto> containers = new List<ContainerDto>();
+
+            var containersFromDatabase = await _containerRepository.GetAllAsync();
+
+            foreach (Container containerFromDatabase in containersFromDatabase)
+            {
+                //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
+                var containerDtoToAdd = new ContainerDto
+                {
+                    Id = containerFromDatabase.Id,
+                    Name = containerFromDatabase.Name,
+                    ShortDescription = containerFromDatabase.ShortDescription
+                };
+                containers.Add(containerDtoToAdd);
+
+            }
+
+            return containers;
         }
     }
 }

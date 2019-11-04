@@ -1,0 +1,82 @@
+﻿@page "/container/edit/{containerId:guid}"
+@inject NavigationManager NavigationManager
+@using InventoryOfThings.Services
+@inject IContainerService  ContainerService
+@inject NavigationManager NavigationManager
+
+
+<h3>Sie haben den folgenden Container zum Editieren ausgewählt:</h3>
+
+
+
+<EditForm Model="@container" OnValidSubmit="@UpdateContainerPls">
+    <DataAnnotationsValidator />
+    <div class="form-field">
+        <label>Name:</label>
+        <div>
+            <InputText @bind-Value="@container.Name" />
+            <ValidationMessage For="@(() => container.Name)" />
+        </div>
+    </div>
+    <div class="form-field">
+        <label>Beschreibung:</label>
+        <div>
+            <InputText @bind-Value="@container.Description" />
+            <ValidationMessage For="@(() => container.Description)" />
+        </div>
+    </div><div class="form-field">
+        <label>Kurzbeschreibung:</label>
+        <div>
+            <InputText @bind-Value="@container.ShortDescription" />
+            <ValidationMessage For="@(() => container.ShortDescription)" />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Container ändern
+    </button>
+</EditForm>
+
+<button @onclick="goBack">Gehe zurück!</button>
+
+
+@code {
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
+    [Parameter]
+    public Guid containerId { get; set; }
+
+    public string Message { get; set; }
+
+    ContainerDto container = new ContainerDto();
+
+
+
+    /// <summary>
+    /// If the Parameter productId is set then this method gets called.
+    /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
+    /// </summary>
+    /// <returns></returns>
+    /// <exception></exception>
+    protected async override Task OnParametersSetAsync()
+    {
+        container = await ContainerService.GetContainerByIdAsync(containerId);
+    }
+
+    async Task UpdateContainerPls()
+    {
+        var success = await ContainerService.UpdateContainerAsync(container);
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+    public async void gotoAllProducts()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+    public void goBack()
+    {
+        NavigationManager.NavigateTo("/blazor/inventory");
+    }
+
+}
