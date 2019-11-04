@@ -91,17 +91,17 @@
     async Task UpdateProductPls()
     {
         var success = await ProductService.UpdateProductAsync(product);
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
     public async void gotoAllProducts()
     {
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
 }
