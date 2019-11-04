@@ -17,7 +17,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 <span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
 
 ## <span style="text-decoration: underline;">Bash Skript ausführbar machen:
-`chmod u+x rfidread.py`
+`chmod u+x dbbackup.py`
 
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
 `nano flashbackup.py`
@@ -38,7 +38,7 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 <span style="text-decoration: underline;">Inhalt des Cronjobs:</span>
 
-`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh`
+`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ dbbackup.sh`
 
 <span style="text-decoration: underline;">Erklärung:</span>
 Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
