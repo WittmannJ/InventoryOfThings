@@ -1,26 +1,32 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
-<span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
+## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
 `nano rfidread.sh`
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
 
-`#!/bin/sh`
+
+```
+#!/bin/sh
 python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
+```
 
-Erklärung: nutzt flashbackup.py um das Verzeichnis "database" auf den Stick zu backuppen
 
-Bemerkung: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
+<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um das Verzeichnis "database" auf den Stick "PISTICK" zu 'backuppen'
 
-Bash Skript ausführbar machen:
-chmod u+x rfidread.py
+<span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
 
-Python Skript erstellen:
-nano flashbackup.py
--> siehe .py Datei mit Quellcode im Ordner
+## <span style="text-decoration: underline;">Bash Skript ausführbar machen:
+`chmod u+x rfidread.py`
 
-Python Skript ausführbar machen:
-chmod u+x flashbackup.py
+## <span style="text-decoration: underline;">Python Skript erstellen</span>:
+`nano flashbackup.py`
+
+-> siehe [flashbackup.py](../../Code/Python/flashbackup.py) 
+
+<span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
+
+`chmod u+x flashbackup.py`
 
 (Erweiterung der Autostart - Datei)
 sudo nano /etc/rc.local
