@@ -116,7 +116,7 @@
 
 
             var success = await ProductService.UpdateProductAsync(product);
-            NavigationManager.NavigateTo("/blazor/inventory");
+            NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)
         {

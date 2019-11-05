@@ -85,7 +85,7 @@
                 product.QR = potentialGuid;
             }
             var success = await ProductService.CreateProductAsync(product);
-            NavigationManager.NavigateTo("/blazor/inventory");
+            NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)
         {
