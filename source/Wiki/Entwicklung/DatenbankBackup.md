@@ -1,7 +1,7 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
-`nano rfidread.sh`
+`nano dbbackup.sh`
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
 
@@ -17,35 +17,28 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 <span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
 
 ## <span style="text-decoration: underline;">Bash Skript ausführbar machen:
-`chmod u+x rfidread.py`
+`chmod u+x dbbackup.sh`
 
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
 `nano flashbackup.py`
 
 -> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FPython%2Fflashbackup.py&version=GBdevelopment&_a=contents)
 
-<span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
+## <span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
 
 `chmod u+x flashbackup.py`
 
-(Erweiterung der Autostart - Datei)
-sudo nano /etc/rc.local
+## <span style="text-decoration: underline;"> Cronjob erstellen (Als pi user einstellen)</span>:
+`crontab -e` 
 
-(Ergänzung der Autostart - Datei)
-/home/pi/InventoryOfThings/source/Code/Bash/rfidread.sh
+<span style="text-decoration: underline;">Erklärung</span>: Erzeugt für den aktuellen Nutzer einen neuen Cronjob (wichtig ist, dass z.b. der Nutzer pi Ausführungsberechtigungen für die entsprechen Skripte besitzt)
 
-Alternativ: 
-crontab -e
-@reboot /home/pi/MeinScript.sh
-"Das vorangestellte @reboot definiert das dieser Befehl nach jedem (neu)start einmal automatisch ausgeführt wird."
+<span style="text-decoration: underline;">Aufbau der Cronjob-Einträge</span>:
+_Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
-Cronjob erstellen (Als pi user einstellen):
-crontab -e 
-Erklärung: erzeugt für den aktuellen Nutzer einen neuen Cronjob (wichtig ist, dass z.b. der Nutzer pi Ausführungsberechtigungen für die entsprechen Skripte besitzt)
+<span style="text-decoration: underline;">Inhalt des Cronjobs:</span>
 
-Aufbau der Job-Einträge:
-Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl
+`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./dbbackup.sh`
 
-
-*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./ rfidread.sh
--> Ausführung alle 15 min
+<span style="text-decoration: underline;">Erklärung:</span>
+Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
