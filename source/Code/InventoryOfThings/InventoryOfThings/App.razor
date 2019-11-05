@@ -19,7 +19,7 @@
     <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
         <MatDialogContent>
-            <p  >Die eingescannte ID ist nicht in der Datenbank vorhanden</p>
+            <p  >@Fehlernachricht</p>
         </MatDialogContent>
         <MatDialogActions>
             <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
@@ -31,6 +31,7 @@
     
     public int ProductCount { get; set; }
     ProductDto Product = new ProductDto();
+    string Fehlernachricht = null;
     
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -75,17 +76,23 @@
                 // old Javascript Popup
                 //await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicth im Inventar")
                 // new Popup
+                Fehlernachricht = "Die eingescannte ID ist nicht in der Datenbank vorhanden";
                 OpenDialogFromCode();
                 StateHasChanged();
             }
             else
             {
-                NavigationManager.NavigateTo($"/blazor/product/{productId}");
+                NavigationManager.NavigateTo($"/product/{productId}");
             }
         }
         catch (Exception ex)
         {
-            await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
+            Fehlernachricht = "Format des QR-Codes oder Scan-Vorgang ist fehlerhaft!";
+            OpenDialogFromCode();
+            StateHasChanged();
+
+            //Old
+            //await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
         }
     }
 }
