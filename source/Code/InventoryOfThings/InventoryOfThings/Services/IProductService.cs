@@ -25,7 +25,7 @@ namespace InventoryOfThings.Services
 
         Task<bool> RentProduct(Guid id);
 
-        ProductDto GetProductByQRCode(string qrCode);
+        Task<ProductDto> GetProductByQRAsync(Guid qrCode);
 
     }
 }

@@ -16,9 +16,6 @@
         </CascadingAuthenticationState>
     </NotFound>
 </Router>
-
-<ol>
-</ol>
     <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
         <MatDialogContent>
@@ -71,7 +68,8 @@
     {
         try{
             Guid productGuiD = new Guid(productId);
-            Product = await ProductService.GetProductByIdAsync(productGuiD);
+            //Product = await ProductService.GetProductByIdAsync(productGuiD);
+            Product = await ProductService.GetProductByQRAsync(productGuiD);
             if(Product == null)
             {
                 // old Javascript Popup

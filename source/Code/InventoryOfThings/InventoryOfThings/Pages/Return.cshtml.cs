@@ -18,10 +18,10 @@ namespace InventoryOfThings.Pages
 
         }
 
-        public Product GetItemByGuid(string barcode)
+        public async Task<Product> GetItemByGuid(string barcode)
         {
             /// Get object by QR - Code
-            var product = uow.Products.FindOneAsync(b => b.QR == barcode).Result;
+            var product = await uow.Products.FindOneAsync(b => b.QR.Equals(barcode));
             /// Dispose
             uow.Dispose();
 
