@@ -5,6 +5,7 @@
 @inject NavigationManager NavigationManager
 
 
+
 <h3>Sie haben das folgende Item zum Editieren ausgewählt:</h3>
 
 
@@ -58,7 +59,8 @@
         Produkt ändern
     </button>
 </EditForm>
-@if(!String.IsNullOrEmpty(message)){
+@if (!String.IsNullOrEmpty(message))
+{
     <p>@message</p>
 }
 
@@ -94,13 +96,16 @@
 
     async Task UpdateProductPls()
     {
-        try {
-            if(!String.IsNullOrEmpty(qrCode)){
+        try
+        {
+            if (!String.IsNullOrEmpty(qrCode))
+            {
                 var potentialGuid = new Guid(qrCode);
-                if(!potentialGuid.Equals(product.QR))
+                if (!potentialGuid.Equals(product.QR))
                 {
                     var checkExistenceOfGuid = await ProductService.GetProductByQRAsync(potentialGuid);
-                    if(checkExistenceOfGuid!=null){
+                    if (checkExistenceOfGuid != null)
+                    {
                         message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
                         return;
                     }
@@ -115,7 +120,7 @@
         }
         catch (FormatException fe)
         {
-            message = "falsches QR-Format"; 
+            message = "falsches QR-Format";
         }
         catch (OverflowException oe)
         {
