@@ -18,18 +18,15 @@
         </CascadingAuthenticationState>
     </NotFound>
 </Router>
-
-<ol>
-</ol>
-<MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
-    <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
-    <MatDialogContent>
-        <p>@Fehlernachricht</p>
-    </MatDialogContent>
-    <MatDialogActions>
-        <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
-    </MatDialogActions>
-</MatDialog>
+    <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
+        <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
+        <MatDialogContent>
+            <p  >@Fehlernachricht</p>
+        </MatDialogContent>
+        <MatDialogActions>
+            <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+        </MatDialogActions>
+    </MatDialog>
 
 @code
 {
@@ -91,8 +88,9 @@
         try
         {
             Guid productGuiD = new Guid(productId);
-            Product = await ProductService.GetProductByIdAsync(productGuiD);
-            if (Product == null)
+            //Product = await ProductService.GetProductByIdAsync(productGuiD);
+            Product = await ProductService.GetProductByQRAsync(productGuiD);
+            if(Product == null)
             {
                 // old Javascript Popup
                 //await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicth im Inventar")
@@ -103,7 +101,7 @@
             }
             else
             {
-                NavigationManager.NavigateTo($"/product/{productId}");
+                NavigationManager.NavigateTo($"/product/{Product.Id}");
             }
         }
         catch (Exception ex)

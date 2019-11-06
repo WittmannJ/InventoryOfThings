@@ -1,7 +1,7 @@
 ﻿@page "/product/edit/{productId:guid}"
 @inject NavigationManager NavigationManager
 @using InventoryOfThings.Services
-@inject IProductService  ProductService
+@inject IProductService ProductService
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JsRuntime
 @implements IDisposable
@@ -46,8 +46,7 @@
     </div><div class="form-field">
         <label>QR Code:</label>
         <div>
-            <InputText @bind-Value="@product.QR" />
-            <ValidationMessage For="@(() => product.QR)" />
+            <InputText @bind-Value="@qrCode" />
         </div>
     </div><div class="form-field">
         <label>Menge:</label>
@@ -60,6 +59,10 @@
         Produkt ändern
     </button>
 </EditForm>
+@if (!String.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
 
 <button @onclick="goBack">Gehe zurück!</button>
 
@@ -84,6 +87,8 @@
         }
     }
 
+    string qrCode = String.Empty;
+    string message = String.Empty;
 
     /// <summary>
     /// If the Parameter productId is set then this method gets called.
@@ -94,12 +99,41 @@
     protected async override Task OnParametersSetAsync()
     {
         product = await ProductService.GetProductByIdAsync(productId);
+        qrCode = product.QR.ToString();
     }
 
     async Task UpdateProductPls()
     {
-        var success = await ProductService.UpdateProductAsync(product);
-        NavigationManager.NavigateTo("/inventory");
+        try
+        {
+            if (!String.IsNullOrEmpty(qrCode))
+            {
+                var potentialGuid = new Guid(qrCode);
+                if (!potentialGuid.Equals(product.QR))
+                {
+                    var checkExistenceOfGuid = await ProductService.GetProductByQRAsync(potentialGuid);
+                    if (checkExistenceOfGuid != null)
+                    {
+                        message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                        return;
+                    }
+                    product.QR = potentialGuid;
+                }
+
+            }
+
+
+            var success = await ProductService.UpdateProductAsync(product);
+            NavigationManager.NavigateTo("/inventory");
+        }
+        catch (FormatException fe)
+        {
+            message = "falsches QR-Format";
+        }
+        catch (OverflowException oe)
+        {
+            message = "falsches QR-Format";
+        }
     }
 
     public async void gotoAllProducts()

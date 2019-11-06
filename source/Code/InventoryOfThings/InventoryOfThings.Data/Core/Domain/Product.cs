@@ -23,7 +23,7 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public string Picture { get; set; }
         
-        public string QR { get; set; }
+        public Guid QR { get; set; }
         #endregion
     }
 }
