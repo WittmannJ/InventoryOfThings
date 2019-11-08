@@ -53,6 +53,12 @@
             <ValidationMessage For="@(() => product.Amount)" />
         </div>
     </div>
+    <div class="form-field">
+        <label>QR Code Container:</label>
+        <div>
+            <InputText @bind-Value="@qrCodeContainer" />
+        </div>
+    </div>
     <br />
     <button type="submit" class="btn btn-success">
         Produkt ändern
@@ -74,10 +80,9 @@
 
     public string Message { get; set; }
 
-    //ProductDto Product = new ProductDto();
-
     ProductDto product = new ProductDto();
-
+    ContainerDto container = new ContainerDto();
+    
     protected override void OnAfterRender(bool firstRender)
     {
         if (firstRender)
@@ -85,8 +90,9 @@
             deactivateScanner();
         }
     }
-
+    
     string qrCode = String.Empty;
+    String qrCodeContainer = String.Empty;
     string message = String.Empty;
 
     /// <summary>
@@ -99,6 +105,9 @@
     {
         product = await ProductService.GetProductByIdAsync(productId);
         qrCode = product.QR.ToString();
+
+        container = await ProductService.GetContainerByProductId(productId);
+        qrCodeContainer = container.QR.ToString();
     }
 
     async Task UpdateProductPls()
