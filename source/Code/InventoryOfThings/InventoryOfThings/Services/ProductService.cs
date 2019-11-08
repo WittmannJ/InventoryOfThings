@@ -16,6 +16,7 @@ namespace InventoryOfThings.Services
 
         private readonly IProductRepository _productRepository;
         private readonly IContainerRepository _containerRepository;
+        
 
         private readonly IUnitOfWork _unitOfWork;
 
@@ -26,7 +27,7 @@ namespace InventoryOfThings.Services
             _containerRepository = containerRepository;
         }
 
-        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerId)
+        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
         {
             var product = new Product
             {
@@ -44,8 +45,13 @@ namespace InventoryOfThings.Services
 
             _productRepository.CreateProduct(product);
 
+            var testContainer = await _containerRepository.FindOneAsync(b => (b.Id == containerQR)
 
-            var container = await _containerRepository.FindOneAsync(b => b.Id.Equals(containerId));
+                
+                .FindOneAsync(b => b.Id.Equals(new Guid("3607245F-8475-46AD-98E9-04FFDD9D28BD"))).
+            var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(containerQR));
+
+             
 
             if(container == null)
             {
@@ -61,7 +67,7 @@ namespace InventoryOfThings.Services
 
             var containerProduct = new ContainerProduct
             {
-                ContainerId = containerId,
+                ContainerId = container.Id,
                 ProductId = product.Id
             };
 
@@ -190,6 +196,12 @@ namespace InventoryOfThings.Services
             }
             return null;
          
+        }
+
+        public Task<ContainerDto> GetContainerByProductId(Guid productId)
+        {
+            // hole alle Produkt-Container Verknüpfungen
+            throw new NotImplementedException();
         }
     }
 }

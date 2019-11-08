@@ -29,5 +29,8 @@ namespace InventoryOfThings.Data.Core.Repositories
         void DeleteContainer(ContainerDto container);
 
         void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer);
+
+
+        Container GetContainerByProductId(Guid productId);
     }
 }

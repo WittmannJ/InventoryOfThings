@@ -46,5 +46,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             // Update-Function 
             Context.Update(container);
         }
+
+        public Container GetContainerByProductId(Guid productId)
+        {
+            this.Context.Containers.
+        }
+
     }
 }
