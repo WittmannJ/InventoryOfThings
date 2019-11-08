@@ -3,6 +3,8 @@
 @using InventoryOfThings.Services
 @inject IContainerService  ContainerService
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JsRuntime
+@implements IDisposable
 
 <h3>Neuer Container</h3>
 
@@ -56,6 +58,14 @@
 
 @code {
 
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            deactivateScanner();
+        }
+    }
+    
     ContainerDto container = new ContainerDto();
 
     async Task CreateProductPls()
@@ -69,5 +79,19 @@
     {
         NavigationManager.NavigateTo("/inventory");
     }
+    
+    public async void deactivateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
+    }
 
+    public async void activateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+    }
+
+    public void Dispose()
+    {
+        activateScanner();
+    }
 }

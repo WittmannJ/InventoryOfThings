@@ -3,6 +3,8 @@
 @using InventoryOfThings.Services
 @inject IContainerService  ContainerService
 @inject NavigationManager NavigationManager
+@inject IJSRuntime JsRuntime
+@implements IDisposable
 
 
 <h3>Sie haben den folgenden Container zum Editieren ausgewählt:</h3>
@@ -50,7 +52,13 @@
 
     ContainerDto container = new ContainerDto();
 
-
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            deactivateScanner();
+        }
+    }
 
     /// <summary>
     /// If the Parameter productId is set then this method gets called.
@@ -77,6 +85,21 @@
     public void goBack()
     {
         NavigationManager.NavigateTo("/inventory");
+    }
+
+    public async void deactivateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
+    }
+
+    public async void activateScanner()
+    {
+        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+    }
+
+    public void Dispose()
+    {
+        activateScanner();
     }
 
 }
