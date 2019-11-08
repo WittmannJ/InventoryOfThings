@@ -58,3 +58,5 @@
 /source/Code/InventoryOfThings/ReadRfidTagService/obj
 /source/Code/InventoryOfThings/InventoryOfThings/Properties/launchSettings.json
 /source/Code/InventoryOfThings/.vs
+/source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-shm
+/source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-wal
