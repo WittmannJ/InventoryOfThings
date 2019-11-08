@@ -91,5 +91,26 @@ namespace InventoryOfThings.Services
 
             return containers;
         }
+
+        public async Task<ContainerDto> GetContainerByQRAsync(Guid qrCode)
+        {
+            var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(qrCode));
+
+            if (container != null)
+            {
+                var containerDto = new ContainerDto
+                {
+                    Id = container.Id,
+                    ParentID = container.ParentID,
+                    Name = container.Name,
+                    Description = container.Description,
+                    QR = container.QR,
+                    ShortDescription = container.ShortDescription
+                };
+                return containerDto;
+            }
+            return null;
+
+        }
     }
 }

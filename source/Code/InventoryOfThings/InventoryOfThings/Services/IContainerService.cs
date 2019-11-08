@@ -34,5 +34,7 @@ namespace InventoryOfThings.Services
         /// </summary>
         /// <returns></returns>
         Task<List<ContainerDto>> GetContainersAsync();
+
+        Task<ContainerDto> GetContainerByQRAsync(Guid qrCode);
     }
 }
