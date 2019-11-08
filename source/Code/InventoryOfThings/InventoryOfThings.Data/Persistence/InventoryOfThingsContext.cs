@@ -33,55 +33,55 @@ namespace InventoryOfThings.Data.Persistence
             modelBuilder.ApplyConfiguration(new ContainerConfiguration());
             modelBuilder.ApplyConfiguration(new ContainerProductConfiguration());
 
-            Container Schrank1 = new Container()
-            {
-                Id = Guid.NewGuid(),
-                Name = "Schrank1",
-                Description = "bla",
-                ShortDescription = "blub",
-                QR = null,
-                //Products = null,
-                //Parent = null,
-                ParentID = null
-            };
+            //Container Schrank1 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Schrank1",
+            //    Description = "bla",
+            //    ShortDescription = "blub",
+            //    QR = null,
+            //    //Products = null,
+            //    //Parent = null,
+            //    ParentID = null
+            //};
 
-            Container Regalfach1 = new Container()
-            {
-                Id = Guid.NewGuid(),
-                Name = "Regalfach1",
-                Description = "Regalfach1 Kommentar",
-                ShortDescription = "Kurzer Regalfach1 Kommentar",
-                QR = null,
-                //Parent = Schrank1,
-                Products = null,
-                ParentID = Schrank1.Id
-            };
+            //Container Regalfach1 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Regalfach1",
+            //    Description = "Regalfach1 Kommentar",
+            //    ShortDescription = "Kurzer Regalfach1 Kommentar",
+            //    QR = null,
+            //    //Parent = Schrank1,
+            //    Products = null,
+            //    ParentID = Schrank1.Id
+            //};
 
-            Container Regalfach2 = new Container()
-            {
-                Id = Guid.NewGuid(),
-                Name = "Regalfach2",
-                Description = "Regalfach2 Kommentar",
-                ShortDescription = "Kurzer Regalfach2 Kommentar",
-                QR = null,
-                //Parent = Schrank1,
-                Products = null,
-                ParentID = Schrank1.Id
-            };
+            //Container Regalfach2 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Regalfach2",
+            //    Description = "Regalfach2 Kommentar",
+            //    ShortDescription = "Kurzer Regalfach2 Kommentar",
+            //    QR = null,
+            //    //Parent = Schrank1,
+            //    Products = null,
+            //    ParentID = Schrank1.Id
+            //};
 
-            Container Regalfach3 = new Container()
-            {
-                Id = Guid.NewGuid(),
-                Name = "Regalfach3",
-                Description = "Regalfach3 Kommentar",
-                ShortDescription = "Kurzer Regalfach3 Kommentar",
-                QR = null,
-                //Parent = Schrank1,
-                Products = null,
-                ParentID = Schrank1.Id
-            };
+            //Container Regalfach3 = new Container()
+            //{
+            //    Id = Guid.NewGuid(),
+            //    Name = "Regalfach3",
+            //    Description = "Regalfach3 Kommentar",
+            //    ShortDescription = "Kurzer Regalfach3 Kommentar",
+            //    QR = null,
+            //    //Parent = Schrank1,
+            //    Products = null,
+            //    ParentID = Schrank1.Id
+            //};
 
-            modelBuilder.Entity<Container>().HasData(Schrank1, Regalfach1, Regalfach2, Regalfach3);
+            //modelBuilder.Entity<Container>().HasData(Schrank1, Regalfach1, Regalfach2, Regalfach3);
 
             base.OnModelCreating(modelBuilder);
         }
