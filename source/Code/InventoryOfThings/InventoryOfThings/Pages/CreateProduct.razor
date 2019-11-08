@@ -54,6 +54,12 @@
             <ValidationMessage For="@(() => product.Amount)" />
         </div>
     </div>
+    <div class="form-field">
+        <label>QR Code Container:</label>
+        <div>
+            <InputText @bind-Value="@qrCodeContainer" />
+        </div>
+    </div>
     <button type="submit" class="btn btn-success">
         Erstelle Produkt
     </button>
@@ -70,6 +76,7 @@
     ProductDto product = new ProductDto();
     string qrCode = String.Empty;
     string message = String.Empty;
+    String qrCodeContainer = String.Empty;
 
     protected override void OnAfterRender(bool firstRender)
     {
