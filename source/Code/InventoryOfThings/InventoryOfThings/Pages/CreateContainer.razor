@@ -8,7 +8,7 @@
 
 <h3>Neuer Container</h3>
 
-<EditForm Model="@container" OnValidSubmit="@CreateProductPls">
+<EditForm Model="@container" OnValidSubmit="@CreateContainerPls">
     <DataAnnotationsValidator />
     <div class="form-field">
         <label>Name:</label>
@@ -28,6 +28,11 @@
         <div>
             <InputText @bind-Value="@container.ShortDescription" />
             <ValidationMessage For="@(() => container.ShortDescription)" />
+        </div>
+    </div><div class="form-field">
+        <label>QR Code:</label>
+        <div>
+            <InputText @bind-Value="@qrCode" />
         </div>
     </div>
 
@@ -53,10 +58,18 @@
         Erstelle Container
     </button>
 </EditForm>
+@if (!String.IsNullOrEmpty(message))
+{
+    <p>@message</p>
+}
 
 <button @onclick="goBack">Gehe zurück!</button>
 
 @code {
+
+    ContainerDto container = new ContainerDto();
+    string qrCode = String.Empty;
+    string message = String.Empty;
 
     protected override void OnAfterRender(bool firstRender)
     {
@@ -65,22 +78,53 @@
             deactivateScanner();
         }
     }
-    
-    ContainerDto container = new ContainerDto();
-    
-    
-    async Task CreateProductPls()
-    {
 
-        var success = await ContainerService.CreateContainerAsync(container);
-        NavigationManager.NavigateTo("/inventory");
+
+     async Task CreateContainerPls()
+    {
+        try
+        {
+            if (!String.IsNullOrEmpty(qrCode))
+            {
+                var potentialGuid = new Guid(qrCode);
+                var checkExistenceOfGuid = await ContainerService.GetContainerByQRAsync(potentialGuid);
+                if (checkExistenceOfGuid != null)
+                {
+                    message = "Container mit diesem QR-Code ist bereits in DB enthalten";
+                    return;
+                }
+                container.QR = potentialGuid;
+            }
+
+            //Todo: ErrorHandling
+
+            var success = await ContainerService.CreateContainerAsync(container);
+            NavigationManager.NavigateTo("/inventory");
+        }
+        catch (FormatException fe)
+        {
+            message = "falsches QR-Format";
+        }
+        catch (OverflowException oe)
+        {
+            message = "falsches QR-Format";
+        }
+
+
     }
+
+    //async Task CreateProductPls()
+    //{
+
+    //    var success = await ContainerService.CreateContainerAsync(container);
+    //    NavigationManager.NavigateTo("/inventory");
+    //}
 
     public void goBack()
     {
         NavigationManager.NavigateTo("/inventory");
     }
-    
+
     public async void deactivateScanner()
     {
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
