@@ -30,8 +30,7 @@ namespace InventoryOfThings.Shared
         public int? Amount { get; set; }
 
         public string Picture { get; set; }
-
-        [Required]
+        
         public Guid QR { get; set; }
     }
 }
