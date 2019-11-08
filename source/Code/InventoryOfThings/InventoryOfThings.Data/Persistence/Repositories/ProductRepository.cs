@@ -88,10 +88,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         /// Update product record in database
         /// </summary>
         /// <param name="productWithChanges">Object with the needed changes</param>
-        public void UpdateProduct (ProductDto productWithChanges)
+        public async void UpdateProduct (ProductDto productWithChanges)
         {
             // Get product from db
-            Product product = GetAsync(productWithChanges.Id).Result;
+            Product product = await GetAsync(productWithChanges.Id);
 
             // Modify product
             product.Name = productWithChanges.Name;

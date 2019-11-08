@@ -2,12 +2,23 @@
 @using InventoryOfThings.Services
 @using System.Threading
 @inject IProductService ProductService
+@inject IContainerService ContainerService
 
 <h3>Bestand</h3>
 
 <div>
     <a class="btn btn-success" href="product/create">Neues Produkt!</a>
 </div>
+
+<br />
+
+<div>
+    <a class="btn btn-success" href="container/create">Neuer Container</a>
+</div>
+
+<br />
+
+<h4>Produkte</h4>
 
 @if (Products != null)
 {
@@ -42,31 +53,31 @@
             <tbody>
                 @foreach (var product in Products)
                 {
-                <tr>
-                    <td>
-                        <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
-                        <a button class="btn btn-success" href="product/edit/@product.Id">Edit</a>
-                        <a button class="btn btn-danger" href="product/delete/@product.Id">Delete</a>
-                    </td>
-                    <td>
-                        @product.Id
-                    </td>
-                    <td>
-                        @product.Name
-                    </td>
-                    <td>
-                        @product.IsWorking
-                    </td>
-                    <td>
-                        @product.ShortDescription
-                    </td>
-                    <td>
-                        @product.IsAvailable
-                    </td>
-                    <td>
-                        @product.Amount
-                    </td>
-                </tr>
+                    <tr>
+                        <td>
+                            <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
+                            <a button class="btn btn-success" href="product/edit/@product.Id">Edit</a>
+                            <a button class="btn btn-danger" href="product/delete/@product.Id">Delete</a>
+                        </td>
+                        <td>
+                            @product.Id
+                        </td>
+                        <td>
+                            @product.Name
+                        </td>
+                        <td>
+                            @product.IsWorking
+                        </td>
+                        <td>
+                            @product.ShortDescription
+                        </td>
+                        <td>
+                            @product.IsAvailable
+                        </td>
+                        <td>
+                            @product.Amount
+                        </td>
+                    </tr>
                 }
             </tbody>
         </table>
@@ -77,8 +88,62 @@ else
     <p>Loading product data...</p>
 }
 
+<br />
+<h4>Container</h4>
+
+@if (Containers != null)
+{
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>
+                        Aktionen
+                    </th>
+                    <th>
+                        Id
+                    </th>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        ShortDescription
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var container in Containers)
+                {
+                    <tr>
+                        <td>
+                            <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
+                            <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
+                            <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
+                        </td>
+                        <td>
+                            @container.Id
+                        </td>
+                        <td>
+                            @container.Name
+                        </td>
+                        <td>
+                            @container.ShortDescription
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p>Loading container data...</p>
+}
+
 @code {
     IList<ProductDto> Products;
+    IList<ContainerDto> Containers;
 
 
     //protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -98,5 +163,6 @@ else
     {
 
         Products = await ProductService.GetProductsAsync();
+        Containers = await ContainerService.GetContainersAsync();
     }
 }
