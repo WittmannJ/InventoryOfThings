@@ -66,17 +66,17 @@
     async Task UpdateContainerPls()
     {
         var success = await ContainerService.UpdateContainerAsync(container);
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
     public async void gotoAllProducts()
     {
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
 }
