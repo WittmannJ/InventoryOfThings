@@ -41,7 +41,7 @@ namespace InventoryOfThings.Data.Migrations
                     IsAvailable = table.Column<bool>(nullable: false),
                     Amount = table.Column<int>(nullable: true),
                     Picture = table.Column<string>(nullable: true),
-                    QR = table.Column<string>(nullable: true)
+                    QR = table.Column<Guid>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -71,26 +71,6 @@ namespace InventoryOfThings.Data.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
-
-            migrationBuilder.InsertData(
-                table: "Containers",
-                columns: new[] { "Id", "Description", "Name", "ParentID", "QR", "ShortDescription" },
-                values: new object[] { new Guid("b5603131-e8fc-49de-bd26-c327618a0411"), "bla", "Schrank1", null, null, "blub" });
-
-            migrationBuilder.InsertData(
-                table: "Containers",
-                columns: new[] { "Id", "Description", "Name", "ParentID", "QR", "ShortDescription" },
-                values: new object[] { new Guid("c33a5a49-9e03-4704-9303-a33fbd42a526"), "Regalfach1 Kommentar", "Regalfach1", new Guid("b5603131-e8fc-49de-bd26-c327618a0411"), null, "Kurzer Regalfach1 Kommentar" });
-
-            migrationBuilder.InsertData(
-                table: "Containers",
-                columns: new[] { "Id", "Description", "Name", "ParentID", "QR", "ShortDescription" },
-                values: new object[] { new Guid("6d860242-5cb8-4cfb-a2f9-44f5023184b5"), "Regalfach2 Kommentar", "Regalfach2", new Guid("b5603131-e8fc-49de-bd26-c327618a0411"), null, "Kurzer Regalfach2 Kommentar" });
-
-            migrationBuilder.InsertData(
-                table: "Containers",
-                columns: new[] { "Id", "Description", "Name", "ParentID", "QR", "ShortDescription" },
-                values: new object[] { new Guid("491870ed-e655-47ce-98e6-da4e6d3dcb51"), "Regalfach3 Kommentar", "Regalfach3", new Guid("b5603131-e8fc-49de-bd26-c327618a0411"), null, "Kurzer Regalfach3 Kommentar" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_ContainerProducts_ProductId",

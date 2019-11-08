@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryOfThings.Data.Migrations
 {
     [DbContext(typeof(InventoryOfThingsContext))]
-    [Migration("20191023075851_InitialDbSchema")]
+    [Migration("20191108104430_InitialDbSchema")]
     partial class InitialDbSchema
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -44,39 +44,6 @@ namespace InventoryOfThings.Data.Migrations
                     b.HasIndex("ParentID");
 
                     b.ToTable("Containers");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
-                            Description = "bla",
-                            Name = "Schrank1",
-                            ShortDescription = "blub"
-                        },
-                        new
-                        {
-                            Id = new Guid("c33a5a49-9e03-4704-9303-a33fbd42a526"),
-                            Description = "Regalfach1 Kommentar",
-                            Name = "Regalfach1",
-                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
-                            ShortDescription = "Kurzer Regalfach1 Kommentar"
-                        },
-                        new
-                        {
-                            Id = new Guid("6d860242-5cb8-4cfb-a2f9-44f5023184b5"),
-                            Description = "Regalfach2 Kommentar",
-                            Name = "Regalfach2",
-                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
-                            ShortDescription = "Kurzer Regalfach2 Kommentar"
-                        },
-                        new
-                        {
-                            Id = new Guid("491870ed-e655-47ce-98e6-da4e6d3dcb51"),
-                            Description = "Regalfach3 Kommentar",
-                            Name = "Regalfach3",
-                            ParentID = new Guid("b5603131-e8fc-49de-bd26-c327618a0411"),
-                            ShortDescription = "Kurzer Regalfach3 Kommentar"
-                        });
                 });
 
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.ContainerProduct", b =>
@@ -118,7 +85,7 @@ namespace InventoryOfThings.Data.Migrations
                     b.Property<string>("Picture")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("QR")
+                    b.Property<Guid?>("QR")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ShortDescription")
