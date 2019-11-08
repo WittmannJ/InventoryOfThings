@@ -101,7 +101,12 @@
                 }
                 product.QR = potentialGuid;
             }
-            var success = await ProductService.CreateProductAsync(product);
+
+            var ContainerGuid = new Guid(qrCodeContainer);
+
+            //Todo: ErrorHandling
+
+            var success = await ProductService.CreateProductAsync(product, ContainerGuid);
             NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)

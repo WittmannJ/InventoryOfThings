@@ -15,16 +15,18 @@ namespace InventoryOfThings.Services
     {
 
         private readonly IProductRepository _productRepository;
+        private readonly IContainerRepository _containerRepository;
 
         private readonly IUnitOfWork _unitOfWork;
 
-        public ProductService(IUnitOfWork uow)
+        public ProductService(IUnitOfWork uow, IContainerRepository containerRepository)
         {
             _productRepository = uow.Products;
             _unitOfWork = uow;
+            _containerRepository = containerRepository;
         }
 
-        public async Task<bool> CreateProductAsync(ProductDto productToCreate)
+        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerId)
         {
             var product = new Product
             {
@@ -41,6 +43,30 @@ namespace InventoryOfThings.Services
             };
 
             _productRepository.CreateProduct(product);
+
+
+            var container = await _containerRepository.FindOneAsync(b => b.Id.Equals(containerId));
+
+            if(container == null)
+            {
+                return false;
+            }
+
+            //Todo: Error handling
+
+            if(container.Products == null)
+            {
+                container.Products = new List<ContainerProduct>();
+            }
+
+            var containerProduct = new ContainerProduct
+            {
+                ContainerId = containerId,
+                ProductId = product.Id
+            };
+
+            container.Products.Add(containerProduct);
+
             var success = await _unitOfWork.CompleteAsync();
 
             return success > 0;
