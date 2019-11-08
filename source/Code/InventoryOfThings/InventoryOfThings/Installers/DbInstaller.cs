@@ -37,7 +37,7 @@ namespace InventoryOfThings.Installers
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
-            services.AddScoped<AppDbContext, AppDbContext>();
+            
 
             
         }
