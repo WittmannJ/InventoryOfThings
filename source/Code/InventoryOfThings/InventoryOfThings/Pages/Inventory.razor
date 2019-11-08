@@ -81,7 +81,7 @@
                             @product.Amount
                         </td>
                         <td>
-                            <!-- @ProductService.METHODENNAME(PARAMETER)-->
+                             @ProductService.GetContainerByProductId(product.Id).Result.Name
                         </td>
                     </tr>
                 }

@@ -45,7 +45,7 @@ namespace InventoryOfThings.Services
 
             _productRepository.CreateProduct(product);
 
-            var testContainer = _containerRepository.GetContainerById(new Guid("3607245F-8475-46AD-98E9-04FFDD9D28BD"));
+            //var testContainer = await _containerRepository.GetContainerById(new Guid("3607245f-8475-46ad-98e9-04ffdd9d28bd"));
             var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(containerQR));
 
              
@@ -195,10 +195,36 @@ namespace InventoryOfThings.Services
          
         }
 
-        public Task<ContainerDto> GetContainerByProductId(Guid productId)
+        public async Task<ContainerDto> GetContainerByProductId(Guid productId)
         {
-            // hole alle Produkt-Container Verknüpfungen
-            throw new NotImplementedException();
+            Container containerResult = null;
+
+            foreach (var e in await _containerRepository.GetAllContainers())
+            {
+                foreach (var item in e.Products)
+                {
+                    if (item.ProductId.Equals(productId))
+                    {
+                        containerResult = e;
+                        break;
+                    }
+                }
+            }
+
+            if(containerResult == null)
+            {
+                return null;
+            }
+
+            return new ContainerDto()
+            {
+                Id = containerResult.Id,
+                Description = containerResult.Description,
+                Name = containerResult.Name,
+                ParentID = containerResult.ParentID,
+                QR = containerResult.QR,
+                ShortDescription = containerResult.ShortDescription
+            };
         }
     }
 }

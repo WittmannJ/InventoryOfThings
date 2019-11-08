@@ -31,5 +31,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer);
 
         Task<Container> GetContainerById(Guid containerId);
+
+        Task<List<Container>> GetAllContainers();
     }
 }
