@@ -1,7 +1,10 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
+using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace InventoryOfThings.Data.Persistence.Repositories
 {
@@ -45,6 +48,16 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
             // Update-Function 
             Context.Update(container);
+        }
+
+        public async Task<Container> GetContainerById(Guid containerId)
+        {
+            return await this.Context.Containers.Include(r => r.Products).FirstOrDefaultAsync(b => b.Id.Equals(containerId));
+        }
+
+        public async Task<List<Container>> GetAllContainers()
+        {
+            return await this.Context.Containers.Include(r => r.Products).ToListAsync(); ;
         }
     }
 }

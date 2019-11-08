@@ -27,5 +27,7 @@ namespace InventoryOfThings.Services
 
         Task<ProductDto> GetProductByQRAsync(Guid qrCode);
 
+        Task<ContainerDto> GetContainerByProductId(Guid productId);
+
     }
 }

@@ -16,6 +16,7 @@ namespace InventoryOfThings.Services
 
         private readonly IProductRepository _productRepository;
         private readonly IContainerRepository _containerRepository;
+        
 
         private readonly IUnitOfWork _unitOfWork;
 
@@ -26,7 +27,7 @@ namespace InventoryOfThings.Services
             _containerRepository = containerRepository;
         }
 
-        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerId)
+        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
         {
             var product = new Product
             {
@@ -44,8 +45,10 @@ namespace InventoryOfThings.Services
 
             _productRepository.CreateProduct(product);
 
+            //var testContainer = await _containerRepository.GetContainerById(new Guid("3607245f-8475-46ad-98e9-04ffdd9d28bd"));
+            var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(containerQR));
 
-            var container = await _containerRepository.FindOneAsync(b => b.Id.Equals(containerId));
+             
 
             if(container == null)
             {
@@ -61,7 +64,7 @@ namespace InventoryOfThings.Services
 
             var containerProduct = new ContainerProduct
             {
-                ContainerId = containerId,
+                ContainerId = container.Id,
                 ProductId = product.Id
             };
 
@@ -190,6 +193,38 @@ namespace InventoryOfThings.Services
             }
             return null;
          
+        }
+
+        public async Task<ContainerDto> GetContainerByProductId(Guid productId)
+        {
+            Container containerResult = null;
+
+            foreach (var e in await _containerRepository.GetAllContainers())
+            {
+                foreach (var item in e.Products)
+                {
+                    if (item.ProductId.Equals(productId))
+                    {
+                        containerResult = e;
+                        break;
+                    }
+                }
+            }
+
+            if(containerResult == null)
+            {
+                return null;
+            }
+
+            return new ContainerDto()
+            {
+                Id = containerResult.Id,
+                Description = containerResult.Description,
+                Name = containerResult.Name,
+                ParentID = containerResult.ParentID,
+                QR = containerResult.QR,
+                ShortDescription = containerResult.ShortDescription
+            };
         }
     }
 }
