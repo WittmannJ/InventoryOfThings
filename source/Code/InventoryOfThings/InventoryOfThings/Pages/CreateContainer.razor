@@ -62,12 +62,12 @@
     {
 
         var success = await ContainerService.CreateContainerAsync(container);
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/blazor/inventory");
+        NavigationManager.NavigateTo("/inventory");
     }
 
 }
