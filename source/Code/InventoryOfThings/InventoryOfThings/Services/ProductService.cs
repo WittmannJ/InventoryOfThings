@@ -226,5 +226,37 @@ namespace InventoryOfThings.Services
                 ShortDescription = containerResult.ShortDescription
             };
         }
+
+        public async Task<bool> AddProductToContainer(Guid productId, Guid containerQR)
+        {
+            if(productId == null || containerQR == null)
+            {
+                return false;
+            }
+
+            var product = await _productRepository.FindOneAsync(product => product.Id.Equals(productId));
+            if(product == null)
+            {
+                return false;
+            }
+
+            var container = await _containerRepository.FindOneAsync(container => container.QR.Equals(containerQR));
+            if(container == null)
+            {
+                return false;
+            }
+
+            var containerProduct = new ContainerProduct
+            {
+                ProductId = productId,
+                ContainerId = container.Id
+            };
+
+            container.Products.Add(containerProduct);
+
+            var success = await _unitOfWork.CompleteAsync();
+
+            return success > 0;
+        }
     }
 }
