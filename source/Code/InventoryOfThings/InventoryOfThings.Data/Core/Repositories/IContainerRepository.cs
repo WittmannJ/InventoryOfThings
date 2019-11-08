@@ -30,7 +30,6 @@ namespace InventoryOfThings.Data.Core.Repositories
 
         void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer);
 
-
-        Container GetContainerByProductId(Guid productId);
+        Task<Container> GetContainerById(Guid containerId);
     }
 }

@@ -45,10 +45,7 @@ namespace InventoryOfThings.Services
 
             _productRepository.CreateProduct(product);
 
-            var testContainer = await _containerRepository.FindOneAsync(b => (b.Id == containerQR)
-
-                
-                .FindOneAsync(b => b.Id.Equals(new Guid("3607245F-8475-46AD-98E9-04FFDD9D28BD"))).
+            var testContainer = _containerRepository.GetContainerById(new Guid("3607245F-8475-46AD-98E9-04FFDD9D28BD"));
             var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(containerQR));
 
              
