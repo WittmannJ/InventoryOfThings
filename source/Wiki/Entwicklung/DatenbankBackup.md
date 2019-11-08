@@ -1,0 +1,44 @@
+# **Realisierung von automatisierten Backups vom Raspberry**
+## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
+
+`nano dbbackup.sh`
+
+<span style="text-decoration: underline;">Inhalt des Skripts</span>: 
+
+
+```
+#!/bin/sh
+python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
+```
+
+
+<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um das Verzeichnis "database" auf den Stick "PISTICK" zu 'backuppen'
+
+<span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
+
+## <span style="text-decoration: underline;">Bash Skript ausführbar machen:
+`chmod u+x dbbackup.sh`
+
+## <span style="text-decoration: underline;">Python Skript erstellen</span>:
+`nano flashbackup.py`
+
+-> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FPython%2Fflashbackup.py&version=GBdevelopment&_a=contents)
+
+## <span style="text-decoration: underline;">Python Skript ausführbar machen</span>:
+
+`chmod u+x flashbackup.py`
+
+## <span style="text-decoration: underline;"> Cronjob erstellen (Als pi user einstellen)</span>:
+`crontab -e` 
+
+<span style="text-decoration: underline;">Erklärung</span>: Erzeugt für den aktuellen Nutzer einen neuen Cronjob (wichtig ist, dass z.b. der Nutzer pi Ausführungsberechtigungen für die entsprechen Skripte besitzt)
+
+<span style="text-decoration: underline;">Aufbau der Cronjob-Einträge</span>:
+_Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
+
+<span style="text-decoration: underline;">Inhalt des Cronjobs:</span>
+
+`*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./dbbackup.sh`
+
+<span style="text-decoration: underline;">Erklärung:</span>
+Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 

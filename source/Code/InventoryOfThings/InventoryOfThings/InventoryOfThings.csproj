@@ -50,4 +50,8 @@
     <ProjectReference Include="..\InventoryOfThings.Shared\InventoryOfThings.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="database\" />
+  </ItemGroup>
+
 </Project>
