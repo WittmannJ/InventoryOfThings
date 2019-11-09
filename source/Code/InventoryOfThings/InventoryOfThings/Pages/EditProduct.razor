@@ -53,6 +53,12 @@
             <ValidationMessage For="@(() => product.Amount)" />
         </div>
     </div>
+    <div class="form-field">
+        <label>QR Code Container:</label>
+        <div>
+            <InputText @bind-Value="@qrCodeContainer" />
+        </div>
+    </div>
     <br />
     <button type="submit" class="btn btn-success">
         Produkt ändern
@@ -74,10 +80,9 @@
 
     public string Message { get; set; }
 
-    //ProductDto Product = new ProductDto();
-
     ProductDto product = new ProductDto();
-
+    ContainerDto container = new ContainerDto();
+    
     protected override void OnAfterRender(bool firstRender)
     {
         if (firstRender)
@@ -85,8 +90,9 @@
             deactivateScanner();
         }
     }
-
+    
     string qrCode = String.Empty;
+    String qrCodeContainer = String.Empty;
     string message = String.Empty;
 
     /// <summary>
@@ -99,30 +105,43 @@
     {
         product = await ProductService.GetProductByIdAsync(productId);
         qrCode = product.QR.ToString();
+
+        container = await ProductService.GetContainerByProductId(productId);
+        qrCodeContainer = container.QR.ToString();
     }
 
     async Task UpdateProductPls()
     {
         try
         {
+            // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))
             {
-                var potentialGuid = new Guid(qrCode);
-                if (!potentialGuid.Equals(product.QR))
+                // konvertiert die QR's in Guid's
+                var potentialQR = new Guid(qrCode);
+               
+
+                // QR Code ist nicht identisch
+                if (!potentialQR.Equals(product.QR))
                 {
-                    var checkExistenceOfGuid = await ProductService.GetProductByQRAsync(potentialGuid);
-                    if (checkExistenceOfGuid != null)
+                    var checkExistenceOfQR = await ProductService.GetProductByQRAsync(potentialQR);
+                    if (checkExistenceOfQR != null)
                     {
                         message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
                         return;
                     }
-                    product.QR = potentialGuid;
+                    product.QR = potentialQR;
                 }
-
             }
 
-
+            var potentialContainerQR = new Guid (qrCodeContainer);
             var success = await ProductService.UpdateProductAsync(product);
+
+            // ContainerQR unterscheidet sich
+            if (!potentialContainerQR.Equals(container.QR)){
+                var success2 = await ProductService.AddProductToContainer(productId, potentialContainerQR);    
+            }
+           
             NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)

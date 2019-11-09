@@ -246,6 +246,19 @@ namespace InventoryOfThings.Services
                 return false;
             }
 
+            var oldContainerDto = await GetContainerByProductId(productId);
+            if(oldContainerDto == null)
+            {
+                return false;
+            }
+
+            //Todo: Delete old Association
+
+            var oldContainer = await _containerRepository.GetContainerById(oldContainerDto.Id);
+            var oldContainerProductAssociation = oldContainer.Products.FirstOrDefault(b => b.ProductId.Equals(productId));
+
+            var test = oldContainer.Products.Remove(oldContainerProductAssociation);
+
             var containerProduct = new ContainerProduct
             {
                 ProductId = productId,
