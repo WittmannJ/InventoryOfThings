@@ -144,6 +144,13 @@ namespace InventoryOfThings.Services
 
         public async Task<bool> RentProduct(Guid id)
         {
+
+            //check if a valid studentcard lies on the scanner
+
+            //create pop-up which informs the user to place his/her card on the scanner
+            //[optional] automatically close pop-up once a valid card is placed on the scanner
+            
+
             var success = await _productRepository.RentProduct(id);
             int databaseOperationSuccess = 0;
 

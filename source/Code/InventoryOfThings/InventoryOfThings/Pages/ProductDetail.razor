@@ -2,8 +2,22 @@
 @using InventoryOfThings.Services
 @inject IProductService ProductService
 @inject NavigationManager NavigationManager
+@inject IRfidReaderService RfidReaderService
+@using MatBlazor
+@using System.Timers
+@implements IDisposable
+@inject IAppState AppState
 
-<h3>Sie haben das folgende Item ausgewählt:</h3>
+
+<MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
+    <MatDialogTitle style="margin:auto">SCANNER-ALARM</MatDialogTitle>
+    <MatDialogContent>
+        <p>@Fehlernachricht</p>
+    </MatDialogContent>
+    <MatDialogActions>
+        <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+    </MatDialogActions>
+</MatDialog>
 
 <br />
 
@@ -34,18 +48,27 @@
 
     <br />
 
-    <div>
-        Status: @if (Product.IsAvailable)
-        {
-            <a>verfügbar</a>
-            <button @onclick="RentProduct">ausleihen</button>
-        }
-        else
-        {
-            <a>ausgeliehen</a>
-            <button @onclick="ReturnProduct">zurückgeben</button>
-        }
-    </div>
+    @if (String.IsNullOrEmpty(rfidTagId))
+    {
+        <strong>Lege deinen Studentenausweis auf den Rfid-Scanner um dieses Item ausleihen zu können.</strong>
+    }
+    else
+    {
+        <div>
+            Status: @if (Product.IsAvailable)
+            {
+                <a>verfügbar</a>
+                <button @onclick="RentProduct">ausleihen</button>
+            }
+            else
+            {
+                <a>ausgeliehen</a>
+                <button @onclick="ReturnProduct">zurückgeben</button>
+            }
+        </div>
+    }
+
+
 }
 
 @if (Message != null)
@@ -54,8 +77,13 @@
         @Message
     </div>
 }
+<div>
+    <ProductDetailOperations/>
+    <button class="btn btn-warning" @onclick="HelpWithRentingAProduct">Hilfe</button>
+    <button class="btn btn-primary" @onclick="GotoAllProducts">Alle Produkte</button>
+</div>
 
-<button class="btn btn-primary" @onclick="gotoAllProducts">Alle Produkte</button>
+
 
 
 
@@ -72,6 +100,43 @@
 
     ProductDto Product = new ProductDto();
 
+    bool dialogIsOpen = false;
+
+    string Fehlernachricht = String.Empty;
+
+    string rfidTagId = String.Empty;
+
+    Timer timer;
+
+    protected override void OnInitialized()
+    {
+        RfidReaderService.OnChange += OnRfidTagIdChange;
+        //timer = new Timer();
+        //timer.Interval = 500;
+        //timer.Elapsed += TimerOnElapsed;
+        //timer.Start();
+    }
+
+    private void OnRfidTagIdChange()
+    {
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
+        if (!String.IsNullOrEmpty(rfidTagId))
+        {
+            dialogIsOpen = false;
+        }
+        StateHasChanged();
+    }
+
+    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
+    {
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
+        if (!String.IsNullOrEmpty(rfidTagId))
+        {
+            AppState.SetRfidCard(rfidTagId);
+            dialogIsOpen = false;
+        }
+    }
+
     /// <summary>
     /// If the Parameter productId is set then this method gets called.
     /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
@@ -83,8 +148,25 @@
         Product = await ProductService.GetProductByIdAsync(productId);
     }
 
+    private void HelpWithRentingAProduct()
+    {
+        dialogIsOpen = true;
+        Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
+        StateHasChanged();
+    }
+
     public async void RentProduct()
     {
+        //check if there is a Rfid-Card placed on the scanner which contains a RfidTag-Id
+
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
+        if (String.IsNullOrEmpty(rfidTagId))
+        {
+            dialogIsOpen = true;
+            Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
+            return;
+        }
+
         var success = await ProductService.RentProduct(Product.Id);
         if (success)
         {
@@ -108,9 +190,22 @@
 
     }
 
-    public async void gotoAllProducts()
+    public async void GotoAllProducts()
     {
         NavigationManager.NavigateTo("/inventory");
+    }
+
+    public void SimulateRfidCard()
+    {
+        RfidReaderService.SaveRfidId("testRfid");
+    }
+
+    public void Dispose()
+    {
+        if (timer != null)
+        {
+            timer.Dispose();
+        }
     }
 
 

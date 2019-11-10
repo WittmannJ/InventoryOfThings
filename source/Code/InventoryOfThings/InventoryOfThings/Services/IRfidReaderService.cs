@@ -17,5 +17,7 @@ namespace InventoryOfThings.Services
         bool SaveRfidId(string rfidId);
 
         string getLastScannedRfidId();
+
+        public event Action OnChange;
     }
 }

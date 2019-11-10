@@ -34,6 +34,7 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IContainerService, ContainerService>();
             services.AddSingleton<IRfidReaderService, RfidReaderService>();
+            services.AddScoped<IAppState, AppState>();
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
