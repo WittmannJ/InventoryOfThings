@@ -4,9 +4,6 @@
 @inject NavigationManager NavigationManager
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
-@using System.Timers
-@implements IDisposable
-@inject IAppState AppState
 
 
 <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
@@ -106,15 +103,9 @@
 
     string rfidTagId = String.Empty;
 
-    Timer timer;
-
     protected override void OnInitialized()
     {
         RfidReaderService.OnChange += OnRfidTagIdChange;
-        //timer = new Timer();
-        //timer.Interval = 500;
-        //timer.Elapsed += TimerOnElapsed;
-        //timer.Start();
     }
 
     private void OnRfidTagIdChange()
@@ -125,16 +116,6 @@
             dialogIsOpen = false;
         }
         StateHasChanged();
-    }
-
-    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
-    {
-        rfidTagId = RfidReaderService.getLastScannedRfidId();
-        if (!String.IsNullOrEmpty(rfidTagId))
-        {
-            AppState.SetRfidCard(rfidTagId);
-            dialogIsOpen = false;
-        }
     }
 
     /// <summary>
@@ -199,14 +180,4 @@
     {
         RfidReaderService.SaveRfidId("testRfid");
     }
-
-    public void Dispose()
-    {
-        if (timer != null)
-        {
-            timer.Dispose();
-        }
-    }
-
-
 }

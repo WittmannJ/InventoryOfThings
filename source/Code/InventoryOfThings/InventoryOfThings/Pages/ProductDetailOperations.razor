@@ -1,43 +1,15 @@
 ﻿@using InventoryOfThings.Services
 @inject IRfidReaderService RfidReaderService
-@using System.Timers
-@implements IDisposable
-
 
 <div>
     <button class="btn btn-secondary" @onclick="SimulateRfidCard">Simuliere Rfid-Card</button>
     <button class="btn btn-secondary" @onclick="SimulateDialogAutoCloseAfterRfidTagIdHasBeenReceived">Demo: Automatisches Schließen des Dialogs in @secondsLeft Sekunden</button>
 </div>
-@code{
-    Timer timer;
 
+@code{
     int secondsLeft = 5;
 
     bool rfidTagHasRealValue = true;
-
-    protected override void OnInitialized()
-    {
-        //timer = new Timer();
-        //timer.Interval = 1000;
-        //timer.Elapsed += TimerOnElapsed;
-    }
-
-    //private void TimerOnElapsed(object sender, ElapsedEventArgs e)
-    //{
-    //    if(secondsLeft == 0)
-    //    {
-    //        RfidReaderService.SaveRfidId("test dialog");
-    //        Sto
-    //    }
-
-    //    decreaseCounter();
-
-    //}
-
-    void decreaseCounter()
-    {
-        secondsLeft--;
-    }
 
     void SimulateRfidCard()
     {
@@ -51,20 +23,11 @@
             RfidReaderService.SaveRfidId(String.Empty);
             rfidTagHasRealValue = !rfidTagHasRealValue;
         }
-        //AppState.SetRfidCard("test");
     }
 
     private async void SimulateDialogAutoCloseAfterRfidTagIdHasBeenReceived()
     {
         await Task.Delay(5000);
         RfidReaderService.SaveRfidId("test");
-    }
-
-    public void Dispose()
-    {
-        if (timer != null)
-        {
-            timer.Dispose();
-        }
     }
 }
