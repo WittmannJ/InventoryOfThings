@@ -16,9 +16,12 @@ namespace InventoryOfThings.Services
     {
         public RfidReaderService()
         {
-            LastReadRfidId = "Constructor";
+            LastReadRfidId = String.Empty;
         }
         public string LastReadRfidId { get; set; }
+
+        public event Action OnChange;
+        private void NotifyStateChanged() => OnChange?.Invoke();
 
         //private readonly IProductRepository _productRepository;
 
@@ -33,7 +36,7 @@ namespace InventoryOfThings.Services
         //{
         //    this.appDbContext = appDbContext;
         //}
-        
+
         public async Task<bool> AddId(string id)
         {
             //var success = await _productRepository.CreateProduct(new Data.Core.Domain.Product());
@@ -85,6 +88,7 @@ namespace InventoryOfThings.Services
             try
             {
                 this.LastReadRfidId = rfidId;
+                NotifyStateChanged();
                 return true;
             }
             catch
