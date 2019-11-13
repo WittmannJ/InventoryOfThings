@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Data", "I
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "InventoryOfThings.Shared", "InventoryOfThings.Shared\InventoryOfThings.Shared.csproj", "{A1FDDD74-27D4-4E80-8647-133844B0F6C9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryOfThings.Tests", "InventoryOfThings.Tests\InventoryOfThings.Tests.csproj", "{6F99AA43-BBA6-4B7D-AA46-0177924B1525}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1FDDD74-27D4-4E80-8647-133844B0F6C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F99AA43-BBA6-4B7D-AA46-0177924B1525}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F99AA43-BBA6-4B7D-AA46-0177924B1525}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F99AA43-BBA6-4B7D-AA46-0177924B1525}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F99AA43-BBA6-4B7D-AA46-0177924B1525}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
