@@ -23,7 +23,7 @@ namespace InventoryOfThings.BackgroundWorker
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
         //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
-        private readonly SerialPort port = new SerialPort("COM5", 9600,Parity.None,8,StopBits.One);
+        private readonly SerialPort port = new SerialPort("COM9", 9600);
         
 
         public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
@@ -33,8 +33,8 @@ namespace InventoryOfThings.BackgroundWorker
             //port.ReadBufferSize = 4;
             port.DataReceived += new SerialDataReceivedEventHandler(port_DataReceived);
             //port.DtrEnable = true;
-            port.RtsEnable = true;
-            port.Handshake = Handshake.None;
+            //port.RtsEnable = true;
+            //port.Handshake = Handshake.None;
 
         }
 
@@ -48,6 +48,11 @@ namespace InventoryOfThings.BackgroundWorker
                 //byte[] data = new byte[bufferSize];
                 //port.Read(data, 0, bufferSize);
                 var data = port.ReadLine();
+
+                if (data.Equals("\r"))
+                {
+                    return;
+                }
                 //UInt32 result = BitConverter.ToUInt32(data, 0);
                 this.rfidReaderService.SaveRfidId("" + data);
                 _logger.LogInformation($"Saved the RfidId: {data} in the rfidReaderService");
