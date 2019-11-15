@@ -20,15 +20,20 @@ namespace InventoryOfThings.Services
 
         private readonly IUnitOfWork _unitOfWork;
 
-        public ProductService(IUnitOfWork uow, IContainerRepository containerRepository)
+        public ProductService(IUnitOfWork uow, IContainerRepository containerRepository, IProductRepository productRepository)
         {
-            _productRepository = uow.Products;
+            _productRepository = productRepository;
             _unitOfWork = uow;
             _containerRepository = containerRepository;
         }
 
         public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
         {
+            if (productToCreate == null || containerQR == null)
+            {
+                throw new ArgumentNullException();
+            }
+
             var product = new Product
             {
                 Id = Guid.NewGuid(),
