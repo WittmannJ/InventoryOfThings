@@ -22,6 +22,6 @@ Aus der Sicht von Frau Hablawetz (Juristin an der Hochschule) würden sich jedoc
 * Ihrer Ansicht nach ist das Sammeln von personenbezogenen Daten durch beispielsweise ein Formular höchst problematisch und sie würde uns davon strengstens abraten
 * Zudem möchten sie und Frau Foris nicht, dass es an der Hochschule einen anderen Prozess zum Auslesen der Studierendenausweise gibt als den bereits vorhandenen 
 
-# Finales Konzept zur Einbindung der Studierendenauseise in den Ausleihvorgang
+## Finales Konzept zur Einbindung der Studierendenauseise in den Ausleihvorgang
 Abschließend wurde während des Sprint Reviews zu Sprint 10 vereinbart, dass die obig beschriebene Vorgehensweise zum Auslesen der RFID-Tag-Nummer der Ausweise mittels eines günstigen RFID-Readers beibehalten werden soll.
 
