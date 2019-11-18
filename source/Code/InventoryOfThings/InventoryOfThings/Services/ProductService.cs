@@ -29,10 +29,23 @@ namespace InventoryOfThings.Services
 
         public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
         {
-            if (productToCreate == null || containerQR == null)
+            if (productToCreate == null || containerQR.Equals(Guid.Empty))
             {
                 throw new ArgumentNullException();
             }
+
+            //was kann schiefgehen?
+
+            //2. man gibt die guid eines produkts an ...und zerstört damit die komplette db auf ewig
+
+            //3. die containerQR gehört weder zu einem produkt noch zu einem Container
+            var existingProductWithContainerQR = await GetProductByQRAsync(containerQR);
+
+            if(existingProductWithContainerQR != null)
+            {
+                throw new ArgumentException("You supplied a QR-code for the container that already belongs to a product! Please kill yourself with a rusty razor!");
+            }
+
 
             var product = new Product
             {

@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj": {}
+    "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj": {
+    "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj",
+        "projectUniqueName": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj",
         "projectName": "InventoryOfThings.Data",
-        "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj",
-        "packagesPath": "C:\\Users\\Stell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\obj\\",
+        "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj",
+        "packagesPath": "C:\\Users\\jackl\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\Stell\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jackl\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -30,8 +30,8 @@
         "frameworks": {
           "netcoreapp3.0": {
             "projectReferences": {
-              "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
-                "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
+              "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
+                "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
               }
             }
           }
@@ -79,20 +79,20 @@
         }
       }
     },
-    "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
+    "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj",
+        "projectUniqueName": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj",
         "projectName": "InventoryOfThings.Shared",
-        "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj",
-        "packagesPath": "C:\\Users\\Stell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\obj\\",
+        "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj",
+        "packagesPath": "C:\\Users\\jackl\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\Stell\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jackl\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -141,20 +141,20 @@
         }
       }
     },
-    "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj": {
+    "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj",
         "projectName": "InventoryOfThings.Tests",
-        "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj",
-        "packagesPath": "C:\\Users\\Stell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\obj\\",
+        "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\InventoryOfThings.Tests.csproj",
+        "packagesPath": "C:\\Users\\jackl\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\Stell\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jackl\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -167,11 +167,11 @@
         "frameworks": {
           "netcoreapp3.0": {
             "projectReferences": {
-              "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
-                "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
+              "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
+                "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
               },
-              "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj": {
-                "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj"
+              "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj": {
+                "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj"
               }
             }
           }
@@ -228,20 +228,20 @@
         }
       }
     },
-    "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj": {
+    "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj",
+        "projectUniqueName": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj",
         "projectName": "InventoryOfThings",
-        "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj",
-        "packagesPath": "C:\\Users\\Stell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\obj\\",
+        "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\InventoryOfThings.csproj",
+        "packagesPath": "C:\\Users\\jackl\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\Stell\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\jackl\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -254,11 +254,11 @@
         "frameworks": {
           "netcoreapp3.0": {
             "projectReferences": {
-              "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj": {
-                "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj"
+              "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj": {
+                "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Data\\InventoryOfThings.Data.csproj"
               },
-              "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
-                "projectPath": "C:\\Users\\Stell\\source\\repos\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
+              "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj": {
+                "projectPath": "C:\\Users\\jackl\\Documents\\programming\\I\\InventoryOfThings\\source\\Code\\InventoryOfThings\\InventoryOfThings.Shared\\InventoryOfThings.Shared.csproj"
               }
             }
           }
