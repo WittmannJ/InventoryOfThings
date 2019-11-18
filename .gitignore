@@ -60,3 +60,5 @@
 /source/Code/InventoryOfThings/.vs
 /source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-shm
 /source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-wal
+
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/
