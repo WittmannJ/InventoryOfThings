@@ -1,10 +1,9 @@
 ﻿@inject IJSRuntime JsRuntime
 @inject NavigationManager NavigationManager
-@inject IProductService ProductService
-@using InventoryOfThings.Services
+@inject IProductReadService ProductReadService
+@using InventoryOfThings.Services.ProductServices
 @using MatBlazor
 @using System.Timers
-@implements IDisposable
 
 <Router AppAssembly="@typeof(Program).Assembly">
     <Found Context="routeData">
@@ -30,22 +29,6 @@
 
 @code
 {
-    Timer timer;
-    int counter;
-
-    protected override void OnInitialized()
-    {
-        timer = new Timer();
-        timer.Interval = 10000;
-        timer.Elapsed += TimerOnElapsed;
-        timer.Start();
-    }
-
-    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
-    {
-        Console.WriteLine($"Hello from App: {counter++}");
-    }
-
     public int ProductCount { get; set; }
     ProductDto Product = new ProductDto();
     string Fehlernachricht = null;
@@ -62,7 +45,6 @@
     {
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.InitializeConnectionToCsharp", DotNetObjectReference.Create(this));
     }
-
 
     bool dialogIsOpen = false;
     string name = null;
@@ -87,14 +69,10 @@
     {
         try
         {
-            Guid productGuiD = new Guid(productId);
-            //Product = await ProductService.GetProductByIdAsync(productGuiD);
-            Product = await ProductService.GetProductByQRAsync(productGuiD);
+            Guid productGuiD = new Guid(productId);            
+            Product = await ProductReadService.GetProductByQRAsync(productGuiD);
             if(Product == null)
             {
-                // old Javascript Popup
-                //await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicth im Inventar")
-                // new Popup
                 Fehlernachricht = "Die eingescannte ID ist nicht in der Datenbank vorhanden";
                 OpenDialogFromCode();
                 StateHasChanged();
@@ -108,18 +86,7 @@
         {
             Fehlernachricht = "Format des QR-Codes oder Scan-Vorgang ist fehlerhaft!";
             OpenDialogFromCode();
-            StateHasChanged();
-
-            //Old
-            //await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
-        }
-    }
-
-    public void Dispose()
-    {
-        if (timer != null)
-        {
-            timer.Dispose();
+            StateHasChanged();            
         }
     }
 }

@@ -1,7 +1,8 @@
 ﻿@page "/product/create"
 @inject NavigationManager NavigationManager
-@using InventoryOfThings.Services
-@inject IProductService ProductService
+@using InventoryOfThings.Services.ProductServices
+@inject IProductReadService ProductReadService
+@inject IProductWriteService ProductWriteService
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JsRuntime
 @implements IDisposable
@@ -94,7 +95,7 @@
             if (!String.IsNullOrEmpty(qrCode))
             {
                 var potentialGuid = new Guid(qrCode);
-                var checkExistenceOfGuid = await ProductService.GetProductByQRAsync(potentialGuid);
+                var checkExistenceOfGuid = await ProductReadService.GetProductByQRAsync(potentialGuid);
                 if (checkExistenceOfGuid != null)
                 {
                     message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
@@ -107,7 +108,7 @@
 
             //Todo: ErrorHandling
 
-            var success = await ProductService.CreateProductAsync(product, ContainerGuid);
+            var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
             NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)
