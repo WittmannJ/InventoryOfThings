@@ -61,9 +61,12 @@
 /source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-shm
 /source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTestold.db-wal
 
-/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/
-/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/netcoreapp3
+
 
 *.dll
 *.pdb
 *.cache
+source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/netcoreapp3.0/InventoryOfThings.Tests.assets.cache
