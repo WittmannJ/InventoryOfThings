@@ -1,7 +1,8 @@
 ﻿@page "/product/edit/{productId:guid}"
 @inject NavigationManager NavigationManager
-@using InventoryOfThings.Services
-@inject IProductService ProductService
+@using InventoryOfThings.Services.ProductServices
+@inject IProductReadService ProductReadService
+@inject IProductWriteService ProductWriteService
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JsRuntime
 @implements IDisposable
@@ -103,10 +104,10 @@
     /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
-        product = await ProductService.GetProductByIdAsync(productId);
+        product = await ProductReadService.GetProductByIdAsync(productId);
         qrCode = product.QR.ToString();
 
-        container = await ProductService.GetContainerByProductId(productId);
+        container = await ProductReadService.GetContainerByProductId(productId);
         qrCodeContainer = container.QR.ToString();
     }
 
@@ -124,7 +125,7 @@
                 // QR Code ist nicht identisch
                 if (!potentialQR.Equals(product.QR))
                 {
-                    var checkExistenceOfQR = await ProductService.GetProductByQRAsync(potentialQR);
+                    var checkExistenceOfQR = await ProductReadService.GetProductByQRAsync(potentialQR);
                     if (checkExistenceOfQR != null)
                     {
                         message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
@@ -135,11 +136,11 @@
             }
 
             var potentialContainerQR = new Guid (qrCodeContainer);
-            var success = await ProductService.UpdateProductAsync(product);
+            var success = await ProductWriteService.UpdateProductAsync(product);
 
             // ContainerQR unterscheidet sich
             if (!potentialContainerQR.Equals(container.QR)){
-                var success2 = await ProductService.AddProductToContainer(productId, potentialContainerQR);    
+                var success2 = await ProductWriteService.AddProductToContainer(productId, potentialContainerQR);    
             }
            
             NavigationManager.NavigateTo("/inventory");

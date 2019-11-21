@@ -1,6 +1,8 @@
 ﻿@page "/product/{productId:guid}"
 @using InventoryOfThings.Services
-@inject IProductService ProductService
+@using InventoryOfThings.Services.ProductServices
+@inject IProductReadService ProductReadService
+@inject IProductWriteService ProductWriteService
 @inject NavigationManager NavigationManager
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
@@ -77,7 +79,7 @@
     </div>
 }
 <div>
-    <ProductDetailOperations/>
+    <ProductDetailOperations />
     <button class="btn btn-warning" @onclick="HelpWithRentingAProduct">Hilfe</button>
     <button class="btn btn-primary" @onclick="GotoAllProducts">Alle Produkte</button>
 </div>
@@ -128,7 +130,7 @@
     /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
-        Product = await ProductService.GetProductByIdAsync(productId);
+        Product = await ProductReadService.GetProductByIdAsync(productId);
     }
 
     private void HelpWithRentingAProduct()
@@ -150,7 +152,7 @@
             return;
         }
 
-        var success = await ProductService.RentProduct(Product.Id);
+        var success = await ProductWriteService.RentProduct(Product.Id);
         if (success)
         {
             Product.IsAvailable = false;
@@ -160,7 +162,7 @@
 
     public async void ReturnProduct()
     {
-        var success = await ProductService.ReturnProduct(Product.Id);
+        var success = await ProductWriteService.ReturnProduct(Product.Id);
         if (success)
         {
             Product.IsAvailable = true;

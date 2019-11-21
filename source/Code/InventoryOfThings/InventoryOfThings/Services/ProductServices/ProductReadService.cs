@@ -1,0 +1,131 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using InventoryOfThings.Data.Core;
+using InventoryOfThings.Data.Core.Domain;
+using InventoryOfThings.Data.Core.Repositories;
+using InventoryOfThings.Shared;
+
+namespace InventoryOfThings.Services.ProductServices
+{
+    public class ProductReadService : GenericProductService, IProductReadService 
+    {
+        public ProductReadService(IUnitOfWork uow, IContainerRepository containerRepository, IProductRepository productRepository) : base(uow, containerRepository, productRepository)
+        {
+        }
+
+        public async Task<ContainerDto> GetContainerByProductId(Guid productId)
+        {
+            Container containerResult = null;
+
+            foreach (var e in await _containerRepository.GetAllContainers())
+            {
+                foreach (var item in e.Products)
+                {
+                    if (item.ProductId.Equals(productId))
+                    {
+                        containerResult = e;
+                        break;
+                    }
+                }
+            }
+
+            if (containerResult == null)
+            {
+                return null;
+            }
+
+            return new ContainerDto()
+            {
+                Id = containerResult.Id,
+                Description = containerResult.Description,
+                Name = containerResult.Name,
+                ParentID = containerResult.ParentID,
+                QR = containerResult.QR,
+                ShortDescription = containerResult.ShortDescription
+            };
+        }
+
+        public async Task<int> GetCountOfProducts()
+        {
+            var countOfProducts = await _productRepository.GetCountAsync();
+            return countOfProducts;
+        }
+
+        public async Task<ProductDto> GetProductByIdAsync(Guid productId)
+        {
+            var productFromDatabase = await _productRepository.GetAsync(productId);
+
+            if (productFromDatabase == null)
+            {
+                return null;
+            }
+
+            var product = new ProductDto
+            {
+                Name = productFromDatabase.Name,
+                Id = productFromDatabase.Id,
+                Amount = productFromDatabase.Amount,
+                Description = productFromDatabase.Description,
+                IsAvailable = productFromDatabase.IsAvailable,
+                IsWorking = productFromDatabase.IsWorking,
+                Picture = productFromDatabase.Picture,
+                QR = productFromDatabase.QR,
+                ShortDescription = productFromDatabase.ShortDescription
+            };
+
+            return product;
+        }
+
+        public async Task<ProductDto> GetProductByQRAsync(Guid qrCode)
+        {
+            var product = await _productRepository.FindOneAsync(b => b.QR.Equals(qrCode));
+
+            if (product != null)
+            {
+                var productDTO = new ProductDto
+                {
+                    Id = product.Id,
+                    Name = product.Name,
+                    Amount = product.Amount,
+                    Description = product.Description,
+                    IsAvailable = product.IsAvailable,
+                    IsWorking = product.IsWorking,
+                    Picture = product.Picture,
+                    QR = product.QR,
+                    //ToDo: delete this attribute or make it dynamic/ meaningful
+                    ShortDescription = product.ShortDescription
+                };
+                return productDTO;
+            }
+            return null;
+        }
+
+        public async Task<List<ProductDto>> GetProductsAsync()
+        {
+            List<ProductDto> products = new List<ProductDto>();
+
+            var productsFromDatabase = await _productRepository.GetAllAsync();
+
+            foreach (Product productFromDatabase in productsFromDatabase)
+            {
+                //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
+                var productDtoToAdd = new ProductDto
+                {
+                    Id = productFromDatabase.Id,
+                    Name = productFromDatabase.Name,
+                    IsWorking = productFromDatabase.IsWorking,
+                    ShortDescription = productFromDatabase.ShortDescription,
+                    IsAvailable = productFromDatabase.IsAvailable,
+                    Amount = productFromDatabase.Amount
+                };
+                products.Add(productDtoToAdd);
+
+            }
+
+            return products;
+        }
+    }
+}

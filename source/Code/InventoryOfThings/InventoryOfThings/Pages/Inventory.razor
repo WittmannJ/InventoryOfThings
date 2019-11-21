@@ -1,7 +1,9 @@
 ﻿@page "/inventory"
 @using InventoryOfThings.Services
+@using InventoryOfThings.Services.ProductServices
 @using System.Threading
-@inject IProductService ProductService
+@inject IProductReadService ProductReadService
+@inject IProductWriteService ProductWriteService
 @inject IContainerService ContainerService
 
 <h3>Bestand</h3>
@@ -81,7 +83,7 @@
                             @product.Amount
                         </td>
                         <td>
-                             @ProductService.GetContainerByProductId(product.Id).Result.Name
+                            @ProductReadService.GetContainerByProductId(product.Id).Result.Name
                         </td>
                     </tr>
                 }
@@ -168,7 +170,7 @@ else
     async Task LoadData()
     {
 
-        Products = await ProductService.GetProductsAsync();
+        Products = await ProductReadService.GetProductsAsync();
         Containers = await ContainerService.GetContainersAsync();
     }
 }

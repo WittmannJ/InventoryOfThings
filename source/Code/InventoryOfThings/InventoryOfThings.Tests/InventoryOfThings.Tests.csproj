@@ -14,4 +14,9 @@
     <PackageReference Include="coverlet.collector" Version="1.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\InventoryOfThings.Shared\InventoryOfThings.Shared.csproj" />
+    <ProjectReference Include="..\InventoryOfThings\InventoryOfThings.csproj" />
+  </ItemGroup>
+
 </Project>
