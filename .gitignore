@@ -95,3 +95,16 @@ source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/InventoryOfThings.Test
 source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/InventoryOfThings.Tests.csproj.nuget.cache
 source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/project.assets.json
 source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/netcoreapp3.0/InventoryOfThings.Tests.csprojAssemblyReference.cache
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Data.dll
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Data.pdb
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.dll
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.pdb
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Shared.dll
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Shared.pdb
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Tests.dll
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Tests.pdb
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Tests.runtimeconfig.dev.json
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Views.dll
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Views.pdb
+source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/netcoreapp3.0/InventoryOfThings.Tests.csprojAssemblyReference.cache
+source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/Properties/launchSettings.json
