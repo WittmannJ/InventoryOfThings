@@ -80,7 +80,7 @@ namespace InventoryOfThings.Services.ProductServices
 
             if (existingProductWithContainerQR != null)
             {
-                throw new ArgumentException("You supplied a QR-code for the container that already belongs to a product! Please kill yourself with a rusty razor!");
+                throw new ArgumentException("You supplied a QR-code for the container that already belongs to a product!");
             }
 
 
