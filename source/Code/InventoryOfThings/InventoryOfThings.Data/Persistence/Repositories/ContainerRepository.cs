@@ -59,5 +59,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         {
             return await this.Context.Containers.Include(r => r.Products).ToListAsync(); ;
         }
+
+        public async Task<bool> CheckExistanceByQR(Guid? QR)
+        {
+            return await this.Context.Containers.AnyAsync(o => o.QR.Equals(QR));
+        }
     }
 }

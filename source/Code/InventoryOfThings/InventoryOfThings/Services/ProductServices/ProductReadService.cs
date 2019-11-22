@@ -16,6 +16,26 @@ namespace InventoryOfThings.Services.ProductServices
         {
         }
 
+        public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAContainer(Guid? productQR)
+        {
+            return await _containerRepository.CheckExistanceByQR(productQR);
+        }
+
+        public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(Guid productQR)
+        {
+            return await _productRepository.CheckExistanceByQR(productQR);
+        }
+
+        public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate)
+        {
+            return await _productRepository.CheckExistanceByQR(productToCreate.QR);
+        }
+
+        public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
+        {
+            return !(await _containerRepository.CheckExistanceByQR(productQR));
+        }
+
         public async Task<ContainerDto> GetContainerByProductId(Guid productId)
         {
             Container containerResult = null;

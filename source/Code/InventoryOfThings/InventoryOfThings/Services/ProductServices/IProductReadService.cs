@@ -18,5 +18,20 @@ namespace InventoryOfThings.Services.ProductServices
         Task<ProductDto> GetProductByQRAsync(Guid qrCode);
 
         Task<ContainerDto> GetContainerByProductId(Guid productId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="productQR"></param>
+        /// <returns></returns>
+        Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(Guid productQR);
+
+        Task<bool> CheckIfQRCodeIsAlreadyAssignedToAContainer(Guid? productQR);
+
+        // Check if the provided qr code for this product does not already belong to a container
+        Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR);
+
+        Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate);
+
     }
 }

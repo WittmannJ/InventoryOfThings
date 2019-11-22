@@ -18,5 +18,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         void CreateProduct(Product product);
 
         void UpdateProduct(ProductDto productWithChanges);
+
+        Task<bool> CheckExistanceByQR(Guid? QR);
     }
 }

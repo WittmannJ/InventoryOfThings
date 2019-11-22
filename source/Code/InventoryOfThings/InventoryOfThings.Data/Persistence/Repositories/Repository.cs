@@ -48,6 +48,6 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public void RemoveRange(IEnumerable<TEntity> entities) => this.Context.Set<TEntity>().RemoveRange(entities);
 
-        public async Task<int> GetCountAsync() => await this.Context.Set<TEntity>().CountAsync();
+        public async Task<int> GetCountAsync() => await this.Context.Set<TEntity>().CountAsync();        
     }
 }
