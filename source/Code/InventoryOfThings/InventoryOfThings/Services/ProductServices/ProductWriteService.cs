@@ -66,23 +66,39 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
         {
-            if (productToCreate == null || containerQR.Equals(Guid.Empty))
+            if (productToCreate == null)
             {
-                throw new ArgumentNullException();
+                throw new ArgumentNullException("The Product must contain a value");
             }
 
-            //was kann schiefgehen?
-
-            //2. man gibt die guid eines produkts an ...und zerstört damit die komplette db auf ewig
-
-            //3. die containerQR gehört weder zu einem produkt noch zu einem Container
-            var existingProductWithContainerQR = await _productReadService.GetProductByQRAsync(containerQR);
-
-            if (existingProductWithContainerQR != null)
+            if (containerQR.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+            
+            // Check if the provided qr code for this product's container is not (in fact) assigned to another product as its qr code
+            if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(containerQR))
             {
                 throw new ArgumentException("You supplied a QR-code for the container that already belongs to a product!");
             }
 
+            // Check if the provided QR code for the container does in fact reference an existing container
+            if (!await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(containerQR))
+            {
+                throw new ArgumentException("The supplied QR-code for the container is not assigned to an existing container!");
+            }
+
+            // Check if the provided qr code for this product does not already belong to another product
+            if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productToCreate))
+            {
+                throw new ArgumentException("The QR code you supplied for this product is already in use for another product!");
+            }
+
+            // Check if the provided qr code for this product does not already belong to a container
+            if (await _productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(productToCreate.QR))
+            {
+                throw new ArgumentException("The QR code you supplied for this product is already in use for a container!");
+            }
 
             var product = new Product
             {
@@ -103,11 +119,9 @@ namespace InventoryOfThings.Services.ProductServices
             //var testContainer = await _containerRepository.GetContainerById(new Guid("3607245f-8475-46ad-98e9-04ffdd9d28bd"));
             var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(containerQR));
 
-
-
             if (container == null)
             {
-                return false;
+                throw new ArgumentException("Container could not be retrieved from database!");
             }
 
             //Todo: Error handling

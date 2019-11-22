@@ -1,6 +1,7 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
     {
         public ProductRepository(InventoryOfThingsContext context) : base(context)
         {
+        }
+
+        public async Task<bool> CheckExistanceByQR(Guid? QR)
+        {
+            return await this.Context.Products.AnyAsync(o => o.QR.Equals(QR));
         }
 
         /// <summary>
