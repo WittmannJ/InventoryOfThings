@@ -108,3 +108,5 @@ source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/In
 source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/InventoryOfThings.Views.pdb
 source/Code/InventoryOfThings/InventoryOfThings.Tests/obj/Debug/netcoreapp3.0/InventoryOfThings.Tests.csprojAssemblyReference.cache
 source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/Properties/launchSettings.json
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/runtimes
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0
