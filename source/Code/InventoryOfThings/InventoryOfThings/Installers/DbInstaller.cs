@@ -8,6 +8,7 @@ using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
 using InventoryOfThings.Data.Persistence.Repositories;
 using InventoryOfThings.Services;
+using InventoryOfThings.Services.ContainerServices;
 using InventoryOfThings.Services.ProductServices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -38,7 +39,8 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IProductWriteService, ProductWriteService>();
 
 
-            services.AddScoped<IContainerService, ContainerService>();
+            services.AddScoped<IContainerWriteService, ContainerWriteService>();
+            services.AddScoped<IContainerReadService, ContainerReadService>();
             services.AddSingleton<IRfidReaderService, RfidReaderService>();
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();

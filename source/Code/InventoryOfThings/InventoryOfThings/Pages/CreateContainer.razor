@@ -1,7 +1,8 @@
 ﻿@page "/container/create"
 @inject NavigationManager NavigationManager
-@using InventoryOfThings.Services
-@inject IContainerService  ContainerService
+@using InventoryOfThings.Services.ContainerServices
+@inject IContainerWriteService  ContainerWriteService
+@inject IContainerReadService ContainerReadService
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JsRuntime
 @implements IDisposable
@@ -87,7 +88,7 @@
             if (!String.IsNullOrEmpty(qrCode))
             {
                 var potentialGuid = new Guid(qrCode);
-                var checkExistenceOfGuid = await ContainerService.GetContainerByQRAsync(potentialGuid);
+                var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
                 if (checkExistenceOfGuid != null)
                 {
                     message = "Container mit diesem QR-Code ist bereits in DB enthalten";
@@ -98,7 +99,7 @@
 
             //Todo: ErrorHandling
 
-            var success = await ContainerService.CreateContainerAsync(container);
+            var success = await ContainerWriteService.CreateContainerAsync(container);
             NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)

@@ -1,0 +1,80 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using InventoryOfThings.Data.Core;
+using InventoryOfThings.Shared;
+
+namespace InventoryOfThings.Services.ContainerServices
+{
+    public class ContainerReadService : GenericContainerService, IContainerReadService
+    {
+        public ContainerReadService(IUnitOfWork uow) : base(uow)
+        {
+        }
+
+        public async Task<ContainerDto> GetContainerByIdAsync(Guid containerId)
+        {
+            var containerfromDatabase = await _containerRepository.GetAsync(containerId);
+
+            if (containerfromDatabase == null)
+            {
+                return null;
+            }
+
+            var container = new ContainerDto
+            {
+                Id = containerId,
+                Name = containerfromDatabase.Name,
+                Description = containerfromDatabase.Description,
+                QR = containerfromDatabase.QR,
+                ShortDescription = containerfromDatabase.ShortDescription
+            };
+
+            return container;
+        }
+
+        public async Task<ContainerDto> GetContainerByQRAsync(Guid qrCode)
+        {
+            var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(qrCode));
+
+            if (container != null)
+            {
+                var containerDto = new ContainerDto
+                {
+                    Id = container.Id,
+                    ParentID = container.ParentID,
+                    Name = container.Name,
+                    Description = container.Description,
+                    QR = container.QR,
+                    ShortDescription = container.ShortDescription
+                };
+                return containerDto;
+            }
+            return null;
+        }
+
+        public async Task<List<ContainerDto>> GetContainersAsync()
+        {
+            List<ContainerDto> containers = new List<ContainerDto>();
+
+            var containersFromDatabase = await _containerRepository.GetAllAsync();
+
+            foreach (var containerFromDatabase in containersFromDatabase)
+            {
+                //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
+                var containerDtoToAdd = new ContainerDto
+                {
+                    Id = containerFromDatabase.Id,
+                    Name = containerFromDatabase.Name,
+                    ShortDescription = containerFromDatabase.ShortDescription
+                };
+                containers.Add(containerDtoToAdd);
+
+            }
+
+            return containers;
+        }
+    }
+}
