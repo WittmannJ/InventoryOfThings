@@ -18,7 +18,6 @@ namespace InventoryOfThings.Tests.UnitTests
     public class ProductReadServiceTest
     {
         #region GetProductsAsync
-
         [Fact]
         public async void GetProductsAsync_CheckIfReturnValueIsListFromProductDto()
         {
@@ -64,8 +63,6 @@ namespace InventoryOfThings.Tests.UnitTests
             //assert
             Assert.Equal(1, countOfElements);
         }
-
-
         #endregion
     }
 }
