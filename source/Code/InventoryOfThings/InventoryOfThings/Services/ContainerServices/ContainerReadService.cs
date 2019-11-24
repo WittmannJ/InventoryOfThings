@@ -16,6 +16,11 @@ namespace InventoryOfThings.Services.ContainerServices
 
         public async Task<ContainerDto> GetContainerByIdAsync(Guid containerId)
         {
+            if (containerId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The containerId cannot be Empty. Please Provide a valid Guid for the containerId");
+            }
+
             var containerfromDatabase = await _containerRepository.GetAsync(containerId);
 
             if (containerfromDatabase == null)
@@ -37,6 +42,10 @@ namespace InventoryOfThings.Services.ContainerServices
 
         public async Task<ContainerDto> GetContainerByQRAsync(Guid qrCode)
         {
+            if (qrCode.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The qrCode cannot be Empty. Please provide a valid QR code for the container!");
+            }
             var container = await _containerRepository.FindOneAsync(b => b.QR.Equals(qrCode));
 
             if (container != null)
@@ -71,9 +80,7 @@ namespace InventoryOfThings.Services.ContainerServices
                     ShortDescription = containerFromDatabase.ShortDescription
                 };
                 containers.Add(containerDtoToAdd);
-
             }
-
             return containers;
         }
     }
