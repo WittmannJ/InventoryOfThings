@@ -58,34 +58,43 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<ContainerDto> GetContainerByProductId(Guid productId)
         {
-            Container containerResult = null;
-
-            foreach (var e in await _containerRepository.GetAllContainers())
+            if (productId.Equals(Guid.Empty))
             {
-                foreach (var item in e.Products)
+                throw new ArgumentException("Product id cannot be empty!");
+            }
+
+            var allAvailableContainer = await _containerRepository.GetAllContainers();
+
+            if (allAvailableContainer == null || allAvailableContainer.Count == 0)
+            {
+                throw new ArgumentException("No containers available in the database");
+            }
+
+            ContainerDto resultContainerDto = new ContainerDto();
+
+            foreach (Container container in allAvailableContainer)
+            {
+                if (container.Products == null || container.Products.Count == 0)
                 {
-                    if (item.ProductId.Equals(productId))
+                    continue;
+                }
+
+                foreach (ContainerProduct productsOfContainer in container.Products)
+                {
+                    if (productsOfContainer.ProductId == productId)
                     {
-                        containerResult = e;
-                        break;
+                        resultContainerDto.Id = container.Id;
+                        resultContainerDto.Description = container.Description;
+                        resultContainerDto.Name = container.Name;
+                        resultContainerDto.ParentID = container.ParentID;
+                        resultContainerDto.QR = container.QR;
+                        resultContainerDto.ShortDescription = container.ShortDescription;
+                        return resultContainerDto;
                     }
                 }
             }
 
-            if (containerResult == null)
-            {
-                return null;
-            }
-
-            return new ContainerDto()
-            {
-                Id = containerResult.Id,
-                Description = containerResult.Description,
-                Name = containerResult.Name,
-                ParentID = containerResult.ParentID,
-                QR = containerResult.QR,
-                ShortDescription = containerResult.ShortDescription
-            };
+            return null;
         }
 
         public async Task<int> GetCountOfProducts()
