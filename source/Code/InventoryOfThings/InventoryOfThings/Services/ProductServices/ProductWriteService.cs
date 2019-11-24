@@ -226,8 +226,19 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> ReturnProduct(Guid id)
         {
+            if (id.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+
             var success = await _productRepository.ReturnProduct(id);
-            var databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            int databaseOperationSuccess = 0;
+
+            if (success)
+            {
+                databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            }
+
             return databaseOperationSuccess > 0;
         }
 
