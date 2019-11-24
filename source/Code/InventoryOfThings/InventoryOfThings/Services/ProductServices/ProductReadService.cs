@@ -115,11 +115,21 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<ProductDto> GetProductByIdAsync(Guid productId)
         {
+            if(productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+
             var productFromDatabase = await _productRepository.GetAsync(productId);
+
+           /* if (productFromDatabase == null)
+            {
+                return null;
+            }*/
 
             if (productFromDatabase == null)
             {
-                return null;
+                throw new ArgumentNullException("The referenced is null!");
             }
 
             var product = new ProductDto
