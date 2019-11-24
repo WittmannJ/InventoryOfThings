@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit;
+using ContainerDto = InventoryOfThings.Shared.ContainerDto;
 
 namespace InventoryOfThings.Tests.UnitTests
 {
@@ -543,7 +544,589 @@ namespace InventoryOfThings.Tests.UnitTests
             // act
             Assert.True(await productWriteService.CreateProductAsync(testProduct, Guid.NewGuid()));
         }
+
+        #region AddProductToContainer
+        [Fact]
+        public async void AddProductToContainer_ProductIdIsEmptyContainerQRIsValid_ThrowsArgumentException()
+        {
+            //arrange
+            var productId = Guid.Empty;
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("Product Id cannot be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_ProductIdIsValidContainerQRIsEmpty_ThrowsArgumentException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.Empty;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("Container QR cannot be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_ProductIdAndContainerQRIsEmpty_ThrowsArgumentException()
+        {
+            //arrange
+            var productId = Guid.Empty;
+            var containerQR = Guid.Empty;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_QueriedProductFromRepositoryIsNull_ThrowsArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+            {
+                await Task.Yield();
+                return null;
+            });
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_QueriedContainerFromRepositoryIsNull_ThrowsArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_QueriedOldContainerDtoByProductIdFromProductReadServiceIsNull_ThrowsArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_QueriedOldContainerByProductIdFromContainerRepoIsNull_ThrowsArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new ContainerDto();
+                });
+
+            containerRepoMock.Setup(x => x.GetContainerById(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_ContainerHasNoAssociatedProducts_ThrowArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new ContainerDto();
+                });
+
+            containerRepoMock.Setup(x => x.GetContainerById(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_AssociatedProductCouldNotBeDeletedFromOldContainer_ReturnTrue()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new ContainerDto();
+                });
+
+            containerRepoMock.Setup(x => x.GetContainerById(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container()
+                    {
+                        Products = new List<ContainerProduct>()
+                    };
+                });
+
+
+            //act
+            Func<Task> act = (
+                async () => await productWriteService.AddProductToContainer(productId, containerQR)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("Product could not be deleted from old container", exception.Message);
+        }
+
+        [Fact]
+        public async void AddProductToContainer_SaveChangesWasSuccessful_ReturnTrue()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new ContainerDto();
+                });
+
+            containerRepoMock.Setup(x => x.GetContainerById(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container()
+                    {
+                        Products = new List<ContainerProduct>()
+                        {
+                            new ContainerProduct()
+                            {
+                                ProductId = productId
+                            }
+                        }
+                    };
+                });
+
+            uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
+            {
+                await Task.Yield();
+                return 1;
+            });
+
+            // Act + Assert
+            Assert.True(await productWriteService.AddProductToContainer(productId, containerQR));
+        }
+
+        [Fact]
+        public async void AddProductToContainer_SaveChangesFailed_ReturnFalse()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var containerQR = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container();
+                });
+
+            productReadServiceMock.Setup(x => x.GetContainerByProductId(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new ContainerDto();
+                });
+
+            containerRepoMock.Setup(x => x.GetContainerById(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Container()
+                    {
+                        Products =  new List<ContainerProduct>()
+                        {
+                            new ContainerProduct()
+                            {
+                                ProductId = productId
+                            }
+                        }
+                    };
+                });
+
+            uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
+            {
+                await Task.Yield();
+                return 0;
+            });
+
+            // Act + Assert
+            Assert.False(await productWriteService.AddProductToContainer(productId, containerQR));
+        }
         #endregion
+
+        #region RemoveProductFromContainer
+        [Fact]
+        public async void RemoveProductFromContainer_GivenContainerIsNull_ThrowArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            Container container = null;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Action act = () =>  productWriteService.RemoveProductFromContainer(ref container, productId);
+
+            //assert
+            Assert.Throws<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void RemoveProductFromContainer_ContainerIsNotNullButProductIdIsEmpty_ThrowArgumentException()
+        {
+            //arrange
+            var productId = Guid.Empty;
+            var container = new Container();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Action act = () => productWriteService.RemoveProductFromContainer(ref container, productId);
+
+            //assert
+            Assert.Throws<ArgumentException>(act);
+        }
+
+        [Fact]
+        public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyButProductsOfContaierAreNull_ThrowArgumentNullException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var container = new Container();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            Action act = () => productWriteService.RemoveProductFromContainer(ref container, productId);
+
+            //assert
+            Assert.Throws<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyAndProductsOfContainerAreNotNullButRemovingFailed_ReturnFalse()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var container = new Container(){
+                Products = new List<ContainerProduct>()
+            };
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            var result = productWriteService.RemoveProductFromContainer(ref container, productId);
+
+            //assert
+            Assert.Equal(false, result);
+        }
+
+        [Fact]
+        public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyAndProductsOfContainerAreNotNullAndRemovingWasSuccessfully_ReturnTrue()
+        {
+            //arrange
+            var testProductId = Guid.NewGuid();
+            var container = new Container()
+            {
+                Products = new List<ContainerProduct>()
+                {
+                    new ContainerProduct()
+                    {
+                        ProductId = testProductId
+                    }
+                }
+            };
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            IProductWriteService productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            //act
+            var result = productWriteService.RemoveProductFromContainer(ref container, testProductId);
+
+            //assert
+            Assert.Equal(true, result);
+        }
+        #endregion
+        
 
         #region RentProductTests
         [Fact]
@@ -662,6 +1245,7 @@ namespace InventoryOfThings.Tests.UnitTests
             // Act + Assert
             Assert.True(await productWriteService.RentProduct(testGuid));
         }
+        #endregion
         #endregion
     }
 }
