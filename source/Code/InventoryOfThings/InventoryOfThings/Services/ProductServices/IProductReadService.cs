@@ -20,15 +20,24 @@ namespace InventoryOfThings.Services.ProductServices
         Task<ContainerDto> GetContainerByProductId(Guid productId);
 
         /// <summary>
-        /// 
+        /// Checks if the Guid is already being used as a QR-code for a product
         /// </summary>
         /// <param name="productQR"></param>
-        /// <returns></returns>
+        /// <returns>true if the Guid is already being used or returns false if that is not the case</returns>
         Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(Guid productQR);
 
+        /// <summary>
+        /// returns true if the provided GUID is already being used, otherwise it returns false which means this Guid can be used. 
+        /// </summary>
+        /// <param name="productQR"></param>
+        /// <returns>true if the Guid is already being used or returns false if that is not the case</returns>
         Task<bool> CheckIfQRCodeIsAlreadyAssignedToAContainer(Guid? productQR);
-
-        // Check if the provided qr code for this product does not already belong to a container
+        
+        /// <summary>
+        /// Check if the provided qr code for this product does not already belong to a container
+        /// </summary>
+        /// <param name="productQR"></param>
+        /// <returns>true if the Guids is NOT already being used or returns false if the Guid is not available anymore</returns>
         Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR);
 
         Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate);

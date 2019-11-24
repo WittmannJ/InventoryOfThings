@@ -29,9 +29,9 @@ namespace InventoryOfThings.Shared
 
         //public virtual List<ContainerContainer> Containers { get; set; }
 
-        public List<ProductDto> Products { get; set; }
+        //public List<ProductDto> Products { get; set; }
 
-        public ContainerDto Parent { get; set; }
+        //public ContainerDto Parent { get; set; }
 
         public Guid? ParentID { get; set; }
     }

@@ -1,6 +1,6 @@
 ﻿@page "/container/{containerId:guid}"
-@using InventoryOfThings.Services
-@inject IContainerService ContainerService
+@using InventoryOfThings.Services.ContainerServices
+@inject IContainerReadService ContainerReadService
 @inject NavigationManager NavigationManager
 
 <h3>Sie haben den folgenden Container ausgewählt:</h3>
@@ -52,7 +52,7 @@
     /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
-        Container = await ContainerService.GetContainerByIdAsync(containerId);
+        Container = await ContainerReadService.GetContainerByIdAsync(containerId);
     }
 
 
