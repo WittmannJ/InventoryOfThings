@@ -665,6 +665,84 @@ namespace InventoryOfThings.Tests.UnitTests
         }
         #endregion
 
+        #region GetProductByIdAsync
+        [Fact]
+        public async void GetProductByIdAsync_GivenGuidIsEmpty_ThrowsArgumentException()
+        {
+            // Arrange
+            var testGuid = Guid.Empty;
+
+            //mock dependencies for ProductReadService
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            // act
+            Func<Task> act = (
+                async () => await productReadService.GetProductByIdAsync(testGuid)
+            );
+
+            // Assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("The Guid cannot be Empty!", exception.Message);
+
+        }
+
+        [Fact]
+        public async void GetProductByIdAsync_ProductReferenceIsNull_ThrowsArgumentNullException()
+        {
+            var testGuid = Guid.NewGuid();
+
+            //mock dependencies for ProductReadService
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            productRepoMock.Setup(x => x.GetAsync(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            // act
+            Func<Task> act = (
+                async () => await productReadService.GetProductByIdAsync(testGuid)
+            );
+
+            // Assert
+            /*var exception = await Assert.ThrowsAsync<ArgumentNullException>(act);
+            Assert.Equal("The referenced Product is null!", exception.Message);*/
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void GetProductByIdAsync_CheckIfReturnValueIsFromTypeProductDto()
+        {
+            var testGuid = Guid.NewGuid();
+
+            //mock dependencies for ProductReadService
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            productRepoMock.Setup(x => x.GetAsync(It.IsAny<Guid>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product();
+                });
+
+            // act
+            ProductDto productFromDatabse = await productReadService.GetProductByIdAsync(testGuid);
+
+            Assert.IsType<ProductDto>(productFromDatabse);
+        }
+        #endregion
+
         #region CheckIfQRCodeIsNotAlreadyAssignedToAContainer
         [Fact]
         public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ThrowArgumentNullException()
