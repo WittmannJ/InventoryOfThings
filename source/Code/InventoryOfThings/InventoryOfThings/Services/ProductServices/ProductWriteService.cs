@@ -19,6 +19,13 @@ namespace InventoryOfThings.Services.ProductServices
             this._productReadService = productReadService;
         }
 
+        /// <summary>
+        /// Adds the Product with the given productID to the Container with the given ContainerQR.
+        /// The "old" Relationship from the Product to the "old" Container will be deleted.
+        /// </summary>
+        /// <param name="productId">GUID of the related product.</param>
+        /// <param name="containerQR">QR Code (GUID) of the new Container to which the product should be assigned.</param>
+        /// <returns>True, if whole process was successfully otherwise false</returns>
         public async Task<bool> AddProductToContainer(Guid productId, Guid containerQR)
         {
             if (productId.Equals(Guid.Empty))
@@ -82,6 +89,12 @@ namespace InventoryOfThings.Services.ProductServices
             return success > 0;
         }
 
+        /// <summary>
+        /// Delete the relationship between the given container and product (queried by productId)
+        /// </summary>
+        /// <param name="container">Container object from which the product should be deleted</param>
+        /// <param name="productId">ProductId from the related Product</param>
+        /// <returns>True, if the process was successfully otherwise false.</returns>
         public bool RemoveProductFromContainer(ref Container container, Guid productId)
         {
             if (container == null)
