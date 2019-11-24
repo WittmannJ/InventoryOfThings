@@ -21,35 +21,48 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> AddProductToContainer(Guid productId, Guid containerQR)
         {
-            if (productId == null || containerQR == null)
+            if (productId.Equals(Guid.Empty))
             {
-                return false;
+                throw new ArgumentException("Product Id cannot be empty!");
+            }
+
+            if (containerQR.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Container QR cannot be empty!");
             }
 
             var product = await _productRepository.FindOneAsync(product => product.Id.Equals(productId));
+            
             if (product == null)
             {
-                return false;
+                throw new ArgumentNullException();
             }
 
             var container = await _containerRepository.FindOneAsync(container => container.QR.Equals(containerQR));
+            
             if (container == null)
             {
-                return false;
+                throw new ArgumentNullException();
             }
 
             var oldContainerDto = await _productReadService.GetContainerByProductId(productId);
+            
             if (oldContainerDto == null)
             {
-                return false;
+                throw new ArgumentNullException();
             }
 
-            //Todo: Delete old Association
+            Container oldContainer = await _containerRepository.GetContainerById(oldContainerDto.Id);
 
-            var oldContainer = await _containerRepository.GetContainerById(oldContainerDto.Id);
-            var oldContainerProductAssociation = oldContainer.Products.FirstOrDefault(b => b.ProductId.Equals(productId));
+            if (oldContainer == null)
+            {
+                throw new ArgumentNullException();
+            }
 
-            var test = oldContainer.Products.Remove(oldContainerProductAssociation);
+            if (!RemoveProductFromContainer(ref oldContainer, productId))
+            {
+                throw new ArgumentException("Product could not be deleted from old container");
+            }
 
             var containerProduct = new ContainerProduct
             {
@@ -57,11 +70,36 @@ namespace InventoryOfThings.Services.ProductServices
                 ContainerId = container.Id
             };
 
-            container.Products.Add(containerProduct);
+            if (container.Products == null)
+            {
+                container.Products = new List<ContainerProduct>();
+            }
 
+            container.Products.Add(containerProduct);
+            
             var success = await _unitOfWork.CompleteAsync();
 
             return success > 0;
+        }
+
+        public bool RemoveProductFromContainer(ref Container container, Guid productId)
+        {
+            if (container == null)
+            {
+                throw new ArgumentNullException();
+            }
+
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Product Id cannot be empty!");
+            }
+
+            if (container.Products == null)
+            {
+                throw new ArgumentNullException();
+            }
+
+            return container.Products.Remove(container?.Products.FirstOrDefault(b => b.ProductId.Equals(productId)));
         }
 
         public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)

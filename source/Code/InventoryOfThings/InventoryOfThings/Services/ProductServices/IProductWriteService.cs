@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using InventoryOfThings.Data.Core.Domain;
 
 namespace InventoryOfThings.Services.ProductServices
 {
@@ -14,6 +15,7 @@ namespace InventoryOfThings.Services.ProductServices
         Task<bool> UpdateProductAsync(ProductDto productToUpdate);
         Task<bool> DeleteProductAsync(Guid productId);
         Task<bool> ReturnProduct(Guid id);
-        Task<bool> RentProduct(Guid id);        
+        Task<bool> RentProduct(Guid id);
+        bool RemoveProductFromContainer(ref Container container, Guid productId);
     }
 }
