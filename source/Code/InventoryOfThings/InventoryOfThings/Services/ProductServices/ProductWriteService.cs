@@ -197,7 +197,16 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> DeleteProductAsync(Guid productId)
         {
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException();
+            }
             var product = await _productRepository.GetAsync(productId);
+
+            if(product == null)
+            {
+                throw new ArgumentException();
+            }
 
             _productRepository.Remove(product);
 
