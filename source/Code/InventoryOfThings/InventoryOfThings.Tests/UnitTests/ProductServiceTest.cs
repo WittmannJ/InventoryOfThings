@@ -1246,5 +1246,6 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await productWriteService.RentProduct(testGuid));
         }
         #endregion
+        #endregion
     }
 }
