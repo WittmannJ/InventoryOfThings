@@ -16,5 +16,20 @@ namespace InventoryOfThings.Tests.UnitTests
 {
     public class ProductReadServiceTest
     {
+        #region GetProductsAsync
+
+        public async void GetProductsAsync_CheckIfReturnValueIsListFromProductDto()
+        {
+            var uow = new Mock<IUnitOfWork>();
+            var containerRepo = new Mock<IContainerRepository>();
+            var productRepo = new Mock<IProductRepository>();
+            var productReadService = new ProductReadService(uow.Object, containerRepo.Object, productRepo.Object);
+
+
+        }
+        
+
+
+        #endregion
     }
 }
