@@ -14,10 +14,12 @@ using ContainerDto = InventoryOfThings.Shared.ContainerDto;
 
 namespace InventoryOfThings.Tests.UnitTests
 {
+
     public class ProductReadServiceTest
     {
         #region GetProductsAsync
 
+        [Fact]
         public async void GetProductsAsync_CheckIfReturnValueIsListFromProductDto()
         {
             var uow = new Mock<IUnitOfWork>();
@@ -25,7 +27,17 @@ namespace InventoryOfThings.Tests.UnitTests
             var productRepo = new Mock<IProductRepository>();
             var productReadService = new ProductReadService(uow.Object, containerRepo.Object, productRepo.Object);
 
+            
+            productRepo.Setup(x => x.GetAllAsync())
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new List<Product>();
+                });
 
+            List<ProductDto> products = await productReadService.GetProductsAsync();
+
+            Assert.IsType<List<ProductDto>>(products);
         }
         
 
