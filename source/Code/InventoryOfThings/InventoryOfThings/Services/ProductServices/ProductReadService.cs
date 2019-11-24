@@ -7,6 +7,7 @@ using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
+using Microsoft.AspNetCore.Connections;
 
 namespace InventoryOfThings.Services.ProductServices
 {
@@ -29,23 +30,26 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(Guid productQR)
         {
+            if (productQR.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Product QR cannot be empty!");
+            }
+
             return await _productRepository.CheckExistanceByQR(productQR);
         }
 
         public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate)
         {
+            if (productToCreate == null)
+                throw new ArgumentNullException();
+
             if (productToCreate.QR == null)
-            {
-                return false;
-            }
-            else if (productToCreate.QR.Equals(Guid.Empty))
-            {
-                return false;
-            }
-            else
-            {
-                return !(await _containerRepository.CheckExistanceByQR(productToCreate.QR));
-            }
+                throw new ArgumentNullException();
+
+            if (productToCreate.QR.Equals(Guid.Empty))
+                throw new ArgumentException("ProductDtos QR code cannot be empty!");
+         
+            return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
