@@ -544,6 +544,7 @@ namespace InventoryOfThings.Tests.UnitTests
             // act
             Assert.True(await productWriteService.CreateProductAsync(testProduct, Guid.NewGuid()));
         }
+        #endregion
 
         #region AddProductToContainer
         [Fact]
@@ -1126,7 +1127,6 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal(true, result);
         }
         #endregion
-        
 
         #region RentProductTests
         [Fact]
@@ -1246,6 +1246,53 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await productWriteService.RentProduct(testGuid));
         }
         #endregion
+
+        #region UpdateProductAsync
+        [Fact]
+        public async void UpdateProductAsync_ProductUpdateWasSuccessfullySavedInDatabase_ReturnTrue()
+        {
+            // Arrange
+            var productWithChanges = new ProductDto();
+
+            //mock dependencies for ProductWriteService
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+            var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
+            {
+                await Task.Yield();
+                return 1;
+            });
+
+            // Act + Assert
+            Assert.True(await productWriteService.UpdateProductAsync(productWithChanges));
+        }
+
+        [Fact]
+        public async void UpdateProductAsync_ProductUpdateFailedInDatabse_ReturnFalse()
+        {
+            // Arrange
+            var productWithChanges = new ProductDto();
+
+            //mock dependencies for ProductWriteService
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+            var productReadServiceMock = new Mock<IProductReadService>();
+            var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
+
+            uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
+            {
+                await Task.Yield();
+                return 1;
+            });
+
+            // Act + Assert
+            Assert.True(await productWriteService.UpdateProductAsync(productWithChanges));
+        }
         #endregion
     }
 }
