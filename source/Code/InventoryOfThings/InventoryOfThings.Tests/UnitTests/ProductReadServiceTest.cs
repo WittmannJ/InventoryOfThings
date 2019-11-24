@@ -303,5 +303,87 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(productId));
         }
         #endregion
+
+        #region GetProductByQRAsync
+        [Fact]
+        public async void GetProductByQRAsync_GivenQRCodeIsEmpty_ThrowArgumentException()
+        {
+            //arrange
+            var qrCode = Guid.Empty;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.GetProductByQRAsync(qrCode)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("QR code cannot be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void GetProductByQRAsync_GivenQRCodeIsNotEmptyButQueriedProductIsNull_ReturnNull()
+        {
+            //arrange
+            var qrCode = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            //act
+            var result = await productReadService.GetProductByQRAsync(qrCode);
+
+            //assert
+            Assert.Null(result);
+        }
+
+        [Fact]
+        public async void GetProductByQRAsync_GivenQRCodeIsNotEmptyAndQueriedProductIsNotNull_ReturnProductDtoObject()
+        {
+            //arrange
+            var qrCode = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            productRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Product, bool>>>()))
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new Product()
+                    {
+                        Description = "The right one!"
+                    };
+                });
+
+            //act
+            var result = await productReadService.GetProductByQRAsync(qrCode);
+
+            //assert
+            Assert.NotNull(result);
+            Assert.IsType<ProductDto>(result);
+            Assert.Equal("The right one!", result.Description);
+        }
+        #endregion
     }
 }
