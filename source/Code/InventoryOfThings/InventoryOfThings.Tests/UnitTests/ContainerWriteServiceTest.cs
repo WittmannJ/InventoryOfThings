@@ -42,7 +42,7 @@ namespace InventoryOfThings.Tests.UnitTests
         {
             //arrange
             ContainerDto containerToCreate = new ContainerDto();
-            containerToCreate.QR = Guid.Empty;
+            containerToCreate.QR = Guid.Empty;            
 
             var uowMock = new Mock<IUnitOfWork>().Object;
             var containerReadServiceMock = new Mock<IContainerReadService>().Object;
@@ -162,21 +162,10 @@ namespace InventoryOfThings.Tests.UnitTests
             });
 
             uowMock.Setup(x => x.Containers.CreateContainer(It.IsAny<Container>()));
-            
-
-            
-
-
+                       
             var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadServiceMock, productReadServiceMock.Object);
-            
-            
 
-            //act
-            Func<Task> act = (
-                async () => await containerWriteService.CreateContainerAsync(containerToCreate)
-            );
-
-            //assert
+            //act & assert
             Assert.True(await containerWriteService.CreateContainerAsync(containerToCreate));
         }
         #endregion
@@ -288,12 +277,6 @@ namespace InventoryOfThings.Tests.UnitTests
             {
                 await Task.Yield();
                 return true;
-            });
-
-            productReadServiceMock.Setup(x => x.CheckIfQRCodeIsAlreadyAssignedToAProduct(It.IsAny<Guid>())).Returns(async () =>
-            {
-                await Task.Yield();
-                return false;
             });
 
             var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadServiceMock.Object, productReadServiceMock.Object);
@@ -426,19 +409,7 @@ namespace InventoryOfThings.Tests.UnitTests
             {
                 await Task.Yield();
                 return containerToUpdate;
-            });
-
-            productReadServiceMock.Setup(x => x.CheckIfQRCodeIsAlreadyAssignedToAContainer(It.IsAny<Guid>())).Returns(async () =>
-            {
-                await Task.Yield();
-                return false;
-            });
-
-            productReadServiceMock.Setup(x => x.CheckIfQRCodeIsAlreadyAssignedToAProduct(It.IsAny<Guid>())).Returns(async () =>
-            {
-                await Task.Yield();
-                return false;
-            });
+            });                        
 
             uowMock.Setup(x => x.Containers.UpdateContainer(It.IsAny<ContainerDto>()));
             uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
