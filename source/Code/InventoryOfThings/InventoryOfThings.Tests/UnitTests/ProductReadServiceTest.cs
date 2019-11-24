@@ -616,6 +616,7 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #endregion
+
         #region GetProductByIdAsync
         [Fact]
         public async void GetProductByIdAsync_GivenGuidIsEmpty_ThrowsArgumentException()
