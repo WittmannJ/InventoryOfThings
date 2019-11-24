@@ -40,5 +40,191 @@ namespace InventoryOfThings.Tests.UnitTests
         }
         #endregion
 
+        #region GetContainerByProductId
+        //Druchführende Tests GetAllContainer gibt null zurück => mocken
+        //Properties for retueren dto setzten
+
+        [Fact]
+        public async void GetContainerByProductId_GivenProductIdIsEmpty_ThrowArgumentException()
+        {
+            //arrange
+            var productId = Guid.Empty;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.GetContainerByProductId(productId)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("Product id cannot be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerByProductId_GivenProductIsNotEmptyButQueryForAllContainersIsNull_ThrowArgumentException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.GetAllContainers())
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return null;
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.GetContainerByProductId(productId)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("No containers available in the database", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerByProductId_GivenProductIsNotEmptyButQueryForAllContainersIsEmpty_ThrowArgumentException()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.GetAllContainers())
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new List<Container>();
+                });
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.GetContainerByProductId(productId)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("No containers available in the database", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerByProductId_NoSpecificContainerWasFound_ReturnNull()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.GetAllContainers())
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new List<Container>()
+                    {
+                        new Container(),
+                        new Container()
+                    };
+                });
+
+            //act
+            var result = await productReadService.GetContainerByProductId(productId);
+
+            //assert
+            Assert.Null(result);
+        }
+
+        [Fact]
+        public async void GetContainerByProductId_ContainerForProductWasFound_ReturnContainerObject()
+        {
+            //arrange
+            var productId = Guid.NewGuid();
+            var destinationContainer = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService = new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.GetAllContainers())
+                .Returns(async () =>
+                {
+                    await Task.Yield();
+                    return new List<Container>()
+                    {
+                        new Container()
+                        {
+                            Products = new List<ContainerProduct>()
+                            {
+                                new ContainerProduct()
+                                {
+                                    ProductId = productId,
+                                    ContainerId = destinationContainer
+                                },
+                                new ContainerProduct()
+                                {
+                                    ProductId =  Guid.NewGuid(),
+                                    ContainerId = Guid.NewGuid()
+                                }
+
+                            },
+                            Description = "This one is the right container",
+                            Id = destinationContainer,
+                            ShortDescription = "Short Description",
+                            QR = Guid.NewGuid(),
+                            Name = "TestContainerName",
+                            ParentID = Guid.NewGuid(),
+                            
+
+                },
+                        new Container()
+                        {
+                            Products = new List<ContainerProduct>()
+                            {
+                                new ContainerProduct()
+                                {
+                                    ProductId = Guid.NewGuid(),
+                                    ContainerId = Guid.NewGuid()
+                                },
+                                new ContainerProduct()
+                                {
+                                    ProductId = Guid.NewGuid(),
+                                    ContainerId = Guid.NewGuid()
+                                }
+
+                            }
+                        },
+                    };
+                });
+
+            //act
+            var result = await productReadService.GetContainerByProductId(productId);
+
+            //assert
+            Assert.NotNull(result);
+            Assert.Equal("This one is the right container" , result.Description);
+        }
+        #endregion
     }
 }
