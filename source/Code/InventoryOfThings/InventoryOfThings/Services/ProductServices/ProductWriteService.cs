@@ -197,7 +197,16 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> DeleteProductAsync(Guid productId)
         {
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException();
+            }
             var product = await _productRepository.GetAsync(productId);
+
+            if(product == null)
+            {
+                throw new ArgumentException();
+            }
 
             _productRepository.Remove(product);
 
@@ -226,8 +235,19 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> ReturnProduct(Guid id)
         {
+            if (id.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+
             var success = await _productRepository.ReturnProduct(id);
-            var databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            int databaseOperationSuccess = 0;
+
+            if (success)
+            {
+                databaseOperationSuccess = await _unitOfWork.CompleteAsync();
+            }
+
             return databaseOperationSuccess > 0;
         }
 

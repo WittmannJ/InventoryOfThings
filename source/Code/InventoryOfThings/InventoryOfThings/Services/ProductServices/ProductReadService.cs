@@ -7,6 +7,7 @@ using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
+using Microsoft.AspNetCore.Connections;
 
 namespace InventoryOfThings.Services.ProductServices
 {
@@ -18,28 +19,37 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAContainer(Guid? productQR)
         {
+            if (productQR == null)
+                return false;
+
+            if (productQR.Equals(Guid.Empty))
+                return false;
+            
             return await _containerRepository.CheckExistanceByQR(productQR);
         }
 
         public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(Guid productQR)
         {
+            if (productQR.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Product QR cannot be empty!");
+            }
+
             return await _productRepository.CheckExistanceByQR(productQR);
         }
 
         public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate)
         {
+            if (productToCreate == null)
+                throw new ArgumentNullException();
+
             if (productToCreate.QR == null)
-            {
-                return false;
-            }
-            else if (productToCreate.QR.Equals(Guid.Empty))
-            {
-                return false;
-            }
-            else
-            {
-                return !(await _containerRepository.CheckExistanceByQR(productToCreate.QR));
-            }
+                throw new ArgumentNullException();
+
+            if (productToCreate.QR.Equals(Guid.Empty))
+                throw new ArgumentException("ProductDtos QR code cannot be empty!");
+         
+            return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
@@ -58,34 +68,43 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<ContainerDto> GetContainerByProductId(Guid productId)
         {
-            Container containerResult = null;
-
-            foreach (var e in await _containerRepository.GetAllContainers())
+            if (productId.Equals(Guid.Empty))
             {
-                foreach (var item in e.Products)
+                throw new ArgumentException("Product id cannot be empty!");
+            }
+
+            var allAvailableContainer = await _containerRepository.GetAllContainers();
+
+            if (allAvailableContainer == null || allAvailableContainer.Count == 0)
+            {
+                throw new ArgumentException("No containers available in the database");
+            }
+
+            ContainerDto resultContainerDto = new ContainerDto();
+
+            foreach (Container container in allAvailableContainer)
+            {
+                if (container.Products == null || container.Products.Count == 0)
                 {
-                    if (item.ProductId.Equals(productId))
+                    continue;
+                }
+
+                foreach (ContainerProduct productsOfContainer in container.Products)
+                {
+                    if (productsOfContainer.ProductId == productId)
                     {
-                        containerResult = e;
-                        break;
+                        resultContainerDto.Id = container.Id;
+                        resultContainerDto.Description = container.Description;
+                        resultContainerDto.Name = container.Name;
+                        resultContainerDto.ParentID = container.ParentID;
+                        resultContainerDto.QR = container.QR;
+                        resultContainerDto.ShortDescription = container.ShortDescription;
+                        return resultContainerDto;
                     }
                 }
             }
 
-            if (containerResult == null)
-            {
-                return null;
-            }
-
-            return new ContainerDto()
-            {
-                Id = containerResult.Id,
-                Description = containerResult.Description,
-                Name = containerResult.Name,
-                ParentID = containerResult.ParentID,
-                QR = containerResult.QR,
-                ShortDescription = containerResult.ShortDescription
-            };
+            return null;
         }
 
         public async Task<int> GetCountOfProducts()
@@ -131,6 +150,11 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<ProductDto> GetProductByQRAsync(Guid qrCode)
         {
+            if (qrCode.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("QR code cannot be empty!");
+            }
+
             var product = await _productRepository.FindOneAsync(b => b.QR.Equals(qrCode));
 
             if (product != null)
