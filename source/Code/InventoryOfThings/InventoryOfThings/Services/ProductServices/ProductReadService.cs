@@ -55,15 +55,12 @@ namespace InventoryOfThings.Services.ProductServices
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
         {
             if(productQR == null)
-            {
-                return false;
-            } else if (productQR.Equals(Guid.Empty))
-            {
-                return false;
-            } else
-            {
-                return !(await _containerRepository.CheckExistanceByQR(productQR));
-            }
+                throw new ArgumentNullException();
+            
+            if (productQR.Equals(Guid.Empty))
+                throw new ArgumentException("QR code cannot be empty!");
+
+            return !(await _containerRepository.CheckExistanceByQR(productQR));
         }
 
         public async Task<ContainerDto> GetContainerByProductId(Guid productId)

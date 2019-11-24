@@ -742,5 +742,100 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.IsType<ProductDto>(productFromDatabse);
         }
         #endregion
+
+        #region CheckIfQRCodeIsNotAlreadyAssignedToAContainer
+        [Fact]
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ThrowArgumentNullException()
+        {
+            //arrange
+            Guid? qrCode = null;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService =
+                new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode)
+            );
+
+            //assert
+            await Assert.ThrowsAsync<ArgumentNullException>(act);
+        }
+
+        [Fact]
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ThrowArgumentException()
+        {
+            //arrange
+            var qrCode = Guid.Empty;
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService =
+                new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+
+            //act
+            Func<Task> act = (
+                async () => await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("QR code cannot be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNotNullAndNotEmptyAndIsAlreadyAssigned_ReturnFalse()
+        {
+            //arrange
+            var qrCode = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService =
+                new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.CheckExistanceByQR(It.IsAny<Guid?>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return true;
+            });
+
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
+        }
+
+        [Fact]
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNotNullAndNotEmptyAndIsNotAlreadyAssigned_ReturnTrue()
+        {
+            //arrange
+            var qrCode = Guid.NewGuid();
+
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerRepoMock = new Mock<IContainerRepository>();
+            var productRepoMock = new Mock<IProductRepository>();
+
+            IProductReadService productReadService =
+                new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
+
+            containerRepoMock.Setup(x => x.CheckExistanceByQR(It.IsAny<Guid?>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return false;
+            });
+
+            //act + assert
+            Assert.True(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
+        }
+        #endregion
     }
 }
