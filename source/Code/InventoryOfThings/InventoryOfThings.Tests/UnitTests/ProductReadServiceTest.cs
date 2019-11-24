@@ -416,7 +416,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
         #region WithGuid
         [Fact]
-        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeIsEmpty_ThrowArgumentException()
+        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeIsEmpty_ReturnFalse()
         {
             //arrange
             var qrCode = Guid.Empty;
@@ -428,15 +428,8 @@ namespace InventoryOfThings.Tests.UnitTests
             IProductReadService productReadService =
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
 
-
-            //act
-            Func<Task> act = (
-                async () => await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(qrCode)
-            );
-
-            //assert
-            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Equal("Product QR cannot be empty!", exception.Message);
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(qrCode));
         }
 
         [Fact]
@@ -511,7 +504,7 @@ namespace InventoryOfThings.Tests.UnitTests
         }
 
         [Fact]
-        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoIsNotNullButQRCodeIsNull_ThrowArgumentNullException()
+        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoIsNotNullButQRCodeIsNull_ReturnFalse()
         {
             //arrange
             ProductDto productDto = new ProductDto()
@@ -526,18 +519,12 @@ namespace InventoryOfThings.Tests.UnitTests
             IProductReadService productReadService =
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
 
-
-            //act
-            Func<Task> act = (
-                async () => await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto)
-            );
-
-            //assert
-            await Assert.ThrowsAsync<ArgumentNullException>(act);
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto));
         }
 
         [Fact]
-        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeOfProductDtoIsEmpty_ThrowArgumentException()
+        public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeOfProductDtoIsEmpty_ReturnFalse()
         {
             //arrange
             var productDto = new ProductDto()
@@ -552,15 +539,8 @@ namespace InventoryOfThings.Tests.UnitTests
             IProductReadService productReadService =
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
 
-
-            //act
-            Func<Task> act = (
-                async () => await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto)
-            );
-
-            //assert
-            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Equal("ProductDtos QR code cannot be empty!", exception.Message);
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto));
         }
 
         [Fact]
@@ -745,7 +725,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
         #region CheckIfQRCodeIsNotAlreadyAssignedToAContainer
         [Fact]
-        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ThrowArgumentNullException()
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ReturnFalse()
         {
             //arrange
             Guid? qrCode = null;
@@ -757,18 +737,12 @@ namespace InventoryOfThings.Tests.UnitTests
             IProductReadService productReadService =
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
 
-
-            //act
-            Func<Task> act = (
-                async () => await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode)
-            );
-
-            //assert
-            await Assert.ThrowsAsync<ArgumentNullException>(act);
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
         [Fact]
-        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ThrowArgumentException()
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ReturnFalse()
         {
             //arrange
             var qrCode = Guid.Empty;
@@ -779,16 +753,9 @@ namespace InventoryOfThings.Tests.UnitTests
 
             IProductReadService productReadService =
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
-
-
-            //act
-            Func<Task> act = (
-                async () => await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode)
-            );
-
-            //assert
-            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Equal("QR code cannot be empty!", exception.Message);
+            
+            //act + assert
+            Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
         [Fact]

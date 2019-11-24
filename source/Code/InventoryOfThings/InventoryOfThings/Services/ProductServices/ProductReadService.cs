@@ -32,7 +32,7 @@ namespace InventoryOfThings.Services.ProductServices
         {
             if (productQR.Equals(Guid.Empty))
             {
-                throw new ArgumentException("Product QR cannot be empty!");
+                return false;
             }
 
             return await _productRepository.CheckExistanceByQR(productQR);
@@ -44,21 +44,21 @@ namespace InventoryOfThings.Services.ProductServices
                 throw new ArgumentNullException();
 
             if (productToCreate.QR == null)
-                throw new ArgumentNullException();
+                return false;
 
             if (productToCreate.QR.Equals(Guid.Empty))
-                throw new ArgumentException("ProductDtos QR code cannot be empty!");
-         
+                return false;
+
             return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
         {
-            if(productQR == null)
-                throw new ArgumentNullException();
-            
+            if (productQR == null)
+                return false;
+
             if (productQR.Equals(Guid.Empty))
-                throw new ArgumentException("QR code cannot be empty!");
+                return false;
 
             return !(await _containerRepository.CheckExistanceByQR(productQR));
         }
