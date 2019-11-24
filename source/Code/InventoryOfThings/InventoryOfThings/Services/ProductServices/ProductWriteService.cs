@@ -208,6 +208,11 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<bool> RentProduct(Guid id)
         {
+            if (id.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+
             var success = await _productRepository.RentProduct(id);
             int databaseOperationSuccess = 0;
 

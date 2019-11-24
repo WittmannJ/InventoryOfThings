@@ -1,7 +1,8 @@
 ﻿@page "/container/edit/{containerId:guid}"
 @inject NavigationManager NavigationManager
-@using InventoryOfThings.Services
-@inject IContainerService  ContainerService
+@using InventoryOfThings.Services.ContainerServices
+@inject IContainerReadService  ContainerReadService
+@inject IContainerWriteService  ContainerWriteService
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JsRuntime
 @implements IDisposable
@@ -81,11 +82,11 @@
     /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
-        container = await ContainerService.GetContainerByIdAsync(containerId);
+        container = await ContainerReadService.GetContainerByIdAsync(containerId);
         qrCode = container.QR.ToString();
     }
 
-     async Task UpdateContainerPls()
+    async Task UpdateContainerPls()
     {
         try
         {
@@ -94,7 +95,7 @@
                 var potentialGuid = new Guid(qrCode);
                 if (!potentialGuid.Equals(container.QR))
                 {
-                    var checkExistenceOfGuid = await ContainerService.GetContainerByQRAsync(potentialGuid);
+                    var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
                     if (checkExistenceOfGuid != null)
                     {
                         message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
@@ -104,7 +105,7 @@
                 }
 
             }
-            var success = await ContainerService.UpdateContainerAsync(container);
+            var success = await ContainerWriteService.UpdateContainerAsync(container);
             NavigationManager.NavigateTo("/inventory");
         }
         catch (FormatException fe)

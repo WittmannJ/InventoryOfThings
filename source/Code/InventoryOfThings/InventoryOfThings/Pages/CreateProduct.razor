@@ -109,7 +109,10 @@
             //Todo: ErrorHandling
 
             var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
-            NavigationManager.NavigateTo("/inventory");
+            if (success)
+            {
+                NavigationManager.NavigateTo("/inventory");
+            }
         }
         catch (FormatException fe)
         {
@@ -133,9 +136,9 @@
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
     }
 
-    public async void activateScanner()
+    public void activateScanner()
     {
-        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+        JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
     }
 
     public void Dispose()

@@ -1,10 +1,11 @@
 ﻿@page "/inventory"
 @using InventoryOfThings.Services
 @using InventoryOfThings.Services.ProductServices
+@using InventoryOfThings.Services.ContainerServices;
 @using System.Threading
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
-@inject IContainerService ContainerService
+@inject IContainerReadService ContainerReadService
 
 <h3>Bestand</h3>
 
@@ -171,6 +172,6 @@ else
     {
 
         Products = await ProductReadService.GetProductsAsync();
-        Containers = await ContainerService.GetContainersAsync();
+        Containers = await ContainerReadService.GetContainersAsync();
     }
 }
