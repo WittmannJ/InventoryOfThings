@@ -136,6 +136,11 @@ namespace InventoryOfThings.Services.ProductServices
 
         public async Task<ProductDto> GetProductByQRAsync(Guid qrCode)
         {
+            if (qrCode.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("QR code cannot be empty!");
+            }
+
             var product = await _productRepository.FindOneAsync(b => b.QR.Equals(qrCode));
 
             if (product != null)
