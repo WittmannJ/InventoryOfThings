@@ -81,26 +81,42 @@
     }
 
 
-     async Task CreateContainerPls()
+    async Task CreateContainerPls()
     {
         try
         {
             if (!String.IsNullOrEmpty(qrCode))
             {
                 var potentialGuid = new Guid(qrCode);
-                var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
-                if (checkExistenceOfGuid != null)
+                try
+                {
+                    var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
+                    if (checkExistenceOfGuid != null)
                 {
                     message = "Container mit diesem QR-Code ist bereits in DB enthalten";
                     return;
                 }
                 container.QR = potentialGuid;
+                }catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                    return;
+                }
+                
             }
 
             //Todo: ErrorHandling
 
-            var success = await ContainerWriteService.CreateContainerAsync(container);
-            NavigationManager.NavigateTo("/inventory");
+            try
+            {
+                var success = await ContainerWriteService.CreateContainerAsync(container);
+                NavigationManager.NavigateTo("/inventory");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            
         }
         catch (FormatException fe)
         {

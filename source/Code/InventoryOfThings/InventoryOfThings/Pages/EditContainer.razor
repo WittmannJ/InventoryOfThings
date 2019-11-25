@@ -82,8 +82,16 @@
     /// <exception></exception>
     protected async override Task OnParametersSetAsync()
     {
-        container = await ContainerReadService.GetContainerByIdAsync(containerId);
-        qrCode = container.QR.ToString();
+        try
+        {
+            container = await ContainerReadService.GetContainerByIdAsync(containerId);
+            qrCode = container.QR.ToString();
+        }
+        catch (Exception e)
+        {
+            message = e.Message;
+        }
+
     }
 
     async Task UpdateContainerPls()
@@ -95,18 +103,35 @@
                 var potentialGuid = new Guid(qrCode);
                 if (!potentialGuid.Equals(container.QR))
                 {
-                    var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
-                    if (checkExistenceOfGuid != null)
+                    try
                     {
-                        message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                        var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
+                        if (checkExistenceOfGuid != null)
+                        {
+                            message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                            return;
+                        }
+                        container.QR = potentialGuid;
+                    } catch (Exception e)
+                    {
+                        message = e.Message;
                         return;
                     }
-                    container.QR = potentialGuid;
+
                 }
 
             }
-            var success = await ContainerWriteService.UpdateContainerAsync(container);
-            NavigationManager.NavigateTo("/inventory");
+
+            try
+            {
+                var success = await ContainerWriteService.UpdateContainerAsync(container);
+                NavigationManager.NavigateTo("/inventory");
+            }
+            catch (Exception e)
+            {
+                message = e.Message;
+            }
+
         }
         catch (FormatException fe)
         {

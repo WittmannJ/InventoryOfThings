@@ -95,12 +95,22 @@
             if (!String.IsNullOrEmpty(qrCode))
             {
                 var potentialGuid = new Guid(qrCode);
-                var checkExistenceOfGuid = await ProductReadService.GetProductByQRAsync(potentialGuid);
-                if (checkExistenceOfGuid != null)
+
+                try
                 {
-                    message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                    var checkExistenceOfGuid = await ProductReadService.GetProductByQRAsync(potentialGuid);
+                    if (checkExistenceOfGuid != null)
+                    {
+                        message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                        return;
+                    }
+                }catch (Exception e)
+                {
+                    message = e.Message;
                     return;
                 }
+
+
                 product.QR = potentialGuid;
             }
 
@@ -108,11 +118,18 @@
 
             //Todo: ErrorHandling
 
-            var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
-            if (success)
+            try
             {
-                NavigationManager.NavigateTo("/inventory");
+                var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
+                if (success)
+                {
+                    NavigationManager.NavigateTo("/inventory");
+                }
+            } catch (Exception e)
+            {
+                message = e.Message;
             }
+
         }
         catch (FormatException fe)
         {
