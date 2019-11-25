@@ -6,6 +6,7 @@ COPY *.sln .
 COPY InventoryOfThings/*.csproj ./InventoryOfThings/
 COPY InventoryOfThings.Shared/*.csproj ./InventoryOfThings.Shared/
 COPY InventoryOfThings.Data/*.csproj ./InventoryOfThings.Data/
+COPY InventoryOfThings.Tests/*.csproj ./InventoryOfThings.Tests/
 RUN dotnet restore
 
 COPY . .

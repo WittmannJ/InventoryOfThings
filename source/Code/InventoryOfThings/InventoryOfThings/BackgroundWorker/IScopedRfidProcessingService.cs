@@ -23,7 +23,7 @@ namespace InventoryOfThings.BackgroundWorker
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
         //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
-        private readonly SerialPort port = new SerialPort("COM9", 9600);
+        private readonly SerialPort port = new SerialPort("/dev/ttyUSB0", 9600);
         
 
         public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
