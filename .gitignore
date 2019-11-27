@@ -111,3 +111,7 @@ source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/Pr
 /source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/runtimes
 /source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0
 /source/Code/InventoryOfThings/InventoryOfThings/database/InventoryOfThingsDbTest.old
+/source/Code/InventoryOfThings/InventoryOfThings/bin/Desktop
+/source/Code/InventoryOfThings/InventoryOfThings/InventoryOfThingsDbTest.db-shm
+/source/Code/InventoryOfThings/InventoryOfThings/InventoryOfThingsDbTest.db-wal
+/source/Code/InventoryOfThings/InventoryOfThings.Shared/bin/Release/netstandard2.0
