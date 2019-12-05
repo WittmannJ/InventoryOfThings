@@ -29,7 +29,7 @@
 
 @if (Message != null)
 {
-    <div class="alert alert-danger button-align-good" role="alert">
+    <div class="@((errorMessage?"alert alert-danger button-align-good" : "alert alert-success button-align-good"))" role="alert">
         @Message
     </div>
 }
@@ -52,6 +52,8 @@
         NavigationManager.NavigateTo("/inventory");
     }
 
+    bool errorMessage = true;
+
     ContainerDto Container = new ContainerDto();
 
     /// <summary>
@@ -73,12 +75,14 @@
             if (result)
             {
                 Message = "Container wurde erfolgreich gelöscht!";
+                errorMessage = false;
                 return;
             }
         }
         catch (Exception e)
         {
             Message = e.Message;
+            errorMessage = true;
             return;
         }
     }
