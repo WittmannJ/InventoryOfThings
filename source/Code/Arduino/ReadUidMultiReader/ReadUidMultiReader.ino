@@ -30,8 +30,8 @@
 #include <SPI.h>
 #include <MFRC522.h>
 
-#define RST_PIN         22          // Configurable, see typical pin layout above
-#define SS_1_PIN        21         // Configurable, take a unused pin, only HIGH/LOW required, must be diffrent to SS 2
+#define RST_PIN         9          // 22 for ESP32, 9 for Arudino Uno
+#define SS_1_PIN        10         // 21 for ESP32, 10 for Arduino Uno
 #define SS_2_PIN        8          // Configurable, take a unused pin, only HIGH/LOW required, must be diffrent to SS 1
 
 #define NR_OF_READERS   1
