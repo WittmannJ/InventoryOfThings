@@ -36,6 +36,47 @@ namespace InventoryOfThings.Services.ContainerServices
             return success > 0;
         }
 
+        
+        public async Task<bool> DeleteContainerAsync(Guid containerToDelete)
+        {   
+            // check auf null
+            if (containerToDelete.Equals(Guid.Empty))
+            {
+                throw new ArgumentNullException("containerToDelete", "You must submit a Container GUID that is not empty in order to delete a container in the database");
+            }
+
+            // prüfen ob es den Container wirklich gibt
+            // retrieval-versuch des zu löschenden Containers aus der Datenbank 
+            var container = await _containerReadService.GetContainerByIdAsync(containerToDelete);
+           
+            if (container == null)
+            {
+                throw new ArgumentNullException("containerToDelete", "Couldn't retrieve the Container for the given GUID. No Existence!");
+            }
+
+            // prüfen ob der container wirklich leer ist - keine Produkte enthält
+            var containerProductCount =  await _containerReadService.GetContainerProductCount(containerToDelete);
+
+
+            if (containerProductCount > 0)
+            {
+                throw new Exception("You can't delete this Container because it still contains Products");
+            }
+            else if (containerProductCount < 1)
+            {
+                var containerFromDb = await _containerRepository.GetAsync(containerToDelete);
+                _containerRepository.Remove(containerFromDb);
+
+                var databaseOperationResult = await _unitOfWork.CompleteAsync();
+
+                return databaseOperationResult > 0;
+            }
+            else
+            {
+                throw new Exception("something bad happened. Dunno yet what it is lul");
+            }
+        }
+
         public async Task<bool> UpdateContainerAsync(ContainerDto containerWithChanges)
         {
             //check for null-value

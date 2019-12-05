@@ -13,6 +13,7 @@ namespace InventoryOfThings.Services.ContainerServices
 
         Task<bool> UpdateContainerAsync(ContainerDto containerWithChanges);
 
+        Task<bool> DeleteContainerAsync(Guid containerToDelete);
 
     }
 }
