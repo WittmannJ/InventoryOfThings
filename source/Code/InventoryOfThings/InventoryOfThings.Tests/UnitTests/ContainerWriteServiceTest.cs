@@ -170,6 +170,9 @@ namespace InventoryOfThings.Tests.UnitTests
         }
         #endregion
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_GivenNullValue_ThrowsArgumentNullException()
         {
@@ -191,6 +194,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("You must supply a valid ContainerDto-instance in order to update a container in the database", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_GivenEmptyValuesForIdAndQR_ThrowsArgumentException()
         {
@@ -216,6 +222,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-property. The Guid-Value mustn't be Guid.Empty!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_ContainerToUpdateCouldNotBeFoundInTheDatabase_ThrowsArgumentNullException()
         {
@@ -249,6 +258,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The container scheduled for updating could not be retrieved from the database!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_UpdatedValueForQRCodeIsAlreadyInUseForAContainer_ThrowsArgumentException()
         {
@@ -291,6 +303,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The QR-Value for this container is already being used! Please choose another Guid for the QR-property", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_UpdatedValueForQRCodeIsAlreadyInUseForAProduct_ThrowsArgumentException()
         {
@@ -340,6 +355,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The QR-Value for this container is already being used! Please choose another Guid for the QR-property", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_UpdatedValueForQRCodeIsNotAlreadyInUseForAProductSoContainerGetsUpdated_ReturnsTrue()
         {
@@ -390,6 +408,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await containerWriteService.UpdateContainerAsync(containerToUpdate));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void UpdateContainerAsync_NonUpdatedValueForQRCodeSoContainerGetsUpdated_ReturnsTrue()
         {

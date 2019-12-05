@@ -16,6 +16,10 @@ namespace InventoryOfThings.Tests.UnitTests
     public class ContainerReadServiceTest
     {
         #region GetContainerByIdAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByIdAsync_GivenContainerIdIsEmpty_ThrowsArgumentNullException()
         {
@@ -33,6 +37,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The containerId cannot be Empty. Please Provide a valid Guid for the containerId", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByIdAsync_GivenContainerIdDoesNotExist_ReturnsNull()
         {
@@ -55,6 +62,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Null(container);            
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByIdAsync_GivenContainerIdDoesExist_ReturnsContainerDtoInstance()
         {
@@ -79,6 +89,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region GetContainerByQRAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByQRAsync_GivenQRCodeIsAnEmptyGuid_throwsArgumentException()
         {
@@ -96,6 +110,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Contains("The qrCode cannot be Empty. Please provide a valid QR code for the container!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByQRAsync_GivenQRCodeDoesNotExist_returnsNull()
         {
@@ -115,6 +132,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Null(await containerReadService.GetContainerByQRAsync(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByQRAsync_GivenQRCodeDoesExist_returnsContainerDtoInstance()
         {
@@ -141,6 +161,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region GetContainersAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainersAsync_ThereAreNoContainersInTheDatabase_returnsEmptyListOfContainerDtos()
         {
@@ -162,6 +186,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal(0, countOfElements);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainersAsync_ThereIsOneContainerInTheDatabase_returnsListOfContainerDtosWithOneElement()
         {
