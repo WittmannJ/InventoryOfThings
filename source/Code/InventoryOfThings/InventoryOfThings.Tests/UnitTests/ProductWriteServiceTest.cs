@@ -544,6 +544,44 @@ namespace InventoryOfThings.Tests.UnitTests
             // act
             Assert.True(await productWriteService.CreateProductAsync(testProduct, Guid.NewGuid()));
         }
+
+        [Fact]
+        public async void CreateProductAsync_GivenQRCodeForProductIsTheSameAsTheQRCodeForItsAssignedContainer_ThrowsArgumentException()
+        {
+
+            var sameQRCodeForProductAndContainer = Guid.NewGuid();
+            // Arrange
+            var testProduct = new ProductDto
+            {
+                Id = Guid.NewGuid(),
+                Amount = 1,
+                Description = "test",
+                IsAvailable = true,
+                IsWorking = true,
+                Name = "Andi's reindeer",
+                ShortDescription = "testkurz",
+                QR = sameQRCodeForProductAndContainer
+            };
+
+            //mock dependencies for ProductWriteService
+            var uow = new Mock<IUnitOfWork>().Object;
+            var containerRepo = new Mock<IContainerRepository>().Object;
+            var productRepo = new Mock<IProductRepository>().Object;
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            var productWriteService = new ProductWriteService(uow, containerRepo, productRepo, productReadServiceMock.Object);
+
+            // act
+            Func<Task> act = (
+                async () => await productWriteService.CreateProductAsync(testProduct, sameQRCodeForProductAndContainer)
+            );
+
+            // Assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("The QR-Code for the Product cannot be the same as the QR-Code for the container!", exception.Message);
+        }
+
+
         #endregion
 
         #region AddProductToContainer

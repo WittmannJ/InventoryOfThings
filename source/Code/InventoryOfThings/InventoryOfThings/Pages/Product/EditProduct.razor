@@ -74,8 +74,8 @@
 
 
 @code {
-    // This property is set by the {productId} - part in the url
-    // We need the [Parameter] attribute if we want to set the property from outside the class
+        // This property is set by the {productId} - part in the url
+        // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid productId { get; set; }
 
@@ -123,11 +123,18 @@
     {
         try
         {
+            var potentialQR = new Guid(qrCode.ToLower());
+            var potentialContainerQR = new Guid (qrCodeContainer.ToLower());
             // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))
             {
                 // konvertiert die QR's in Guid's
-                var potentialQR = new Guid(qrCode.ToLower());
+                
+                if (potentialQR.Equals(potentialContainerQR))
+                {
+                    message = "The QR-Code for the Product cannot be the same as the QR-Code for the Container";
+                    return;
+                }
 
 
                 // QR Code ist nicht identisch
@@ -151,7 +158,7 @@
                 }
             }
 
-            var potentialContainerQR = new Guid (qrCodeContainer.ToLower());
+
             try
             {
                 var success = await ProductWriteService.UpdateProductAsync(product);
