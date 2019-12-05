@@ -100,7 +100,7 @@
         {
             if (!String.IsNullOrEmpty(qrCode))
             {
-                var potentialGuid = new Guid(qrCode);
+                var potentialGuid = new Guid(qrCode.ToLower());
                 if (!potentialGuid.Equals(container.QR))
                 {
                     try

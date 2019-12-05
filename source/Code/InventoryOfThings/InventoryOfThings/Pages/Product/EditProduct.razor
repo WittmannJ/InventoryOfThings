@@ -127,7 +127,7 @@
             if (!String.IsNullOrEmpty(qrCode))
             {
                 // konvertiert die QR's in Guid's
-                var potentialQR = new Guid(qrCode);
+                var potentialQR = new Guid(qrCode.ToLower());
 
 
                 // QR Code ist nicht identisch
@@ -151,7 +151,7 @@
                 }
             }
 
-            var potentialContainerQR = new Guid (qrCodeContainer);
+            var potentialContainerQR = new Guid (qrCodeContainer.ToLower());
             try
             {
                 var success = await ProductWriteService.UpdateProductAsync(product);

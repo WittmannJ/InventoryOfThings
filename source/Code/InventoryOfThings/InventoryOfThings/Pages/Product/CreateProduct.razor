@@ -94,7 +94,7 @@
         {
             if (!String.IsNullOrEmpty(qrCode))
             {
-                var potentialGuid = new Guid(qrCode);
+                var potentialGuid = new Guid(qrCode.ToLower());
 
                 try
                 {
@@ -114,7 +114,7 @@
                 product.QR = potentialGuid;
             }
 
-            var ContainerGuid = new Guid(qrCodeContainer);
+            var ContainerGuid = new Guid(qrCodeContainer.ToLower());
 
             //Todo: ErrorHandling
 
