@@ -126,6 +126,11 @@ namespace InventoryOfThings.Services.ProductServices
             {
                 throw new ArgumentException("The Guid cannot be Empty!");
             }
+
+            if (containerQR.Equals(productToCreate.QR))
+            {
+                throw new ArgumentException("The QR-Code for the Product cannot be the same as the QR-Code for the container!");
+            }
             
             // Check if the provided qr code for this product's container is not (in fact) assigned to another product as its qr code
             if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(containerQR))
