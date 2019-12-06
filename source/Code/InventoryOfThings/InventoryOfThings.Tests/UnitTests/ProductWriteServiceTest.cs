@@ -17,6 +17,12 @@ namespace InventoryOfThings.Tests.UnitTests
     public class ProductWriteServiceTest
     {
         #region CreateProductAsync
+
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
+        /// <param name="productToCreate"></param>
+        /// <param name="containerQR"></param>
         [Theory]
         [InlineData(null, null)]
         //MethodName_StateUnderTest_ExpectedBehavior
@@ -39,6 +45,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         //MethodName_StateUnderTest_ExpectedBehavior
         public async void CreateProductAsync_GivenProductObjectIsNotNullButContainerQRIsEmpty_ThrowsArgumentException()
@@ -63,6 +72,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         //MethodName_StateUnderTest_ExpectedBehavior
         public async void CreateProductAsync_GivenProductIsNullButGuidIsValid_ThrowsArgumentNullException()
@@ -87,6 +99,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_GivenContainerQRIsAlreadyAssignedToAnExistingProduct_ThrowsArgumentException()
         {
@@ -128,6 +143,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("You supplied a QR-code for the container that already belongs to a product!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_GivenContainerQRIsNotAssignedToAContainer_ThrowsArgumentException()
         {
@@ -175,6 +193,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("The supplied QR-code for the container is not assigned to an existing container!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_GivenQRCodeForProductIsAlreadyAssignedToAnotherProduct_ThrowsArgumentException()
         {
@@ -228,6 +249,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("The QR code you supplied for this product is already in use for another product!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_GivenQRCodeForProductIsAlreadyAssignedToAContainer_ThrowsArgumentException()
         {
@@ -289,6 +313,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("The QR code you supplied for this product is already in use for a container!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_ContainerCouldNotBeRetrievedFromDatabase_ThrowsException()
         {
@@ -350,6 +377,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("The QR code you supplied for this product is already in use for a container!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_ContainerCouldNotBeFoundByContainerQRCode_ThrowsArgumentException()
         {
@@ -415,6 +445,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("Container could not be retrieved from database!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_ModificationCouldNotBeSafedOnTheDatabase_ReturnFalse()
         {
@@ -480,6 +513,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productWriteService.CreateProductAsync(testProduct, Guid.NewGuid()));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CreateProductAsync_ModificationsWereSuccessfullySavedOnTheDatabase_ReturnTrue()
         {
@@ -544,9 +580,51 @@ namespace InventoryOfThings.Tests.UnitTests
             // act
             Assert.True(await productWriteService.CreateProductAsync(testProduct, Guid.NewGuid()));
         }
+
+        [Fact]
+        public async void CreateProductAsync_GivenQRCodeForProductIsTheSameAsTheQRCodeForItsAssignedContainer_ThrowsArgumentException()
+        {
+
+            var sameQRCodeForProductAndContainer = Guid.NewGuid();
+            // Arrange
+            var testProduct = new ProductDto
+            {
+                Id = Guid.NewGuid(),
+                Amount = 1,
+                Description = "test",
+                IsAvailable = true,
+                IsWorking = true,
+                Name = "Andi's reindeer",
+                ShortDescription = "testkurz",
+                QR = sameQRCodeForProductAndContainer
+            };
+
+            //mock dependencies for ProductWriteService
+            var uow = new Mock<IUnitOfWork>().Object;
+            var containerRepo = new Mock<IContainerRepository>().Object;
+            var productRepo = new Mock<IProductRepository>().Object;
+            var productReadServiceMock = new Mock<IProductReadService>();
+
+            var productWriteService = new ProductWriteService(uow, containerRepo, productRepo, productReadServiceMock.Object);
+
+            // act
+            Func<Task> act = (
+                async () => await productWriteService.CreateProductAsync(testProduct, sameQRCodeForProductAndContainer)
+            );
+
+            // Assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Equal("The QR-Code for the Product cannot be the same as the QR-Code for the container!", exception.Message);
+        }
+
+
         #endregion
 
         #region AddProductToContainer
+
+        /// <summary>
+        /// Test aus Userpersperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_ProductIdIsEmptyContainerQRIsValid_ThrowsArgumentException()
         {
@@ -571,6 +649,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("Product Id cannot be empty!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_ProductIdIsValidContainerQRIsEmpty_ThrowsArgumentException()
         {
@@ -595,6 +676,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("Container QR cannot be empty!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_ProductIdAndContainerQRIsEmpty_ThrowsArgumentException()
         {
@@ -618,6 +702,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_QueriedProductFromRepositoryIsNull_ThrowsArgumentNullException()
         {
@@ -648,6 +735,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_QueriedContainerFromRepositoryIsNull_ThrowsArgumentNullException()
         {
@@ -685,6 +775,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_QueriedOldContainerDtoByProductIdFromProductReadServiceIsNull_ThrowsArgumentNullException()
         {
@@ -729,6 +822,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_QueriedOldContainerByProductIdFromContainerRepoIsNull_ThrowsArgumentNullException()
         {
@@ -780,8 +876,11 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
-        public async void AddProductToContainer_ContainerHasNoAssociatedProducts_ThrowArgumentNullException()
+        public async void AddProductToContainer_ProductIsNull_ThrowArgumentNullException()
         {
             //arrange
             var productId = Guid.NewGuid();
@@ -831,6 +930,10 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+
+        /// <summary>
+        /// Test aus Userperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_AssociatedProductCouldNotBeDeletedFromOldContainer_ReturnTrue()
         {
@@ -887,6 +990,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("Product could not be deleted from old container", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_SaveChangesWasSuccessful_ReturnTrue()
         {
@@ -948,6 +1054,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await productWriteService.AddProductToContainer(productId, containerQR));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void AddProductToContainer_SaveChangesFailed_ReturnFalse()
         {
@@ -1011,6 +1120,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region RemoveProductFromContainer
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RemoveProductFromContainer_GivenContainerIsNull_ThrowArgumentNullException()
         {
@@ -1032,6 +1145,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Throws<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RemoveProductFromContainer_ContainerIsNotNullButProductIdIsEmpty_ThrowArgumentException()
         {
@@ -1053,6 +1169,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Throws<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyButProductsOfContaierAreNull_ThrowArgumentNullException()
         {
@@ -1074,6 +1193,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Throws<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyAndProductsOfContainerAreNotNullButRemovingFailed_ReturnFalse()
         {
@@ -1097,6 +1219,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal(false, result);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RemoveProductFromContainer_ContainerIsNotNullProductIdIsNotEmptyAndProductsOfContainerAreNotNullAndRemovingWasSuccessfully_ReturnTrue()
         {
@@ -1129,6 +1254,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region RentProductTests
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RentProduct_GivenGuidIsEmpty_ThrowsArgumentException()
         {
@@ -1165,6 +1294,9 @@ namespace InventoryOfThings.Tests.UnitTests
         //    return databaseOperationSuccess > 0;
         //}
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RentProduct_RentProductOperatioFromProductRepoWasNotSuccessfull_ReturnFalse()
         {
@@ -1188,6 +1320,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productWriteService.RentProduct(testGuid));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RentProduct_SaveChangesOnDatabaseFailed_ReturnFalse()
         {
@@ -1217,6 +1352,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productWriteService.RentProduct(testGuid));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void RentProduct_GuidNotEmptyAndRentProductSuccessfullyAndChangesWereMadeSuccessfullyOnDatabase_ReturnTrue()
         {
@@ -1296,6 +1434,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region RentProductTests
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void ReturnProduct_GivenGuidIsEmpty_ThrowsArgumentException()
         {
@@ -1318,6 +1460,10 @@ namespace InventoryOfThings.Tests.UnitTests
             var exception = await Assert.ThrowsAsync<ArgumentException>(act);
             Assert.Equal("The Guid cannot be Empty!", exception.Message);
         }
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void ReturnProduct_ReturnProductOperatioFromProductRepoWasNotSuccessfull_ReturnFalse()
         {
@@ -1341,6 +1487,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productWriteService.ReturnProduct(testGuid));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void ReturnProduct_SaveChangesOnDatabaseFailed_ReturnFalse()
         {
@@ -1370,6 +1519,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productWriteService.ReturnProduct(testGuid));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void ReturnProduct_GuidNotEmptyAndRentProductSuccessfullyAndChangesWereMadeSuccessfullyOnDatabase_ReturnTrue()
         {
@@ -1401,6 +1553,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region DeleteProductAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void DeleteProductAsync_GivenGuidIsEmpty_ThrowsArgumentException()
         {
@@ -1423,6 +1579,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void DeleteProductAsync_QueriedProductFromRepositoryIsNull_ThrowsArgumentException()
         {
@@ -1445,6 +1604,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void DeleteProductAsync_GivenProductIdDoesExistAndDeletionIsSuccessfull_ReturnsTrue()
         {

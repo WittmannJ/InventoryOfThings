@@ -33,7 +33,7 @@ namespace InventoryOfThings.Installers
             services.AddScoped<IContainerRepository, ContainerRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
-            services.AddScoped<IProductService, ProductService>();
+            //services.AddScoped<IProductService, ProductService>();
 
             services.AddScoped<IProductReadService, ProductReadService>();
             services.AddScoped<IProductWriteService, ProductWriteService>();

@@ -87,7 +87,7 @@
         {
             if (!String.IsNullOrEmpty(qrCode))
             {
-                var potentialGuid = new Guid(qrCode);
+                var potentialGuid = new Guid(qrCode.ToLower());
                 try
                 {
                     var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);

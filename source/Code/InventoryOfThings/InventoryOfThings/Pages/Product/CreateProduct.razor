@@ -1,4 +1,4 @@
-﻿@page "/product/edit/{productId:guid}"
+﻿@page "/product/create"
 @inject NavigationManager NavigationManager
 @using InventoryOfThings.Services.ProductServices
 @inject IProductReadService ProductReadService
@@ -7,9 +7,10 @@
 @inject IJSRuntime JsRuntime
 @implements IDisposable
 
-<h3>Sie haben das folgende Item zum Editieren ausgewählt:</h3>
 
-<EditForm Model="@product" OnValidSubmit="@UpdateProductPls">
+<h3>Neues Produkt</h3>
+
+<EditForm Model="@product" OnValidSubmit="@CreateProductPls">
     <DataAnnotationsValidator />
     <div class="form-field">
         <label>Name:</label>
@@ -62,7 +63,7 @@
     </div>
     <br />
     <button type="submit" class="btn btn-success">
-        Produkt ändern
+        Erstelle Produkt
     </button>
 </EditForm>
 @if (!String.IsNullOrEmpty(message))
@@ -72,17 +73,12 @@
 <br />
 <button @onclick="goBack">Gehe zurück!</button>
 
-
 @code {
-    // This property is set by the {productId} - part in the url
-    // We need the [Parameter] attribute if we want to set the property from outside the class
-    [Parameter]
-    public Guid productId { get; set; }
-
-    public string Message { get; set; }
 
     ProductDto product = new ProductDto();
-    ContainerDto container = new ContainerDto();
+    string qrCode = String.Empty;
+    string message = String.Empty;
+    String qrCodeContainer = String.Empty;
 
     protected override void OnAfterRender(bool firstRender)
     {
@@ -92,89 +88,54 @@
         }
     }
 
-    string qrCode = String.Empty;
-    String qrCodeContainer = String.Empty;
-    string message = String.Empty;
-
-    /// <summary>
-    /// If the Parameter productId is set then this method gets called.
-    /// This method retrieves the product corresponding to the productId from the Database and saves it in the Product property
-    /// </summary>
-    /// <returns></returns>
-    /// <exception></exception>
-    protected async override Task OnParametersSetAsync()
+    async Task CreateProductPls()
     {
         try
         {
-            product = await ProductReadService.GetProductByIdAsync(productId);
-            qrCode = product.QR.ToString();
-
-            container = await ProductReadService.GetContainerByProductId(productId);
-            qrCodeContainer = container.QR.ToString();
-        }
-        catch (Exception e)
-        {
-            message = e.Message;
-        }
-
-    }
-
-    async Task UpdateProductPls()
-    {
-        try
-        {
-            // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))
             {
-                // konvertiert die QR's in Guid's
-                var potentialQR = new Guid(qrCode);
+                var potentialGuid = new Guid(qrCode.ToLower());
 
-
-                // QR Code ist nicht identisch
-                if (!potentialQR.Equals(product.QR))
-                {
-                    try
-                    {
-                        var checkExistenceOfQR = await ProductReadService.GetProductByQRAsync(potentialQR);
-                        if (checkExistenceOfQR != null)
-                        {
-                            message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
-                            return;
-                        }
-                        product.QR = potentialQR;
-                    } catch (Exception e)
-                    {
-                        message = e.Message;
-                        return;
-                    }
-
-                }
-            }
-
-            var potentialContainerQR = new Guid (qrCodeContainer);
-            try
-            {
-                var success = await ProductWriteService.UpdateProductAsync(product);
-            } catch (Exception e)
-            {
-                message = e.Message;
-                return;
-            }
-
-            // ContainerQR unterscheidet sich
-            if (!potentialContainerQR.Equals(container.QR)){
                 try
                 {
-                    var success2 = await ProductWriteService.AddProductToContainer(productId, potentialContainerQR);
-                } catch (Exception e)
+                    var checkExistenceOfGuid = await ProductReadService.GetProductByQRAsync(potentialGuid);
+                    if (checkExistenceOfGuid != null)
+                    {
+                        message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                        return;
+                    }
+                }catch (Exception e)
                 {
                     message = e.Message;
                     return;
                 }
 
+
+                product.QR = potentialGuid;
+            }
+            else
+            {
+                product.QR = null;
             }
 
-            NavigationManager.NavigateTo("/inventory");
+            
+
+            var ContainerGuid = new Guid(qrCodeContainer.ToLower());
+
+            //Todo: ErrorHandling
+
+            try
+            {
+                var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
+                if (success)
+                {
+                    NavigationManager.NavigateTo("/inventory");
+                }
+            } catch (Exception e)
+            {
+                message = e.Message;
+            }
+
         }
         catch (FormatException fe)
         {
@@ -184,11 +145,8 @@
         {
             message = "falsches QR-Format";
         }
-    }
 
-    public async void gotoAllProducts()
-    {
-        NavigationManager.NavigateTo("/inventory");
+
     }
 
     public void goBack()
@@ -201,9 +159,9 @@
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", false);
     }
 
-    public async void activateScanner()
+    public void activateScanner()
     {
-        await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
+        JsRuntime.InvokeVoidAsync("exampleJsFunctions.SetScannerStatus", true);
     }
 
     public void Dispose()

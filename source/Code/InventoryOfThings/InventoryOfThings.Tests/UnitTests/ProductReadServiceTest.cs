@@ -19,6 +19,9 @@ namespace InventoryOfThings.Tests.UnitTests
     {
         #region getCountOfProducts
 
+        /// <summary>
+        /// Test aus Entwickler-Perspektive
+        /// </summary>
         [Fact]
         public async void getCountOfProducts_ProductCountSuccessfullyReturned_ReturnTrue()
         {
@@ -46,6 +49,9 @@ namespace InventoryOfThings.Tests.UnitTests
 
         #region GetContainerByProductId
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByProductId_GivenProductIdIsEmpty_ThrowArgumentException()
         {
@@ -69,6 +75,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("Product id cannot be empty!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void
             GetContainerByProductId_GivenProductIsNotEmptyButQueryForAllContainersIsNull_ThrowArgumentException()
@@ -100,6 +109,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("No containers available in the database", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Enticklerperspektive
+        /// </summary>
         [Fact]
         public async void
             GetContainerByProductId_GivenProductIsNotEmptyButQueryForAllContainersIsEmpty_ThrowArgumentException()
@@ -131,6 +143,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("No containers available in the database", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByProductId_NoSpecificContainerWasFound_ReturnNull()
         {
@@ -162,6 +177,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Null(result);
         }
 
+        /// <summary>
+        /// Test aus Enticklerperspektive
+        /// </summary>
         [Fact]
         public async void GetContainerByProductId_ContainerForProductWasFound_ReturnContainerObject()
         {
@@ -239,6 +257,9 @@ namespace InventoryOfThings.Tests.UnitTests
 
         #region CheckIfQRCodeIsAlreadyAssignedToAContainer
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAContainer_GivenContainerQRIsNull_ReturnFalse()
         {
@@ -256,6 +277,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(productId));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAContainer_GivenContainerQRIsEmpty_ReturnFalse()
         {
@@ -273,6 +297,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(productId));
         }
 
+        /// <summary>
+        /// Test aus Enwicklerperspektive
+        /// </summary>
         [Fact]
         public async void
             CheckIfQRCodeIsAlreadyAssignedToAContainer_GivenContainerQRIsNotNullOrEmptyAndQRCodeIsAlreadyAssigned_ReturnTrue()
@@ -298,6 +325,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(productId));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void
             CheckIfQRCodeIsAlreadyAssignedToAContainer_GivenContainerQRIsNotNullOrEmptyAndQRCodeIsNotAssigned_ReturnFalse()
@@ -326,6 +356,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region GetProductByQRAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByQRAsync_GivenQRCodeIsEmpty_ThrowArgumentException()
         {
@@ -350,6 +384,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal("QR code cannot be empty!", exception.Message);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByQRAsync_GivenQRCodeIsNotEmptyButQueriedProductIsNull_ReturnNull()
         {
@@ -378,6 +415,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Null(result);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByQRAsync_GivenQRCodeIsNotEmptyAndQueriedProductIsNotNull_ReturnProductDtoObject()
         {
@@ -415,6 +455,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #region CheckIfQRCodeIsAlreadyAssignedToAProduct
 
         #region WithGuid
+
+        /// <summary>
+        /// Test aus Enticklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeIsEmpty_ReturnFalse()
         {
@@ -432,6 +476,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeIsNotEmptyButNoCorrespondingProductForQRAvailable_ReturnFalse()
         {
@@ -455,6 +502,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeIsNotEmptyAndCorrespondingProductIsAvailable_ReturnTrue()
         {
@@ -479,7 +529,12 @@ namespace InventoryOfThings.Tests.UnitTests
         }
         #endregion
 
+        
         #region WithProductDtoObject
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoIsNull_ThrowArgumentNullException()
         {
@@ -503,6 +558,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoIsNotNullButQRCodeIsNull_ReturnFalse()
         {
@@ -523,6 +581,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenQRCodeOfProductDtoIsEmpty_ReturnFalse()
         {
@@ -543,6 +604,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoisNotNullAndProductQrCodeIsNotEmptyAndCorrespondingProductOfQRIsAvailable_ReturnTrue()
         {
@@ -569,6 +633,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.True(await productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(productDto));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsAlreadyAssignedToAProduct_GivenProductDtoIsNotNullAndProductQrCodeIsNotEmptyAndCorrespondingProductOfQRIsNotAvailable_ReturnFalse()
         {
@@ -597,7 +664,12 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #endregion
+
         #region GetProductsAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductsAsync_CheckIfReturnValueIsListFromProductDto()
         {
@@ -619,6 +691,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.IsType<List<ProductDto>>(products);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductsAsync_ThereIsOneProductInTheDatabase_returnsListOfProductDtosWithOneElement()
         {
@@ -646,6 +721,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region GetProductByIdAsync
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByIdAsync_GivenGuidIsEmpty_ThrowsArgumentException()
         {
@@ -669,6 +748,9 @@ namespace InventoryOfThings.Tests.UnitTests
 
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByIdAsync_ProductReferenceIsNull_ThrowsArgumentNullException()
         {
@@ -698,6 +780,9 @@ namespace InventoryOfThings.Tests.UnitTests
             await Assert.ThrowsAsync<ArgumentNullException>(act);
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void GetProductByIdAsync_CheckIfReturnValueIsFromTypeProductDto()
         {
@@ -724,6 +809,10 @@ namespace InventoryOfThings.Tests.UnitTests
         #endregion
 
         #region CheckIfQRCodeIsNotAlreadyAssignedToAContainer
+
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ReturnFalse()
         {
@@ -741,6 +830,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ReturnFalse()
         {
@@ -758,6 +850,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNotNullAndNotEmptyAndIsAlreadyAssigned_ReturnFalse()
         {
@@ -781,6 +876,9 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
+        /// <summary>
+        /// Test aus Entwicklerperspektive
+        /// </summary>
         [Fact]
         public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNotNullAndNotEmptyAndIsNotAlreadyAssigned_ReturnTrue()
         {
