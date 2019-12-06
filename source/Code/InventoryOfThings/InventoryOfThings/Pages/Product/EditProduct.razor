@@ -74,8 +74,8 @@
 
 
 @code {
-        // This property is set by the {productId} - part in the url
-        // We need the [Parameter] attribute if we want to set the property from outside the class
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid productId { get; set; }
 
@@ -129,7 +129,7 @@
             if (!String.IsNullOrEmpty(qrCode))
             {
                 // konvertiert die QR's in Guid's
-                
+
                 if (potentialQR.Equals(potentialContainerQR))
                 {
                     message = "The QR-Code for the Product cannot be the same as the QR-Code for the Container";
@@ -156,7 +156,12 @@
                     }
 
                 }
+            } else
+            {
+                product.QR = null;
             }
+
+            
 
 
             try
