@@ -66,7 +66,21 @@ namespace InventoryOfThings.Services.ContainerServices
 
         public async Task<int> GetContainerProductCount(Guid containerId)
         {
+            if (containerId.Equals(Guid.Empty))
+            {
+                throw new ArgumentNullException("containerIDEmpty","containerID shouldn't be empty!");
+            }
+            
             var containerFromDb = await _containerRepository.GetContainerById(containerId);
+            if (containerFromDb == null)
+            {
+                throw new ArgumentNullException("container is null", "Couldn't retrieve Container from DB. Container was null!");
+            }
+
+            if (containerFromDb.Products == null)
+            {
+                throw new ArgumentNullException("Productlist of Container Null", "Product List for container was null!");
+            }
             return containerFromDb.Products.Count();
         }
 

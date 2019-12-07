@@ -73,7 +73,7 @@ namespace InventoryOfThings.Services.ContainerServices
             }
             else
             {
-                throw new Exception("something bad happened. Dunno yet what it is lul");
+                throw new Exception("something bad happened. Dunno yet what it is");
             }
         }
 
