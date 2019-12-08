@@ -15,7 +15,7 @@ namespace InventoryOfThings.Services.ContainerServices
 
         Task<ContainerDto> GetContainerByQRAsync(Guid qrCode);
 
-        Task<int> GetContainerProductCount(Guid containerId);
+        Task<int> GetContainerProductCountAsync(Guid containerId);
 
     }
 }

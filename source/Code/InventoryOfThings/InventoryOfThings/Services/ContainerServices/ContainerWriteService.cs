@@ -42,7 +42,7 @@ namespace InventoryOfThings.Services.ContainerServices
             // check auf null
             if (containerToDelete.Equals(Guid.Empty))
             {
-                throw new ArgumentNullException("containerToDelete", "You must submit a Container GUID that is not empty in order to delete a container in the database");
+                throw new ArgumentException("You must submit a Container GUID that is not empty in order to delete a container in the database");
             }
 
             // prüfen ob es den Container wirklich gibt
@@ -51,18 +51,18 @@ namespace InventoryOfThings.Services.ContainerServices
            
             if (container == null)
             {
-                throw new ArgumentNullException("containerToDelete", "Couldn't retrieve the Container for the given GUID. No Existence!");
+                throw new Exception("Couldn't retrieve the Container for the given GUID. No Existence!");
             }
 
             // prüfen ob der container wirklich leer ist - keine Produkte enthält
-            var containerProductCount =  await _containerReadService.GetContainerProductCount(containerToDelete);
+            var containerProductCount =  await _containerReadService.GetContainerProductCountAsync(containerToDelete);
 
 
             if (containerProductCount > 0)
             {
                 throw new Exception("You can't delete this Container because it still contains Products");
             }
-            else if (containerProductCount < 1)
+            else
             {
                 var containerFromDb = await _containerRepository.GetAsync(containerToDelete);
                 _containerRepository.Remove(containerFromDb);
@@ -70,10 +70,6 @@ namespace InventoryOfThings.Services.ContainerServices
                 var databaseOperationResult = await _unitOfWork.CompleteAsync();
 
                 return databaseOperationResult > 0;
-            }
-            else
-            {
-                throw new Exception("something bad happened. Dunno yet what it is");
             }
         }
 

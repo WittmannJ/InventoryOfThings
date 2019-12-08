@@ -212,5 +212,101 @@ namespace InventoryOfThings.Tests.UnitTests
             Assert.Equal(1, countOfElements);
         }
         #endregion
+
+        [Fact]
+        public async void GetContainerProductCountAsync_GivenEmptyGuid_throwsArgumentException()
+        {
+            //arrange
+            var uowMock = new Mock<IUnitOfWork>();
+
+            var containerReadService = new ContainerReadService(uowMock.Object);
+
+            // act            
+            Func<Task> act = (
+                async () => await containerReadService.GetContainerProductCountAsync(Guid.Empty)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Contains("containerID must not be empty!", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerProductCountAsync_GivenGuidIsNotAssociatedWithAContainer_throwsArgumentException()
+        {
+            //arrange
+            var uowMock = new Mock<IUnitOfWork>();
+
+            uowMock.Setup(x => x.Containers.GetContainerById(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return null;
+            });
+
+            var containerReadService = new ContainerReadService(uowMock.Object);
+
+            // act            
+            Func<Task> act = (
+                async () => await containerReadService.GetContainerProductCountAsync(Guid.NewGuid())
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<Exception>(act);
+            Assert.Contains("Couldn't retrieve Container from DB. Container was null!", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerProductCountAsync_GivenGuidIsAssociatedWithAContainerButTheContainerHasANullValueInsteadOfAListOfProducts_throwsArgumentException()
+        {
+            //arrange
+            var uowMock = new Mock<IUnitOfWork>();
+
+            uowMock.Setup(x => x.Containers.GetContainerById(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return new Container
+                {
+                    Products = null
+                };
+            });
+
+            var containerReadService = new ContainerReadService(uowMock.Object);
+
+            // act            
+            Func<Task> act = (
+                async () => await containerReadService.GetContainerProductCountAsync(Guid.NewGuid())
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<Exception>(act);
+            Assert.Contains("Product List for container was null!", exception.Message);
+        }
+
+        [Fact]
+        public async void GetContainerProductCountAsync_GivenGuidIsAssociatedWithAContainerAndContainerContainsOneProduct_returnsOne()
+        {
+            //arrange
+            var uowMock = new Mock<IUnitOfWork>();
+
+            uowMock.Setup(x => x.Containers.GetContainerById(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                List<ContainerProduct> productList = new List<ContainerProduct>();
+                productList.Add(new ContainerProduct());
+                return new Container
+                {
+                    Products = productList
+                };
+            });
+
+            var containerReadService = new ContainerReadService(uowMock.Object);
+
+            //act
+            var countOfProducts = (await containerReadService.GetContainerProductCountAsync(Guid.NewGuid()));
+
+            //assert
+            Assert.Equal(1, countOfProducts);
+        }
+
     }
 }

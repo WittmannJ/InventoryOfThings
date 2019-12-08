@@ -444,5 +444,125 @@ namespace InventoryOfThings.Tests.UnitTests
             //act & assert
             Assert.True(await containerWriteService.UpdateContainerAsync(containerToUpdate));
         }
+
+        [Fact]
+        public async void DeleteContainerAsync_GivenEmptyGuid_ThrowsArgumentException()
+        {
+            // arrange
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerReadService = new Mock<IContainerReadService>();
+            var productReadService = new Mock<IProductReadService>();
+
+            var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadService.Object, productReadService.Object);
+
+            // act            
+            Func<Task> act = (
+                async () => await containerWriteService.DeleteContainerAsync(Guid.Empty)
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<ArgumentException>(act);
+            Assert.Contains("You must submit a Container GUID that is not empty in order to delete a container in the database", exception.Message);            
+        }
+
+        [Fact]
+        public async void DeleteContainerAsync_GivenGuidIsNotAssociatedWithAContainerInTheDatabase_ThrowsException()
+        {
+            // arrange
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerReadService = new Mock<IContainerReadService>();
+            var productReadService = new Mock<IProductReadService>();
+
+            containerReadService.Setup(x => x.GetContainerByIdAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return null;
+            });
+
+            var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadService.Object, productReadService.Object);
+            
+            // act            
+            Func<Task> act = (
+                async () => await containerWriteService.DeleteContainerAsync(Guid.NewGuid())
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<Exception>(act);
+            Assert.Contains("Couldn't retrieve the Container for the given GUID. No Existence!", exception.Message);
+        }
+
+        [Fact]
+        public async void DeleteContainerAsync_GivenGuidIsAssociatedWithAContainerThatStillContainsOneProduct_ThrowsException()
+        {
+            // arrange
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerReadService = new Mock<IContainerReadService>();
+            var productReadService = new Mock<IProductReadService>();
+
+            containerReadService.Setup(x => x.GetContainerByIdAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return new ContainerDto();
+            });
+
+            containerReadService.Setup(x => x.GetContainerProductCountAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return 1;
+            });
+
+            var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadService.Object, productReadService.Object);
+
+            // act            
+            Func<Task> act = (
+                async () => await containerWriteService.DeleteContainerAsync(Guid.NewGuid())
+            );
+
+            //assert
+            var exception = await Assert.ThrowsAsync<Exception>(act);
+            Assert.Contains("You can't delete this Container because it still contains Products", exception.Message);
+        }
+
+        [Fact]
+        public async void DeleteContainerAsync_GivenGuidIsAssociatedWithAContainerThatDoesNotContainProducts_ReturnsTrue()
+        {
+            // arrange
+            var uowMock = new Mock<IUnitOfWork>();
+            var containerReadService = new Mock<IContainerReadService>();
+            var productReadService = new Mock<IProductReadService>();
+
+            containerReadService.Setup(x => x.GetContainerByIdAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return new ContainerDto();
+            });
+
+            containerReadService.Setup(x => x.GetContainerProductCountAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return 0;
+            });
+
+            uowMock.Setup(x => x.Containers.GetAsync(It.IsAny<Guid>())).Returns(async () =>
+            {
+                await Task.Yield();
+                return new Container();
+            });
+
+            uowMock.Setup(x => x.Containers.Remove(It.IsAny<Container>()));
+
+            uowMock.Setup(x => x.CompleteAsync()).Returns(async () =>
+            {
+                await Task.Yield();
+                return 1;
+            });
+
+            var containerWriteService = new ContainerWriteService(uowMock.Object, containerReadService.Object, productReadService.Object);
+
+            // act & assert
+            Assert.True(await containerWriteService.DeleteContainerAsync(Guid.NewGuid()));
+        }
+
+
     }
 }
