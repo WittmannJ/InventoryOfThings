@@ -296,7 +296,7 @@ namespace InventoryOfThings.Tests.UnitTests
             productReadServiceMock.Setup(x => x.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(It.IsAny<Guid>())).Returns(async () =>
             {
                 await Task.Yield();
-                return true;
+                return false;
             });
 
 
@@ -374,7 +374,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             // Assert
             var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Equal("The QR code you supplied for this product is already in use for a container!", exception.Message);
+            Assert.Contains("Container could not be retrieved from database!", exception.Message);
         }
 
         /// <summary>
@@ -424,7 +424,7 @@ namespace InventoryOfThings.Tests.UnitTests
             productReadServiceMock.Setup(x => x.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(It.IsAny<Guid>())).Returns(async () =>
             {
                 await Task.Yield();
-                return false;
+                return true;
             });
 
             containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>())).Returns(async () =>
@@ -492,7 +492,7 @@ namespace InventoryOfThings.Tests.UnitTests
             productReadServiceMock.Setup(x => x.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(It.IsAny<Guid>())).Returns(async () =>
             {
                 await Task.Yield();
-                return false;
+                return true;
             });
 
             containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>())).Returns(async () =>
@@ -560,7 +560,7 @@ namespace InventoryOfThings.Tests.UnitTests
             productReadServiceMock.Setup(x => x.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(It.IsAny<Guid>())).Returns(async () =>
             {
                 await Task.Yield();
-                return false;
+                return true;
             });
 
             containerRepoMock.Setup(x => x.FindOneAsync(It.IsAny<System.Linq.Expressions.Expression<Func<Container, bool>>>())).Returns(async () =>
