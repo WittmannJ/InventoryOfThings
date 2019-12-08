@@ -2,6 +2,7 @@
 @using InventoryOfThings.Services.ContainerServices
 @inject IContainerReadService ContainerReadService
 @inject NavigationManager NavigationManager
+@inject IContainerWriteService ContainerWriteService
 
 <h3>Wollen Sie den folgenden Container wirklich löschen?</h3>
 
@@ -23,13 +24,12 @@
     }
     <br />
 
-    //<button class="btn btn-danger" @onclick="DeleteProductAsync">Ja</button>
-    <button class="btn btn-danger">Ja</button>
+    <button class="btn btn-danger" @onclick="DeleteContainerAsync">Ja</button>
 }
 
 @if (Message != null)
 {
-    <div class="alert alert-success" role="alert">
+    <div class="@((errorMessage?"alert alert-danger button-align-good" : "alert alert-success button-align-good"))" role="alert">
         @Message
     </div>
 }
@@ -47,6 +47,13 @@
 
     public string Message { get; set; }
 
+    public void goBack()
+    {
+        NavigationManager.NavigateTo("/inventory");
+    }
+
+    bool errorMessage = true;
+
     ContainerDto Container = new ContainerDto();
 
     /// <summary>
@@ -63,22 +70,25 @@
     
     public async void DeleteContainerAsync()
     {
-       /* var success = await ProductService.DeleteProductAsync(productId);
-        if (success)
-        {
-            Message = "Produkt wurde erfolgreich gelöscht!";
+        try {
+            var result = await ContainerWriteService.DeleteContainerAsync(containerId);
+            if (result)
+            {
+                Message = "Container wurde erfolgreich gelöscht!";
+                errorMessage = false;
+                return;
+            }
         }
-        else
+        catch (Exception e)
         {
-            Message = "Fehler...";
-        }*/
-
+            Message = e.Message;
+            errorMessage = true;
+            return;
+        }
     }
 
     public async void gotoAllProducts()
     {
         NavigationManager.NavigateTo("/inventory");
     }
-
-
 }

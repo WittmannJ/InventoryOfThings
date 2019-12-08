@@ -20,7 +20,7 @@ namespace InventoryOfThings.Services.ContainerServices
             {
                 throw new ArgumentException("The containerId cannot be Empty. Please Provide a valid Guid for the containerId");
             }
-
+           
             var containerfromDatabase = await _containerRepository.GetAsync(containerId);
 
             if (containerfromDatabase == null)
@@ -62,6 +62,26 @@ namespace InventoryOfThings.Services.ContainerServices
                 return containerDto;
             }
             return null;
+        }
+
+        public async Task<int> GetContainerProductCountAsync(Guid containerId)
+        {
+            if (containerId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("containerID must not be empty!");
+            }
+            
+            var containerFromDb = await _containerRepository.GetContainerById(containerId);
+            if (containerFromDb == null)
+            {
+                throw new Exception("Couldn't retrieve Container from DB. Container was null!");
+            }
+
+            if (containerFromDb.Products == null)
+            {
+                throw new Exception("Product List for container was null!");
+            }
+            return containerFromDb.Products.Count();
         }
 
         public async Task<List<ContainerDto>> GetContainersAsync()
