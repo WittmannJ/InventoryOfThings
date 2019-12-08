@@ -15,19 +15,15 @@ namespace InventoryOfThings.Shared
         [StringLength(100, MinimumLength = 3, ErrorMessage = "Zwischen 3 und 100 Zeichen!")]
         public string Name { get; set; }
 
-        [Required]
-        [StringLength(1000, MinimumLength = 3, ErrorMessage = "Zwischen 3 und 1000 Zeichen!")]
         public string Description { get; set; }
 
-        [Required]
-        [StringLength(300, MinimumLength = 3, ErrorMessage = "Zwischen 3 und 300 Zeichen!")]
         public string ShortDescription { get; set; }
 
         [Required]
-        public bool IsWorking { get; set; }
+        public bool IsWorking { get; set; } = true; 
 
         [Required]
-        public bool IsAvailable { get; set; }
+        public bool IsAvailable { get; set; } = true; 
         
         [Required]
         [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]

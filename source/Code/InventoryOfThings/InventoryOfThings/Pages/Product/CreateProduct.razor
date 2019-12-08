@@ -22,7 +22,7 @@
     <div class="form-field">
         <label>Beschreibung:</label>
         <div>
-            <InputText @bind-Value="@product.Description" />
+            <InputText @bind-Value="@product.Description"  />
             <ValidationMessage For="@(() => product.Description)" />
         </div>
     </div><div class="form-field">
@@ -34,13 +34,13 @@
     </div><div class="form-field">
         <label>Ist verfügbar:</label>
         <div>
-            <InputCheckbox @bind-Value="@product.IsAvailable" />
+            <InputCheckbox @bind-Value="@product.IsAvailable"/>
             <ValidationMessage For="@(() => product.IsAvailable)" />
         </div>
     </div><div class="form-field">
         <label>Ist einsatzbereit:</label>
         <div>
-            <InputCheckbox @bind-Value="@product.IsWorking" />
+            <InputCheckbox @bind-Value="@product.IsWorking"/>
             <ValidationMessage For="@(() => product.IsWorking)" />
         </div>
     </div><div class="form-field">
