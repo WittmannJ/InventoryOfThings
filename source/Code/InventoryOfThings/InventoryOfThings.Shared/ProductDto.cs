@@ -20,10 +20,10 @@ namespace InventoryOfThings.Shared
         public string ShortDescription { get; set; }
 
         [Required]
-        public bool IsWorking { get; set; } = true; /**/
+        public bool IsWorking { get; set; } = true; 
 
         [Required]
-        public bool IsAvailable { get; set; } = true; /**/
+        public bool IsAvailable { get; set; } = true; 
         
         [Required]
         [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
