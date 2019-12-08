@@ -151,7 +151,7 @@ namespace InventoryOfThings.Services.ProductServices
             }
 
             // Check if the provided qr code for this product does not already belong to a container
-            if (await _productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(productToCreate.QR))
+            if (!(await _productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(productToCreate.QR)))
             {
                 throw new ArgumentException("The QR code you supplied for this product is already in use for a container!");
             }
