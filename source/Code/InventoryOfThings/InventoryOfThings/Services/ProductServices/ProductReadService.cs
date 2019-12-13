@@ -55,10 +55,10 @@ namespace InventoryOfThings.Services.ProductServices
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
         {
             if (productQR == null)
-                return false;
+                return true;
 
             if (productQR.Equals(Guid.Empty))
-                return false;
+                return true;
 
             return !(await _containerRepository.CheckExistanceByQR(productQR));
         }
