@@ -814,7 +814,7 @@ namespace InventoryOfThings.Tests.UnitTests
         /// Test aus Entwicklerperspektive
         /// </summary>
         [Fact]
-        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ReturnFalse()
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsNull_ReturnTrue()
         {
             //arrange
             Guid? qrCode = null;
@@ -827,14 +827,14 @@ namespace InventoryOfThings.Tests.UnitTests
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
 
             //act + assert
-            Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
+            Assert.True(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
         /// <summary>
         /// Test aus Entwicklerperspektive
         /// </summary>
         [Fact]
-        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ReturnFalse()
+        public async void CheckIfQRCodeIsNotAlreadyAssignedToAContainer_GivenQRCodeIsEmpty_ReturnTrue()
         {
             //arrange
             var qrCode = Guid.Empty;
@@ -847,7 +847,7 @@ namespace InventoryOfThings.Tests.UnitTests
                 new ProductReadService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object);
             
             //act + assert
-            Assert.False(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
+            Assert.True(await productReadService.CheckIfQRCodeIsNotAlreadyAssignedToAContainer(qrCode));
         }
 
         /// <summary>
