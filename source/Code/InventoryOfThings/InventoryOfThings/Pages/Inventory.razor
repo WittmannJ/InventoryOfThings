@@ -114,6 +114,12 @@ else
                         Id
                     </th>
                     <th>
+                        Container QR
+                    </th>
+                    <th>
+                        Parent ID
+                    </th>
+                    <th>
                         Name
                     </th>
                     <th>
@@ -124,22 +130,28 @@ else
             <tbody>
                 @foreach (var container in Containers)
                 {
-                    <tr>
-                        <td>
-                            <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
-                            <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
-                            <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
-                        </td>
-                        <td>
-                            @container.Id
-                        </td>
-                        <td>
-                            @container.Name
-                        </td>
-                        <td>
-                            @container.ShortDescription
-                        </td>
-                    </tr>
+                <tr>
+                    <td>
+                        <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
+                        <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
+                        <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
+                    </td>
+                    <td>
+                        @container.Id
+                    </td>
+                    <td>
+                        @container.QR
+                    </td>
+                    <td>
+                        @container.ParentID
+                    </td>
+                    <td>
+                        @container.Name
+                    </td>
+                    <td>
+                        @container.ShortDescription
+                    </td>
+                </tr>
                 }
             </tbody>
         </table>

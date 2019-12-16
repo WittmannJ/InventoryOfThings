@@ -97,7 +97,9 @@ namespace InventoryOfThings.Services.ContainerServices
                 {
                     Id = containerFromDatabase.Id,
                     Name = containerFromDatabase.Name,
-                    ShortDescription = containerFromDatabase.ShortDescription
+                    ShortDescription = containerFromDatabase.ShortDescription,
+                    QR = containerFromDatabase.QR,
+                    ParentID = containerFromDatabase.ParentID
                 };
                 containers.Add(containerDtoToAdd);
             }
