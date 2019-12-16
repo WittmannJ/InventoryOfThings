@@ -24,16 +24,24 @@
             <InputText @bind-Value="@container.Description" />
             <ValidationMessage For="@(() => container.Description)" />
         </div>
-    </div><div class="form-field">
+    </div>
+    <div class="form-field">
         <label>Kurzbeschreibung:</label>
         <div>
             <InputText @bind-Value="@container.ShortDescription" />
             <ValidationMessage For="@(() => container.ShortDescription)" />
         </div>
-    </div><div class="form-field">
+    </div>
+    <div class="form-field">
         <label>QR Code:</label>
         <div>
             <InputText @bind-Value="@qrCode" />
+        </div>
+    </div>
+    <div class="form-field">
+        <label>QR Code (parent container):</label>
+        <div>
+            <InputText @bind-Value="@parentQrCode" />
         </div>
     </div>
 
@@ -71,6 +79,7 @@
     ContainerDto container = new ContainerDto();
     string qrCode = String.Empty;
     string message = String.Empty;
+    string parentQrCode = String.Empty;
 
     protected override void OnAfterRender(bool firstRender)
     {
@@ -102,8 +111,9 @@
                     Console.WriteLine(e.Message);
                     return;
                 }
-                
+
             }
+
 
             //Todo: ErrorHandling
 
