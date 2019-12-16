@@ -52,6 +52,29 @@ namespace InventoryOfThings.Services.ProductServices
             return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
+        public Task<string> GetLocationOfProduct(Guid productId)
+        {
+            // Check Guid Empty / null.... whatever
+
+            // Create string variable
+            string locationOfProduct = "";
+
+            // Container holen, wo das Product drin ist
+            var container = _containerRepository.GetContainerByProductId(productId).Result;
+
+            locationOfProduct = container.Name;
+
+            // Durchiterieren, bis der Parent null ist und nebenbei immer den string vervollständigen
+            while (container.Parent != null)
+            {
+                locationOfProduct = locationOfProduct + " - " + container.Parent.Name;
+
+                container = container.Parent;
+            }
+
+            return Task.Run(() => locationOfProduct);
+        }
+
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
         {
             if (productQR == null)
@@ -190,7 +213,8 @@ namespace InventoryOfThings.Services.ProductServices
                     IsWorking = productFromDatabase.IsWorking,
                     ShortDescription = productFromDatabase.ShortDescription,
                     IsAvailable = productFromDatabase.IsAvailable,
-                    Amount = productFromDatabase.Amount
+                    Amount = productFromDatabase.Amount,
+                    LocationInformation = await GetLocationOfProduct(productFromDatabase.Id)
                 };
                 products.Add(productDtoToAdd);
 

@@ -4,7 +4,9 @@ using InventoryOfThings.Shared;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore.Internal;
 
 namespace InventoryOfThings.Data.Persistence.Repositories
 {
@@ -63,6 +65,14 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         public async Task<bool> CheckExistanceByQR(Guid? QR)
         {
             return await this.Context.Containers.AnyAsync(o => o.QR.Equals(QR));
+        }
+
+        public async Task<Container> GetContainerByProductId(Guid productGuid)
+        {
+            return await this.Context.Containers
+                .Include(r => r.Products)
+                .Include(r => r.Parent)
+                .FirstOrDefaultAsync(b => b.Products.Any(c => c.ProductId.Equals(productGuid)));
         }
     }
 }

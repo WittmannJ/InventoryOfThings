@@ -42,5 +42,7 @@ namespace InventoryOfThings.Services.ProductServices
 
         Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate);
 
+        Task<string> GetLocationOfProduct(Guid productId);
+
     }
 }

@@ -54,6 +54,9 @@
                     <th>
                         Container
                     </th>
+                    <th>
+                        Location
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -85,6 +88,9 @@
                         </td>
                         <td>
                             @ProductReadService.GetContainerByProductId(product.Id).Result.Name
+                        </td>
+                        <td>
+                            @ProductReadService.GetLocationOfProduct(product.Id).Result
                         </td>
                     </tr>
                 }
