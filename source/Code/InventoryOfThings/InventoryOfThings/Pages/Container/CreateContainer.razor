@@ -108,7 +108,7 @@
                 container.QR = potentialGuid;
                 }catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    message = e.Message;
                     return;
                 }
             }
@@ -127,7 +127,7 @@
                     container.ParentID = parentContainerDto.Id;
                 }catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    message = e.Message;
                     return;
                 }
             }
@@ -141,7 +141,7 @@
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                message = e.Message;
             }
             
         }
