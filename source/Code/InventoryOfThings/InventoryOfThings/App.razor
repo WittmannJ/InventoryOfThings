@@ -69,7 +69,7 @@
     {
         try
         {
-            Guid productGuiD = new Guid(productId);            
+            Guid productGuiD = new Guid(productId.ToLower());            
             Product = await ProductReadService.GetProductByQRAsync(productGuiD);
             if(Product == null)
             {

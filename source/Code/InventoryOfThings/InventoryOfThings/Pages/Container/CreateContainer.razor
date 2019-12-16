@@ -111,9 +111,26 @@
                     Console.WriteLine(e.Message);
                     return;
                 }
-
             }
 
+            if (!String.IsNullOrEmpty(parentQrCode))
+            {
+                var parentQR = new Guid(parentQrCode.ToLower());
+                try
+                {
+                    var parentContainerDto = await ContainerReadService.GetContainerByQRAsync(parentQR);
+                    if (parentContainerDto == null)
+                    {
+                        message = "This QR-Code is not assigned to a container (parent container field invalid)!";
+                        return;
+                    }
+                    container.ParentID = parentContainerDto.Id;
+                }catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                    return;
+                }
+            }
 
             //Todo: ErrorHandling
 
