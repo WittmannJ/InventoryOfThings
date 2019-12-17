@@ -106,7 +106,11 @@ namespace InventoryOfThings.Services.ContainerServices
                 throw new ArgumentNullException("containerWithChanges", "You must supply a valid ContainerDto-instance in order to update a container in the database");
             }
 
-            if (containerWithChanges.Id.Equals(Guid.Empty) || containerWithChanges.QR.Equals(Guid.Empty) || containerWithChanges.ParentQR.Equals(Guid.Empty))
+            if (containerWithChanges.Id.Equals(Guid.Empty) 
+                || containerWithChanges.QR.Equals(Guid.Empty) 
+                || containerWithChanges.QR == null
+                || containerWithChanges.ParentQR.Equals(Guid.Empty)
+                || containerWithChanges.ParentQR == null)
             {
                 throw new ArgumentException("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-properties. The Guid-Value mustn't be Guid.Empty!");
             }
@@ -131,10 +135,18 @@ namespace InventoryOfThings.Services.ContainerServices
                 var guidToCheck = (Guid)containerWithChanges.QR;
 
                 // The QR-Code did change so it needs to be checked!
-                if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(guidToCheck) || await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(guidToCheck))
+                // Already assigned to another container?
+                if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(guidToCheck))
                 {
-                    throw new ArgumentException("The QR-Value for this container is already being used! Please choose another Guid for the QR-property");
-                }                
+                    throw new ArgumentException("The QR-Value for this container is already assigned to another container! Please choose another Guid for the QR-property");
+                }
+
+                // Already assigned to a product?
+                if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(guidToCheck))
+                {
+                    throw new ArgumentException(
+                        "The QR-Value for this container is already assigned to a product! Please choose another Guid for the QR-property");
+                }
             }
 
             // Check if parentQR has changed

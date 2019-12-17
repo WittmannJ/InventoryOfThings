@@ -101,11 +101,11 @@
                 {
                     var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
                     if (checkExistenceOfGuid != null)
-                {
-                    message = "Container mit diesem QR-Code ist bereits in DB enthalten";
-                    return;
-                }
-                container.QR = potentialGuid;
+                    {
+                        message = "Container mit diesem QR-Code ist bereits in DB enthalten";
+                        return;
+                    }
+                    container.QR = potentialGuid;
                 }catch (Exception e)
                 {
                     message = e.Message;
@@ -143,7 +143,7 @@
             {
                 message = e.Message;
             }
-            
+
         }
         catch (FormatException fe)
         {
@@ -152,6 +152,10 @@
         catch (OverflowException oe)
         {
             message = "falsches QR-Format";
+        }
+        catch (Exception e)
+        {
+            message = e.Message;
         }
 
 
