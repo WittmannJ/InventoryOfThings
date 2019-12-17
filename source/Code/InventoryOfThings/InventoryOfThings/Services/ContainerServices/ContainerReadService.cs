@@ -84,6 +84,16 @@ namespace InventoryOfThings.Services.ContainerServices
             return containerFromDb.Products.Count();
         }
 
+        /// <summary>
+        /// Determines if the Container of the given containerId is a parent Container
+        /// </summary>
+        /// <param name="containerId"></param>
+        /// <returns>true, if the container is a parent container otherwise false </returns>
+        public async Task<bool> CheckIfContainerIsAParentContainer(Guid containerId)
+        {
+            return await _containerRepository.ContainerIsAParentContainer(containerId);
+        }
+
         public async Task<List<ContainerDto>> GetContainersAsync()
         {
             List<ContainerDto> containers = new List<ContainerDto>();
@@ -105,5 +115,6 @@ namespace InventoryOfThings.Services.ContainerServices
             }
             return containers;
         }
+
     }
 }
