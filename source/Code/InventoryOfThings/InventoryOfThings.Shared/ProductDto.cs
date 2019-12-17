@@ -23,11 +23,11 @@ namespace InventoryOfThings.Shared
         public bool IsWorking { get; set; } = true; 
 
         [Required]
-        public bool IsAvailable { get; set; } = true; 
-        
+        public bool IsAvailable { get; set; } = true;
+
         [Required]
         [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
-        public int? Amount { get; set; }
+        public int? Amount { get; set; } = 1;
 
         public string Picture { get; set; }
         
