@@ -93,6 +93,7 @@
         {
             container = await ContainerReadService.GetContainerByIdAsync(containerId);
             qrCode = container.QR.ToString();
+            parentQrCode = container.ParentQR.ToString();
         }
         catch (Exception e)
         {
@@ -112,10 +113,9 @@
                 {
                     try
                     {
-                        var checkExistenceOfGuid = await ContainerReadService.GetContainerByQRAsync(potentialGuid);
-                        if (checkExistenceOfGuid != null)
+                        if (await ContainerReadService.GetContainerByQRAsync(potentialGuid) != null)
                         {
-                            message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
+                            message = "Container mit diesem QR-Code ist bereits in DB enthalten";
                             return;
                         }
                         container.QR = potentialGuid;
@@ -124,9 +124,28 @@
                         message = e.Message;
                         return;
                     }
-
                 }
+            }
 
+            if (!String.IsNullOrEmpty(parentQrCode))
+            {
+                var potentialGuid = new Guid(parentQrCode.ToLower());
+                if (!potentialGuid.Equals(container.ParentQR))
+                {
+                    try
+                    {
+                        if (await ContainerReadService.GetContainerByQRAsync(potentialGuid) == null)
+                        {
+                            message = "Parent mit diesem QR-Code ist nicht in der Datenbank enthalten!";
+                            return;
+                        }
+                        container.ParentQR = potentialGuid;
+                    } catch (Exception e)
+                    {
+                        message = e.Message;
+                        return;
+                    }
+                }
             }
 
             try

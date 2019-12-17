@@ -79,38 +79,86 @@ namespace InventoryOfThings.Services.ContainerServices
 
             return databaseOperationResult > 0;
         }
-
+        
+        /// <summary>
+        /// Updates the corresponding container in the databse based on the changes in containerWithChanges.
+        /// Checked for:
+        ///     - Given object is null
+        ///     - Id of object is empty
+        ///     - QR of object is empty
+        ///     - ParentQR of object is empty
+        ///     - Queried containerDto from database is null
+        ///     - QR-Code has changed
+        ///         - QR-Code already assigned to a container
+        ///         - QR-Code already assigned to a product
+        ///     - ParentQR-Code has changed
+        ///         - ParentQR-Code is not assigned to a container
+        ///         - ParentQR-Code is already assigned to a product
+        /// After the checks we add the corresponding ParentID based on the ParentQR-Code to the given ContainerDTO and make a database update based on this object
+        /// </summary>
+        /// <param name="containerWithChanges"> ContainerDto-Object with changes </param>
+        /// <returns> True, if the update in the database was successful, otherwise false </returns>
         public async Task<bool> UpdateContainerAsync(ContainerDto containerWithChanges)
         {
             //check for null-value
-            if(containerWithChanges == null)
+            if (containerWithChanges == null)
             {
                 throw new ArgumentNullException("containerWithChanges", "You must supply a valid ContainerDto-instance in order to update a container in the database");
             }
 
-            if(containerWithChanges.Id.Equals(Guid.Empty) || containerWithChanges.QR.Equals(Guid.Empty))
+            if (containerWithChanges.Id.Equals(Guid.Empty) || containerWithChanges.QR.Equals(Guid.Empty) || containerWithChanges.ParentQR.Equals(Guid.Empty))
             {
-                throw new ArgumentException("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-property. The Guid-Value mustn't be Guid.Empty!");
+                throw new ArgumentException("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-properties. The Guid-Value mustn't be Guid.Empty!");
             }
 
-            //check if the guid has changed
+            if (containerWithChanges.QR.Equals(containerWithChanges.ParentQR))
+            {
+                throw new ArgumentException("The QR-Code for the container and the QR-Code for the parent of the container cannot be equals!");
+            }
 
-            var oldContainer = await _containerReadService.GetContainerByIdAsync(containerWithChanges.Id);
+            // Get ContainerDto from database
+            var containerToUpdate = await _containerReadService.GetContainerByIdAsync(containerWithChanges.Id);
 
-            if(oldContainer == null)
+            // Check if the containerDTO is null
+            if(containerToUpdate == null)
             {
                 throw new ArgumentNullException("oldContainer", "The container scheduled for updating could not be retrieved from the database!");
             }
 
-            if (!oldContainer.QR.Equals(containerWithChanges.QR))
+            // Check if the QR Code has changed
+            if (!containerToUpdate.QR.Equals(containerWithChanges.QR))
             {
                 var guidToCheck = (Guid)containerWithChanges.QR;
-                //The QR-Code did change so it needs to be checked!
+
+                // The QR-Code did change so it needs to be checked!
                 if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(guidToCheck) || await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(guidToCheck))
                 {
                     throw new ArgumentException("The QR-Value for this container is already being used! Please choose another Guid for the QR-property");
                 }                
             }
+
+            // Check if parentQR has changed
+            if (!containerToUpdate.ParentQR.Equals(containerWithChanges.ParentQR))
+            {
+                var parentQRCodeGuidToCheck = (Guid)containerWithChanges.ParentQR;
+
+                // The ParentQR-Code did change so it need to be checked!
+                // Check if parentQrCode is assigned to a product
+                if (await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAProduct(parentQRCodeGuidToCheck))
+                {
+                    throw new ArgumentException("The QR-Value for the parent container is already assigned to a product! Please choose another Guid for the QR-property");
+                }
+
+                // Check if parentQrCode is really a available container QR-Code
+                if (!await _productReadService.CheckIfQRCodeIsAlreadyAssignedToAContainer(parentQRCodeGuidToCheck))
+                {
+                    throw new ArgumentException("The QR-Value for the parent container is not assigned to a container! Please choose another Guid for the QR-property");
+                }
+            }
+            
+            // Assign ParentID to containerDTO based on the ParentQR-Code
+            containerWithChanges.ParentID = _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR)
+                .Result.Id;
 
             _containerRepository.UpdateContainer(containerWithChanges);
             var databaseOperationResult = await _unitOfWork.CompleteAsync();

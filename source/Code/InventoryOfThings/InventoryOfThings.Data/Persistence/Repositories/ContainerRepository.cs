@@ -41,7 +41,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             // Get product from db
             Container container = await GetAsync(containerWithChanges.Id);
 
-            // Modify product
+            // Modify container
             container.Name = containerWithChanges.Name;
             container.Description = containerWithChanges.Description;
             container.ShortDescription = containerWithChanges.ShortDescription;
@@ -54,7 +54,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public async Task<Container> GetContainerById(Guid containerId)
         {
-            return await this.Context.Containers.Include(r => r.Products).FirstOrDefaultAsync(b => b.Id.Equals(containerId));
+            return await this.Context.Containers
+                .Include(r => r.Products)
+                .Include(r => r.Parent)
+                .FirstOrDefaultAsync(b => b.Id.Equals(containerId));
         }
 
         public async Task<List<Container>> GetAllContainers()
