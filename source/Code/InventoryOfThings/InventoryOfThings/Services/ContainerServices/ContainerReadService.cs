@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using InventoryOfThings.Data.Core;
+using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Shared;
 
 namespace InventoryOfThings.Services.ContainerServices
@@ -21,7 +22,7 @@ namespace InventoryOfThings.Services.ContainerServices
                 throw new ArgumentException("The containerId cannot be Empty. Please Provide a valid Guid for the containerId");
             }
            
-            var containerfromDatabase = await _containerRepository.GetAsync(containerId);
+            var containerfromDatabase = await _containerRepository.GetContainerById(containerId);
 
             if (containerfromDatabase == null)
             {
@@ -34,7 +35,9 @@ namespace InventoryOfThings.Services.ContainerServices
                 Name = containerfromDatabase.Name,
                 Description = containerfromDatabase.Description,
                 QR = containerfromDatabase.QR,
-                ShortDescription = containerfromDatabase.ShortDescription
+                ShortDescription = containerfromDatabase.ShortDescription,
+                ParentQR = containerfromDatabase?.Parent?.QR,
+                ParentID = containerfromDatabase.ParentID
             };
 
             return container;

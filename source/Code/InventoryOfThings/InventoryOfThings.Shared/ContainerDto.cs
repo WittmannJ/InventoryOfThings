@@ -32,5 +32,7 @@ namespace InventoryOfThings.Shared
         //public ContainerDto Parent { get; set; }
 
         public Guid? ParentID { get; set; }
+
+        public Guid? ParentQR { get; set; }
     }
 }
