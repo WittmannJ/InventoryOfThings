@@ -35,5 +35,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         Task<List<Container>> GetAllContainers();
 
         Task<bool> CheckExistanceByQR(Guid? QR);
+
+        Task<Container> GetContainerByProductId(Guid productGuid);
     }
 }

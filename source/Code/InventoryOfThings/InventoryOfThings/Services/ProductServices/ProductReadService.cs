@@ -52,6 +52,34 @@ namespace InventoryOfThings.Services.ProductServices
             return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
+        /// <summary>
+        /// Gets the corresponding container from the db and creates the location information based on the parents of the container
+        /// </summary>
+        /// <param name="productId"> Guid of the product of which the location information is needed </param>
+        /// <returns> location of the specific product </returns>
+        public async Task<string> GetLocationOfProduct(Guid productId)
+        {
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Product id cannot be empty!");
+            }
+
+            string locationOfProduct = "";
+
+            var container = _containerRepository.GetContainerByProductId(productId).Result;
+
+            locationOfProduct = container.Name;
+
+            while (container.Parent != null)
+            {
+                locationOfProduct = locationOfProduct + " - " + container.Parent.Name;
+
+                container = container.Parent;
+            }
+
+            return locationOfProduct;
+        }
+
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
         {
             if (productQR == null)
