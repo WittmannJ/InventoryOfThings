@@ -79,5 +79,13 @@ namespace InventoryOfThings.Data.Persistence.Repositories
                 .Include(r => r.Parent)
                 .FirstOrDefaultAsync(b => b.Products.Any(c => c.ProductId.Equals(productGuid)));
         }
+
+        public async Task<bool> ContainerIsAParentContainer(Guid containerId)
+        {
+            return await this.Context.Containers
+                .Include(r => r.Parent)
+                .AnyAsync(r => r.ParentID == containerId);
+
+        }
     }
 }

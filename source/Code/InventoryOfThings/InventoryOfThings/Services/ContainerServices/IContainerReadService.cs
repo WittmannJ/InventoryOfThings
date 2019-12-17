@@ -17,5 +17,6 @@ namespace InventoryOfThings.Services.ContainerServices
 
         Task<int> GetContainerProductCountAsync(Guid containerId);
 
+        Task<bool> CheckIfContainerIsAParentContainer(Guid containerId);
     }
 }

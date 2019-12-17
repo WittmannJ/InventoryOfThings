@@ -36,41 +36,48 @@ namespace InventoryOfThings.Services.ContainerServices
             return success > 0;
         }
 
-        
+        /// <summary>
+        /// Delete the corresponding container of the container guid. => database operation
+        /// Checks for
+        ///     - Empty Guid
+        ///     - Existence of the container
+        ///     - If the Container is a parent container
+        ///     - If the Container is empty => no products in the container available
+        /// </summary>
+        /// <param name="containerToDelete"> Guid of the container which should be deleted. </param>
+        /// <returns> True, if the container could be successfully deleted otherwise false </returns>
         public async Task<bool> DeleteContainerAsync(Guid containerToDelete)
         {   
-            // check auf null
+            // Check if the guid is empty
             if (containerToDelete.Equals(Guid.Empty))
             {
                 throw new ArgumentException("You must submit a Container GUID that is not empty in order to delete a container in the database");
             }
 
-            // prüfen ob es den Container wirklich gibt
-            // retrieval-versuch des zu löschenden Containers aus der Datenbank 
+            // Check the existence of container
             var container = await _containerReadService.GetContainerByIdAsync(containerToDelete);
-           
             if (container == null)
             {
                 throw new Exception("Couldn't retrieve the Container for the given GUID. No Existence!");
             }
 
-            // prüfen ob der container wirklich leer ist - keine Produkte enthält
-            var containerProductCount =  await _containerReadService.GetContainerProductCountAsync(containerToDelete);
+            // Checks if the given container is a parent container
+            if (await _containerReadService.CheckIfContainerIsAParentContainer(containerToDelete))
+            {
+                throw new Exception("You can't delete this Container because it is a parent container");
+            }
 
-
-            if (containerProductCount > 0)
+            // Checks if the given container is empty => no products in the container
+            if (await _containerReadService.GetContainerProductCountAsync(containerToDelete) > 0)
             {
                 throw new Exception("You can't delete this Container because it still contains Products");
             }
-            else
-            {
-                var containerFromDb = await _containerRepository.GetAsync(containerToDelete);
-                _containerRepository.Remove(containerFromDb);
+         
+            var containerFromDb = await _containerRepository.GetAsync(containerToDelete);
+            _containerRepository.Remove(containerFromDb);
+            var databaseOperationResult = await _unitOfWork.CompleteAsync();
 
-                var databaseOperationResult = await _unitOfWork.CompleteAsync();
-
-                return databaseOperationResult > 0;
-            }
+            return databaseOperationResult > 0;
         }
 
         public async Task<bool> UpdateContainerAsync(ContainerDto containerWithChanges)
