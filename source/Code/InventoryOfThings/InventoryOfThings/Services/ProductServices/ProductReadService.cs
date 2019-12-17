@@ -52,19 +52,24 @@ namespace InventoryOfThings.Services.ProductServices
             return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
-        public Task<string> GetLocationOfProduct(Guid productId)
+        /// <summary>
+        /// Gets the corresponding container from the db and creates the location information based on the parents of the container
+        /// </summary>
+        /// <param name="productId"> Guid of the product of which the location information is needed </param>
+        /// <returns> location of the specific product </returns>
+        public async Task<string> GetLocationOfProduct(Guid productId)
         {
-            // Check Guid Empty / null.... whatever
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("Product id cannot be empty!");
+            }
 
-            // Create string variable
             string locationOfProduct = "";
 
-            // Container holen, wo das Product drin ist
             var container = _containerRepository.GetContainerByProductId(productId).Result;
 
             locationOfProduct = container.Name;
 
-            // Durchiterieren, bis der Parent null ist und nebenbei immer den string vervollständigen
             while (container.Parent != null)
             {
                 locationOfProduct = locationOfProduct + " - " + container.Parent.Name;
@@ -72,7 +77,7 @@ namespace InventoryOfThings.Services.ProductServices
                 container = container.Parent;
             }
 
-            return Task.Run(() => locationOfProduct);
+            return locationOfProduct;
         }
 
         public async Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR)
@@ -213,8 +218,7 @@ namespace InventoryOfThings.Services.ProductServices
                     IsWorking = productFromDatabase.IsWorking,
                     ShortDescription = productFromDatabase.ShortDescription,
                     IsAvailable = productFromDatabase.IsAvailable,
-                    Amount = productFromDatabase.Amount,
-                    LocationInformation = await GetLocationOfProduct(productFromDatabase.Id)
+                    Amount = productFromDatabase.Amount
                 };
                 products.Add(productDtoToAdd);
 

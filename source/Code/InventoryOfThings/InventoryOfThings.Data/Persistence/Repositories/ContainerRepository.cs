@@ -67,6 +67,11 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             return await this.Context.Containers.AnyAsync(o => o.QR.Equals(QR));
         }
 
+        /// <summary>
+        /// Queries the container by given productGuid and loads all dependencies (Products, Parents)
+        /// </summary>
+        /// <param name="productGuid"> product guid for which the container is needed </param>
+        /// <returns> the specific container object </returns>
         public async Task<Container> GetContainerByProductId(Guid productGuid)
         {
             return await this.Context.Containers
