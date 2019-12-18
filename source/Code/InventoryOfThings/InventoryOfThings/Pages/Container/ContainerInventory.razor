@@ -4,173 +4,30 @@
 @using Microsoft.Extensions.Primitives
 @inject IContainerReadService ContainerReadService
 
+<h4>Container</h4>
+
 <div>
     <a class="btn btn-success" href="container/create">Neuer Container</a>
+    <a button class="btn btn-primary" href="container/@_selectedItem.Id">Detail</a>
+    <a button class="btn btn-success" href="container/edit/@_selectedItem.Id">Edit</a>
+    <a button class="btn btn-danger" href="container/delete/@_selectedItem.Id">Delete</a>
 </div>
 
 <br />
 
-<h4>Container</h4>
 @if (_containersTask.IsCompleted)
 {
-    <GridComponent T="ContainerDto" Grid="@_gridContainers"></GridComponent>
+    <GridComponent T="ContainerDto" Grid="@_gridContainers" OnRowClicked="@ItemSelected" />
 }
 else
 {
     <p><em>Loading...</em></p>
 }
 
-@*@if (Products != null)
-    {
-
-        <div class="table-responsive">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>
-                            Aktionen
-                        </th>
-                        <th>
-                            Id
-                        </th>
-                        <th>
-                            Name
-                        </th>
-                        <th>
-                            IsWorking
-                        </th>
-                        <th>
-                            ShortDescription
-                        </th>
-                        <th>
-                            IsAvailable
-                        </th>
-                        <th>
-                            Amount
-                        </th>
-                        <th>
-                            Container
-                        </th>
-                        <th>
-                            Location
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var product in Products)
-                    {
-                        <tr>
-                            <td>
-                                <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
-                                <a button class="btn btn-success" href="product/edit/@product.Id">Edit</a>
-                                <a button class="btn btn-danger" href="product/delete/@product.Id">Delete</a>
-                            </td>
-                            <td>
-                                @product.Id
-                            </td>
-                            <td>
-                                @product.Name
-                            </td>
-                            <td>
-                                @product.IsWorking
-                            </td>
-                            <td>
-                                @product.ShortDescription
-                            </td>
-                            <td>
-                                @product.IsAvailable
-                            </td>
-                            <td>
-                                @product.Amount
-                            </td>
-                            <td>
-                                @ProductReadService.GetContainerByProductId(product.Id).Result.Name
-                            </td>
-                            <td>
-                                @ProductReadService.GetLocationOfProduct(product.Id).Result
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-    else
-    {
-        <p>Loading product data...</p>
-    }
-
-    <br />
-    <h4>Container</h4>
-
-    @if (Containers != null)
-    {
-
-        <div class="table-responsive">
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>
-                            Aktionen
-                        </th>
-                        <th>
-                            Id
-                        </th>
-                        <th>
-                            Container QR
-                        </th>
-                        <th>
-                            Parent ID
-                        </th>
-                        <th>
-                            Name
-                        </th>
-                        <th>
-                            ShortDescription
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var container in Containers)
-                    {
-                    <tr>
-                        <td>
-                            <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
-                            <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
-                            <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
-                        </td>
-                        <td>
-                            @container.Id
-                        </td>
-                        <td>
-                            @container.QR
-                        </td>
-                        <td>
-                            @container.ParentID
-                        </td>
-                        <td>
-                            @container.Name
-                        </td>
-                        <td>
-                            @container.ShortDescription
-                        </td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-    else
-    {
-        <p>Loading container data...</p>
-    }*@
-
-
-
 @code {
     private CGrid<ContainerDto> _gridContainers;
     private Task _containersTask;
-
+    private ContainerDto _selectedItem;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -198,13 +55,30 @@ else
             .WithMultipleFilters()
             .WithGridItemsCount()
             .Searchable(true, false)
-            .WithPaging(15);
+            .WithPaging(15)
+            .Selectable(true, true, false);
 
         // Set the CGrid
         _gridContainers = containersClient.Grid;
+        _selectedItem = new ContainerDto();
+
 
         // Set new items to Container Grid
         _containersTask = containersClient.UpdateGrid();
         await _containersTask;
+    }
+
+    protected void ItemSelected(object item)
+    {
+        if (item.GetType() == typeof(ContainerDto))
+        {
+            _selectedItem = (ContainerDto)item;
+        }
+        else
+        {
+            _selectedItem = null;
+        }
+
+        StateHasChanged();
     }
 }
