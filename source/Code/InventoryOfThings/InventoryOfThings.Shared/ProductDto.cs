@@ -32,5 +32,7 @@ namespace InventoryOfThings.Shared
         public string Picture { get; set; }
         
         public Guid? QR { get; set; }
+
+        public string Location { get; set; }
     }
 }

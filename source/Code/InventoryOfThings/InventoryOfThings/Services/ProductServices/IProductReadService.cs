@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using GridShared;
+using GridShared.Utility;
+using Microsoft.Extensions.Primitives;
 
 namespace InventoryOfThings.Services.ProductServices
 {
@@ -44,5 +47,7 @@ namespace InventoryOfThings.Services.ProductServices
 
         Task<string> GetLocationOfProduct(Guid productId);
 
+        Task<ItemsDTO<ProductDto>> GetProductsGridRowsAsync(Action<IGridColumnCollection<ProductDto>> columns,
+            QueryDictionary<StringValues> query);
     }
 }

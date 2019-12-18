@@ -3,11 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using GridMvc.Server;
+using GridShared;
+using GridShared.Utility;
 using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
 using Microsoft.AspNetCore.Connections;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Primitives;
 
 namespace InventoryOfThings.Services.ProductServices
 {
@@ -218,13 +223,31 @@ namespace InventoryOfThings.Services.ProductServices
                     IsWorking = productFromDatabase.IsWorking,
                     ShortDescription = productFromDatabase.ShortDescription,
                     IsAvailable = productFromDatabase.IsAvailable,
-                    Amount = productFromDatabase.Amount
+                    Amount = productFromDatabase.Amount,
+                    Location = await GetLocationOfProduct(productFromDatabase.Id)
                 };
                 products.Add(productDtoToAdd);
 
             }
 
             return products;
+        }
+
+        public async Task<ItemsDTO<ProductDto>> GetProductsGridRowsAsync(Action<IGridColumnCollection<ProductDto>> columns,
+            QueryDictionary<StringValues> query)
+        {
+            var server = new GridServer<ProductDto>(await GetProductsAsync(), new QueryCollection(query),
+                    true, "productsGrid", columns, 10)
+                .Sortable()
+                .Filterable()
+                .SetStriped(true)
+                .WithMultipleFilters()
+                .WithGridItemsCount()
+                .Searchable(true, false)
+                .WithPaging(15);
+
+            // return items to displays
+            return server.ItemsToDisplay;
         }
     }
 }

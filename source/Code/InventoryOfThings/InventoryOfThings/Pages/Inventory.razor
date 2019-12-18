@@ -3,6 +3,7 @@
 @using InventoryOfThings.Services.ProductServices
 @using InventoryOfThings.Services.ContainerServices;
 @using System.Threading
+@using Microsoft.Extensions.Primitives
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
 @inject IContainerReadService ContainerReadService
@@ -23,155 +24,198 @@
 
 <h4>Produkte</h4>
 
-@if (Products != null)
-{
+@*@if (Products != null)
+    {
 
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>
-                        Aktionen
-                    </th>
-                    <th>
-                        Id
-                    </th>
-                    <th>
-                        Name
-                    </th>
-                    <th>
-                        IsWorking
-                    </th>
-                    <th>
-                        ShortDescription
-                    </th>
-                    <th>
-                        IsAvailable
-                    </th>
-                    <th>
-                        Amount
-                    </th>
-                    <th>
-                        Container
-                    </th>
-                    <th>
-                        Location
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var product in Products)
-                {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>
+                            Aktionen
+                        </th>
+                        <th>
+                            Id
+                        </th>
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            IsWorking
+                        </th>
+                        <th>
+                            ShortDescription
+                        </th>
+                        <th>
+                            IsAvailable
+                        </th>
+                        <th>
+                            Amount
+                        </th>
+                        <th>
+                            Container
+                        </th>
+                        <th>
+                            Location
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Products)
+                    {
+                        <tr>
+                            <td>
+                                <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
+                                <a button class="btn btn-success" href="product/edit/@product.Id">Edit</a>
+                                <a button class="btn btn-danger" href="product/delete/@product.Id">Delete</a>
+                            </td>
+                            <td>
+                                @product.Id
+                            </td>
+                            <td>
+                                @product.Name
+                            </td>
+                            <td>
+                                @product.IsWorking
+                            </td>
+                            <td>
+                                @product.ShortDescription
+                            </td>
+                            <td>
+                                @product.IsAvailable
+                            </td>
+                            <td>
+                                @product.Amount
+                            </td>
+                            <td>
+                                @ProductReadService.GetContainerByProductId(product.Id).Result.Name
+                            </td>
+                            <td>
+                                @ProductReadService.GetLocationOfProduct(product.Id).Result
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p>Loading product data...</p>
+    }
+
+    <br />
+    <h4>Container</h4>
+
+    @if (Containers != null)
+    {
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>
+                            Aktionen
+                        </th>
+                        <th>
+                            Id
+                        </th>
+                        <th>
+                            Container QR
+                        </th>
+                        <th>
+                            Parent ID
+                        </th>
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            ShortDescription
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var container in Containers)
+                    {
                     <tr>
                         <td>
-                            <a button class="btn btn-primary" href="product/@product.Id">Detail</a>
-                            <a button class="btn btn-success" href="product/edit/@product.Id">Edit</a>
-                            <a button class="btn btn-danger" href="product/delete/@product.Id">Delete</a>
+                            <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
+                            <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
+                            <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
                         </td>
                         <td>
-                            @product.Id
+                            @container.Id
                         </td>
                         <td>
-                            @product.Name
+                            @container.QR
                         </td>
                         <td>
-                            @product.IsWorking
+                            @container.ParentID
                         </td>
                         <td>
-                            @product.ShortDescription
+                            @container.Name
                         </td>
                         <td>
-                            @product.IsAvailable
-                        </td>
-                        <td>
-                            @product.Amount
-                        </td>
-                        <td>
-                            @ProductReadService.GetContainerByProductId(product.Id).Result.Name
-                        </td>
-                        <td>
-                            @ProductReadService.GetLocationOfProduct(product.Id).Result
+                            @container.ShortDescription
                         </td>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p>Loading container data...</p>
+    }*@
+
+@if (_task.IsCompleted)
+{
+    <GridComponent T="ProductDto" Grid="@_grid"></GridComponent>
 }
 else
 {
-    <p>Loading product data...</p>
-}
-
-<br />
-<h4>Container</h4>
-
-@if (Containers != null)
-{
-
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>
-                        Aktionen
-                    </th>
-                    <th>
-                        Id
-                    </th>
-                    <th>
-                        Container QR
-                    </th>
-                    <th>
-                        Parent ID
-                    </th>
-                    <th>
-                        Name
-                    </th>
-                    <th>
-                        ShortDescription
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var container in Containers)
-                {
-                <tr>
-                    <td>
-                        <a button class="btn btn-primary" href="container/@container.Id">Detail</a>
-                        <a button class="btn btn-success" href="container/edit/@container.Id">Edit</a>
-                        <a button class="btn btn-danger" href="container/delete/@container.Id">Delete</a>
-                    </td>
-                    <td>
-                        @container.Id
-                    </td>
-                    <td>
-                        @container.QR
-                    </td>
-                    <td>
-                        @container.ParentID
-                    </td>
-                    <td>
-                        @container.Name
-                    </td>
-                    <td>
-                        @container.ShortDescription
-                    </td>
-                </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
-else
-{
-    <p>Loading container data...</p>
+    <p><em>Loading...</em></p>
 }
 
 @code {
     IList<ProductDto> Products;
     IList<ContainerDto> Containers;
+    private CGrid<ProductDto> _grid;
+    private Task _task;
 
+    protected override async Task OnParametersSetAsync()
+    {
+        Action<IGridColumnCollection<ProductDto>> columns = c =>
+        {
+            c.Add(o => o.Id);
+            c.Add(o => o.Name);
+            c.Add(o => o.IsWorking);
+            c.Add(o => o.IsAvailable);
+            c.Add(o => o.Description);
+            c.Add(o => o.ShortDescription);
+            c.Add(o => o.Amount);
+            c.Add(o => o.Location);
+        };
+
+        var query = new QueryDictionary<StringValues>();
+        query.Add("grid-page", "2");
+
+        var client = new GridClient<ProductDto>(q => ProductReadService.GetProductsGridRowsAsync(columns, q), query, false, "productGrid", columns)
+            .Sortable()
+            .Filterable()
+            .SetStriped(true)
+            .WithMultipleFilters()
+            .WithGridItemsCount()
+            .Searchable(true, false)
+            .WithPaging(15);
+
+        _grid = client.Grid;
+
+        // Set new items to grid
+        _task = client.UpdateGrid();
+        await _task;
+    }
 
     //protected override async Task OnAfterRenderAsync(bool firstRender)
     //{

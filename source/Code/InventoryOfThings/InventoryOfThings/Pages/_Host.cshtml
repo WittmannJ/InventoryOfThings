@@ -17,8 +17,9 @@
     <base href="/" />
     <link rel="manifest" href="manifest.json" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
-    
+
     <link href="~/css/blazor.css" rel="stylesheet" />
+    <link href="_content/GridBlazor/css/gridblazor.min.css" rel="stylesheet" />
     @Html.EmbeddedBlazorContent()
 </head>
 <body>
@@ -41,6 +42,8 @@
         });
     </script>
     <script>navigator.serviceWorker.register('service-worker.js');</script>
+    <script src="_content/GridBlazor/js/gridblazor.js"></script>
+
     @*<script src="js/interop.js"></script>*@
 </body>
 </html>
