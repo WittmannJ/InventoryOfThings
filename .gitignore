@@ -117,3 +117,6 @@ source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.0/Pr
 /source/Code/InventoryOfThings/InventoryOfThings.Shared/bin/Release/netstandard2.0
 source/Code/InventoryOfThings/.vscode/launch.json
 source/Code/InventoryOfThings/.vscode/tasks.json
+/source/Code/InventoryOfThings/InventoryOfThings/bin/Debug/netcoreapp3.1
+/source/Code/InventoryOfThings/InventoryOfThings.Data/bin/Debug/netcoreapp3.1
+/source/Code/InventoryOfThings/InventoryOfThings.Tests/bin/Debug/netcoreapp3.1
