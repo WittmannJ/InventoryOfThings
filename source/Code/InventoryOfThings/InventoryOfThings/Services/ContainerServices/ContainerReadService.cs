@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
+using GridMvc.Server;
+using GridShared;
+using GridShared.Utility;
 using InventoryOfThings.Data.Core;
-using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Shared;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Primitives;
 
 namespace InventoryOfThings.Services.ContainerServices
 {
@@ -101,22 +104,55 @@ namespace InventoryOfThings.Services.ContainerServices
         {
             List<ContainerDto> containers = new List<ContainerDto>();
 
-            var containersFromDatabase = await _containerRepository.GetAllAsync();
+            var containersFromDatabase = await _containerRepository.GetAllContainersWithDependenciesAsync();
 
-            foreach (var containerFromDatabase in containersFromDatabase)
+            try
             {
-                //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
-                var containerDtoToAdd = new ContainerDto
+                foreach (var containerFromDatabase in containersFromDatabase)
                 {
-                    Id = containerFromDatabase.Id,
-                    Name = containerFromDatabase.Name,
-                    ShortDescription = containerFromDatabase.ShortDescription,
-                    QR = containerFromDatabase.QR,
-                    ParentID = containerFromDatabase.ParentID
-                };
-                containers.Add(containerDtoToAdd);
+                    //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
+                    var containerDtoToAdd = new ContainerDto
+                    {
+                        Id = containerFromDatabase.Id,
+                        Name = containerFromDatabase?.Name,
+                        ShortDescription = containerFromDatabase?.ShortDescription,
+                        Description = containerFromDatabase?.Description,
+                        QR = containerFromDatabase?.QR,
+                        ParentID = containerFromDatabase?.ParentID,
+                        ParentQR = containerFromDatabase?.Parent?.QR
+                    };
+                    containers.Add(containerDtoToAdd);
+                }
             }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+            }
+            
             return containers;
+        }
+
+        /// <summary>
+        /// Creates a GridServer for ContainerDtos with specific configurations and returns the item to display.
+        /// </summary>
+        /// <param name="columns"> Specific columns which should be displayed </param>
+        /// <param name="query"> Specific query</param>
+        /// <returns> List of ContainerDtos which should be displayed </returns>
+        public async Task<ItemsDTO<ContainerDto>> GetContainersGridRowsAsync(Action<IGridColumnCollection<ContainerDto>> columns,
+            QueryDictionary<StringValues> query)
+        {
+            var server = new GridServer<ContainerDto>(await GetContainersAsync(), new QueryCollection(query),
+                    true, "containersGrid", columns, 10)
+                .Sortable()
+                .Filterable()
+                .SetStriped(true)
+                .WithMultipleFilters()
+                .WithGridItemsCount()
+                .Searchable(true, false)
+                .WithPaging(15);
+
+            // return items to displays
+            return server.ItemsToDisplay;
         }
 
     }
