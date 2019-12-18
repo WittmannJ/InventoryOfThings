@@ -5,3 +5,7 @@ Dieses vorgehen erfordert etwas Zeit/Arbeit, ist aber zur Zeit die beste Lösung
 Task 50: In Task 50 wurden Analysen unter anderem zur benötigten Hardwaren zum QR-Code drucken durchgeführt. Ob diese in Zukunft adaptiert werden, muss basierend auf den dann gewünschten Funktionen entschieden werden. Das durchschnittliche definierte Budget beläuft sich auf 200-300€ für die entsprechende Hardware.
 
 Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule möglich sei, selbstklebendes Papier/QR-Codes im speziellen zu bedrucken und drucken, nicht beantwortet.
+
+**Erstellen von QR-Codes:**
+1. GUID Erzeugen (zum Beispiel über Visual Studio)
+2. In beliebigen QR-Code Generator aus dem Internet die GUID als Text hinterlegen und den QR-Code erzeugen/speichern.
