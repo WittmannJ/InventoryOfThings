@@ -36,10 +36,7 @@
 
 <button class="btn btn-primary" @onclick="gotoAllProducts">Zurück</button>
 
-
 @code {
-
-
     // This property is set by the {productId} - part in the url
     // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
@@ -49,7 +46,7 @@
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/containerInventory");
     }
 
     bool errorMessage = true;
@@ -66,7 +63,6 @@
     {
         Container = await ContainerReadService.GetContainerByIdAsync(containerId);
     }
-
     
     public async void DeleteContainerAsync()
     {
@@ -89,6 +85,6 @@
 
     public async void gotoAllProducts()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/containerInventory");
     }
 }

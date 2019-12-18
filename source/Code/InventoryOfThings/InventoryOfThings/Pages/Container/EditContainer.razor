@@ -7,10 +7,7 @@
 @inject IJSRuntime JsRuntime
 @implements IDisposable
 
-
 <h3>Sie haben den folgenden Container zum Editieren ausgewählt:</h3>
-
-
 
 <EditForm Model="@container" OnValidSubmit="@UpdateContainerPls">
     <DataAnnotationsValidator />
@@ -57,7 +54,6 @@
 }
 <br />
 <button @onclick="goBack">Gehe zurück!</button>
-
 
 @code {
         // This property is set by the {productId} - part in the url
@@ -110,7 +106,7 @@
             container.ParentQR = new Guid(parentQrCode.ToLower());
 
             var success = await ContainerWriteService.UpdateContainerAsync(container);
-            NavigationManager.NavigateTo("/inventory");
+            NavigationManager.NavigateTo("/containerInventory");
         }
         catch (Exception e)
         {
@@ -120,12 +116,12 @@
 
     public async void gotoAllProducts()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/containerInventory");
     }
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/containerInventory");
     }
 
     public async void deactivateScanner()
