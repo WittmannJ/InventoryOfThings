@@ -118,8 +118,6 @@
                 product.QR = null;
             }
 
-            
-
             var ContainerGuid = new Guid(qrCodeContainer.ToLower());
 
             //Todo: ErrorHandling
@@ -129,7 +127,7 @@
                 var success = await ProductWriteService.CreateProductAsync(product, ContainerGuid);
                 if (success)
                 {
-                    NavigationManager.NavigateTo("/inventory");
+                    NavigationManager.NavigateTo("/productInventory");
                 }
             } catch (Exception e)
             {
@@ -145,13 +143,11 @@
         {
             message = "falsches QR-Format";
         }
-
-
     }
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/productInventory");
     }
 
     public async void deactivateScanner()

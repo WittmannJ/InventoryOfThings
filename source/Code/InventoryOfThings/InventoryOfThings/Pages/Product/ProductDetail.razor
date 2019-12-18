@@ -71,8 +71,6 @@
             }
         </div>
     }
-
-
 }
 
 @if (Message != null)
@@ -87,14 +85,7 @@
     <button class="btn btn-primary" @onclick="GotoAllProducts">Alle Produkte</button>
 </div>
 
-
-
-
-
-
 @code {
-
-
     // This property is set by the {productId} - part in the url
     // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
@@ -175,12 +166,11 @@
         {
             Message = "Fehler...";
         }
-
     }
 
     public async void GotoAllProducts()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/productInventory");
     }
 
     public void SimulateRfidCard()

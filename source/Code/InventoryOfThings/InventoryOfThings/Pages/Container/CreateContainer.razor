@@ -89,7 +89,6 @@
         }
     }
 
-
     async Task CreateContainerPls()
     {
         try
@@ -137,7 +136,7 @@
             try
             {
                 var success = await ContainerWriteService.CreateContainerAsync(container);
-                NavigationManager.NavigateTo("/inventory");
+                NavigationManager.NavigateTo("/containerInventory");
             }
             catch (Exception e)
             {
@@ -157,20 +156,11 @@
         {
             message = e.Message;
         }
-
-
     }
-
-    //async Task CreateProductPls()
-    //{
-
-    //    var success = await ContainerService.CreateContainerAsync(container);
-    //    NavigationManager.NavigateTo("/inventory");
-    //}
 
     public void goBack()
     {
-        NavigationManager.NavigateTo("/inventory");
+        NavigationManager.NavigateTo("/containerInventory");
     }
 
     public async void deactivateScanner()
