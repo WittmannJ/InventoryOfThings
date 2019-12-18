@@ -90,5 +90,13 @@ namespace InventoryOfThings.Data.Persistence.Repositories
                 .AnyAsync(r => r.ParentID == containerId);
 
         }
+
+        public async Task<List<Container>> GetAllContainersWithDependenciesAsync()
+        {
+            return await this.Context.Containers
+                .Include(r => r.Products)
+                .Include(r => r.Parent)
+                .ToListAsync();
+        }
     }
 }

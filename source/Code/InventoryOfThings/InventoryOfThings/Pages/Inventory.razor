@@ -23,6 +23,24 @@
 <br />
 
 <h4>Produkte</h4>
+@if (_productsTask.IsCompleted)
+{
+    <GridComponent T="ProductDto" Grid="@_gridProducts"></GridComponent>
+}
+else
+{
+    <p><em>Loading...</em></p>
+}
+
+<h4>Container</h4>
+@if (_containersTask.IsCompleted)
+{
+    <GridComponent T="ContainerDto" Grid="@_gridContainers"></GridComponent>
+}
+else
+{
+    <p><em>Loading...</em></p>
+}
 
 @*@if (Products != null)
     {
@@ -169,24 +187,21 @@
         <p>Loading container data...</p>
     }*@
 
-@if (_task.IsCompleted)
-{
-    <GridComponent T="ProductDto" Grid="@_grid"></GridComponent>
-}
-else
-{
-    <p><em>Loading...</em></p>
-}
+
 
 @code {
     IList<ProductDto> Products;
     IList<ContainerDto> Containers;
-    private CGrid<ProductDto> _grid;
-    private Task _task;
+    private CGrid<ProductDto> _gridProducts;
+    private CGrid<ContainerDto> _gridContainers;
+    private Task _productsTask;
+    private Task _containersTask;
+
 
     protected override async Task OnParametersSetAsync()
     {
-        Action<IGridColumnCollection<ProductDto>> columns = c =>
+        // Define columns for Products to display
+        Action<IGridColumnCollection<ProductDto>> productColumns = c =>
         {
             c.Add(o => o.Id);
             c.Add(o => o.Name);
@@ -198,10 +213,28 @@ else
             c.Add(o => o.Location);
         };
 
-        var query = new QueryDictionary<StringValues>();
-        query.Add("grid-page", "2");
+        // Define columns for Containers to display
+        Action<IGridColumnCollection<ContainerDto>> containersColumns = c =>
+        {
+            c.Add(o => o.Id);
+            c.Add(o => o.Name);
+            c.Add(o => o.QR);
+            c.Add(o => o.ParentID);
+            c.Add(o => o.ParentQR);
+            c.Add(o => o.ShortDescription);
+            c.Add(o => o.Description);
+        };
 
-        var client = new GridClient<ProductDto>(q => ProductReadService.GetProductsGridRowsAsync(columns, q), query, false, "productGrid", columns)
+        // Define Products query
+        var productQuery = new QueryDictionary<StringValues>();
+        productQuery.Add("grid-page", "2");
+
+        // Define Containers query
+        var containerQuery = new QueryDictionary<StringValues>();
+        containerQuery.Add("grid-page", "2");
+
+        // Create Products client
+        var productsClient = new GridClient<ProductDto>(q => ProductReadService.GetProductsGridRowsAsync(productColumns, q), productQuery, false, "productGrid", productColumns)
             .Sortable()
             .Filterable()
             .SetStriped(true)
@@ -210,11 +243,28 @@ else
             .Searchable(true, false)
             .WithPaging(15);
 
-        _grid = client.Grid;
+        // Create Containers client
+        var containersClient = new GridClient<ContainerDto>(q => ContainerReadService.GetContainersGridRowsAsync(containersColumns, q), containerQuery, false, "containerGrid", containersColumns)
+            .Sortable()
+            .Filterable()
+            .SetStriped(true)
+            .WithMultipleFilters()
+            .WithGridItemsCount()
+            .Searchable(true, false)
+            .WithPaging(15);
 
-        // Set new items to grid
-        _task = client.UpdateGrid();
-        await _task;
+        // Set the CGrid
+        _gridProducts = productsClient.Grid;
+        _gridContainers = containersClient.Grid;
+
+
+        // Set new items to Product Grid
+        _productsTask = productsClient.UpdateGrid();
+        await _productsTask;
+
+        // Set new items to Container Grid
+        _containersTask = containersClient.UpdateGrid();
+        await _containersTask;
     }
 
     //protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -225,15 +275,15 @@ else
     //    }
     //}
 
-    protected override async Task OnInitializedAsync()
-    {
-        await LoadData();
-    }
+    //protected override async Task OnInitializedAsync()
+    //{
+    //    await LoadData();
+    //}
 
-    async Task LoadData()
-    {
+    //async Task LoadData()
+    //{
 
-        Products = await ProductReadService.GetProductsAsync();
-        Containers = await ContainerReadService.GetContainersAsync();
-    }
+    //    Products = await ProductReadService.GetProductsAsync();
+    //    Containers = await ContainerReadService.GetContainersAsync();
+    //}
 }

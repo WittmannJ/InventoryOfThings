@@ -39,5 +39,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         Task<Container> GetContainerByProductId(Guid productGuid);
 
         Task<bool> ContainerIsAParentContainer(Guid containerId);
+
+        Task<List<Container>> GetAllContainersWithDependenciesAsync();
     }
 }

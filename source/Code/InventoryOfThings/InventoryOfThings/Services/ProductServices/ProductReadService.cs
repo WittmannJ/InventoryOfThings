@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using GridMvc.Server;
 using GridShared;
@@ -10,7 +8,6 @@ using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Shared;
-using Microsoft.AspNetCore.Connections;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Primitives;
 
@@ -213,26 +210,38 @@ namespace InventoryOfThings.Services.ProductServices
 
             var productsFromDatabase = await _productRepository.GetAllAsync();
 
-            foreach (Product productFromDatabase in productsFromDatabase)
+            try
             {
-                //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
-                var productDtoToAdd = new ProductDto
+                foreach (Product productFromDatabase in productsFromDatabase)
                 {
-                    Id = productFromDatabase.Id,
-                    Name = productFromDatabase.Name,
-                    IsWorking = productFromDatabase.IsWorking,
-                    ShortDescription = productFromDatabase.ShortDescription,
-                    IsAvailable = productFromDatabase.IsAvailable,
-                    Amount = productFromDatabase.Amount,
-                    Location = await GetLocationOfProduct(productFromDatabase.Id)
-                };
-                products.Add(productDtoToAdd);
-
+                    //Id, Name, IsWorking, ShortDescription, IsAvailable, Amount
+                    var productDtoToAdd = new ProductDto
+                    {
+                        Id = productFromDatabase.Id,
+                        Name = productFromDatabase.Name,
+                        IsWorking = productFromDatabase.IsWorking,
+                        ShortDescription = productFromDatabase.ShortDescription,
+                        IsAvailable = productFromDatabase.IsAvailable,
+                        Amount = productFromDatabase.Amount,
+                        Location = await GetLocationOfProduct(productFromDatabase.Id)
+                    };
+                    products.Add(productDtoToAdd);
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
             }
 
             return products;
         }
 
+        /// <summary>
+        /// Creates a GridServer for ProductDtos with specific configurations and returns the item to display.
+        /// </summary>
+        /// <param name="columns"> Specific columns which should be displayed </param>
+        /// <param name="query"> Specific query</param>
+        /// <returns> List of ProductDtos which should be displayed </returns>
         public async Task<ItemsDTO<ProductDto>> GetProductsGridRowsAsync(Action<IGridColumnCollection<ProductDto>> columns,
             QueryDictionary<StringValues> query)
         {
