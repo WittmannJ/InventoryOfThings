@@ -1,23 +1,24 @@
 ﻿@page "/productInventory"
 @using InventoryOfThings.Services.ProductServices
 @using Microsoft.Extensions.Primitives
+@inject NavigationManager NavigationManager
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
 
 <h4>Produkte</h4>
 
 <div>
-    <a class="btn btn-success" href="product/create">Neues Produkt!</a>
-    <a button class="btn btn-primary" href="product/@_selectedItem.Id" >Detail</a>
-    <a button class="btn btn-success" href="product/edit/@_selectedItem.Id">Edit</a>
-    <a button class="btn btn-danger" href="product/delete/@_selectedItem.Id">Delete</a>
+    <button class="btn btn-success" @onclick="NavigateToCreate">Neues Produkt</button>
+    <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
+    <button class="btn btn-success" disabled="@_isDisabled" @onclick="NavigateToEdit">Edit</button>
+    <button class="btn btn-danger" disabled="@_isDisabled" @onclick="NavigateToDelete">Delete</button>
 </div>
 
 <br />
 
 @if (_productsTask.IsCompleted)
 {
-    <GridComponent T="ProductDto" Grid="@_gridProducts" OnRowClicked="@ItemSelected"/>
+    <GridComponent T="ProductDto" Grid="@_gridProducts" OnRowClicked="@ItemSelected" />
 }
 else
 {
@@ -28,6 +29,8 @@ else
     private CGrid<ProductDto> _gridProducts;
     private Task _productsTask;
     private ProductDto _selectedItem;
+    private bool _isDisabled = true;
+
 
     protected override async Task OnParametersSetAsync()
     {
@@ -73,12 +76,34 @@ else
         if (item.GetType() == typeof(ProductDto))
         {
             _selectedItem = (ProductDto)item;
+            _isDisabled = false;
         }
         else
         {
             _selectedItem = null;
+            _isDisabled = true;
         }
 
         StateHasChanged();
+    }
+
+    public void NavigateToCreate()
+    {
+        NavigationManager.NavigateTo("/product/create");
+    }
+
+    public void NavigateToEdit()
+    {
+        NavigationManager.NavigateTo("/product/edit/" + @_selectedItem.Id);
+    }
+
+    public void NavigateToDetails()
+    {
+        NavigationManager.NavigateTo("/product/" + @_selectedItem.Id);
+    }
+
+    public void NavigateToDelete()
+    {
+        NavigationManager.NavigateTo("/product/delete/" + @_selectedItem.Id);
     }
 }

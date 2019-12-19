@@ -2,15 +2,16 @@
 @using InventoryOfThings.Services.ContainerServices;
 @using InventoryOfThings.Services.ProductServices
 @using Microsoft.Extensions.Primitives
+@inject NavigationManager NavigationManager
 @inject IContainerReadService ContainerReadService
 
 <h4>Container</h4>
 
 <div>
-    <a class="btn btn-success" href="container/create">Neuer Container</a>
-    <a button class="btn btn-primary" href="container/@_selectedItem.Id">Detail</a>
-    <a button class="btn btn-success" href="container/edit/@_selectedItem.Id">Edit</a>
-    <a button class="btn btn-danger" href="container/delete/@_selectedItem.Id">Delete</a>
+    <button class="btn btn-success" @onclick="NavigateToCreate">Neuer Container</button>
+    <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
+    <button class="btn btn-success" disabled="@_isDisabled" @onclick="NavigateToEdit">Edit</button>
+    <button class="btn btn-danger" disabled="@_isDisabled" @onclick="NavigateToDelete">Delete</button>
 </div>
 
 <br />
@@ -28,6 +29,7 @@ else
     private CGrid<ContainerDto> _gridContainers;
     private Task _containersTask;
     private ContainerDto _selectedItem;
+    private bool _isDisabled = true;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -62,7 +64,6 @@ else
         _gridContainers = containersClient.Grid;
         _selectedItem = new ContainerDto();
 
-
         // Set new items to Container Grid
         _containersTask = containersClient.UpdateGrid();
         await _containersTask;
@@ -73,12 +74,34 @@ else
         if (item.GetType() == typeof(ContainerDto))
         {
             _selectedItem = (ContainerDto)item;
+            _isDisabled = false;
         }
         else
         {
             _selectedItem = null;
+            _isDisabled = true;
         }
 
         StateHasChanged();
+    }
+
+    public void NavigateToCreate()
+    {
+        NavigationManager.NavigateTo("/container/create");
+    }
+
+    public void NavigateToEdit()
+    {
+        NavigationManager.NavigateTo("/container/edit/" + @_selectedItem.Id);
+    }
+
+    public void NavigateToDetails()
+    {
+        NavigationManager.NavigateTo("/container/" + @_selectedItem.Id);
+    }
+
+    public void NavigateToDelete()
+    {
+        NavigationManager.NavigateTo("/container/delete/" + @_selectedItem.Id);
     }
 }
