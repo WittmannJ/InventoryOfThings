@@ -17,7 +17,7 @@ FROM build AS publish
 WORKDIR /app/InventoryOfThings
 RUN dotnet publish -c Release -o out
 
-FROM mcr.microsoft.com/dotnet/core/aspnet:3.0 AS runtime
+FROM mcr.microsoft.com/dotnet/core/aspnet:3.1 AS runtime
 WORKDIR /app
 RUN mkdir database
 COPY --from=publish /app/InventoryOfThings/out ./
