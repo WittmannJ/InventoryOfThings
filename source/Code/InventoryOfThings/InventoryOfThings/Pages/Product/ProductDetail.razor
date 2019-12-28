@@ -1,4 +1,10 @@
 ﻿@page "/product/{productId:guid}"
+
+@using InventoryOfThings.Store.App
+@using Blazor.Fluxor
+@inherits Blazor.Fluxor.Components.FluxorComponent
+@inject IState<AppState> AppState
+
 @using InventoryOfThings.Services
 @using InventoryOfThings.Services.ProductServices
 @inject IProductReadService ProductReadService
@@ -7,7 +13,7 @@
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
 
-
+<p>@AppState.Value.currentRfidTagId</p>
 <p>Is open: @dialogIsOpen</p>
 
 <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
@@ -52,7 +58,7 @@
 
     <br />
 
-    @if (String.IsNullOrEmpty(rfidTagId))
+    @if (String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
     {
         <strong>Lege deinen Studentenausweis auf den Rfid-Scanner um dieses Item ausleihen zu können.</strong>
     }
@@ -81,6 +87,7 @@
 }
 <div>
     <ProductDetailOperations />
+    <Counter />
     <button class="btn btn-warning" @onclick="HelpWithRentingAProduct">Hilfe</button>
     <button class="btn btn-primary" @onclick="GotoAllProducts">Alle Produkte</button>
 </div>
@@ -103,15 +110,23 @@
 
     protected override void OnInitialized()
     {
-        RfidReaderService.OnChange += OnRfidTagIdChange;
+        base.OnInitialized();
+        AppState.Subscribe(this);
+        //RfidReaderService.OnChange += OnRfidTagIdChange;
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
     }
 
     private void OnRfidTagIdChange()
     {
+
         rfidTagId = RfidReaderService.getLastScannedRfidId();
         if (!String.IsNullOrEmpty(rfidTagId))
         {
-            dialogIsOpen = false;
+            if (rfidTagId.Contains("[ProductDetail]"))
+            {
+                dialogIsOpen = false;
+            }
+
         }
         StateHasChanged();
     }

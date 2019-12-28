@@ -2,14 +2,34 @@
 @using InventoryOfThings.Services
 @inject IRfidReaderService RfidReaderService
 
+@using  InventoryOfThings.Store.App
+@using Blazor.Fluxor
+@inherits Blazor.Fluxor.Components.FluxorComponent
+@inject IState<AppState> AppState
+
+
+@using MatBlazor
 
 <h1>hi</h1>
+<MatDialog @bind-IsOpen="isOpen" Style="align:center">
+    <MatDialogTitle style="margin:auto">SCANNER-ALARM</MatDialogTitle>
+    <MatDialogContent>
+        <p>derp</p>
+    </MatDialogContent>
+    <MatDialogActions>
+        <MatButton Raised="true" OnClick="@(e => { isOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+    </MatDialogActions>
+</MatDialog>
+
+<p>@AppState.Value.currentRfidTagId</p>
 
 @RfidId
 
 <button @onclick="getLastScannedRfid">Get Data from background worker</button>
 
 @code{
+
+    public bool isOpen { get; set; } = true;
     public string RfidId { get; set; }
 
     public void getLastScannedRfid()

@@ -33,14 +33,16 @@
     <script src="~/js/site.js"></script>
     <script src="~/js/jquery.scannerdetection.js"></script>
     <script src="~/js/blazorScanner.js"></script>
-    <script src="~/_framework/blazor.server.js" autostart="false"></script>
-    <script>
-        Blazor.start({
-            configureSignalR: function (builder) {
-                builder.withUrl('/_blazor');
-            }
-        });
-    </script>
+    <script src="_content/Blazor.Fluxor/index.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+    @*<script src="~/_framework/blazor.server.js" autostart="false"></script>
+        <script>
+            Blazor.start({
+                configureSignalR: function (builder) {
+                    builder.withUrl('/_blazor');
+                }
+            });
+        </script>*@
     <script>navigator.serviceWorker.register('service-worker.js');</script>
     <script src="_content/GridBlazor/js/gridblazor.js"></script>
 

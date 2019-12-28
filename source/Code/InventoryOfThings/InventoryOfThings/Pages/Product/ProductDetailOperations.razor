@@ -11,6 +11,29 @@
 
     bool rfidTagHasRealValue = true;
 
+    //string rfidTagId = String.Empty;
+
+    //protected override void OnInitialized()
+    //{
+    //    RfidReaderService.OnChange += OnRfidTagIdChange;
+    //    rfidTagId = RfidReaderService.getLastScannedRfidId();
+    //}
+
+    //private void OnRfidTagIdChange()
+    //{
+
+    //    rfidTagId = RfidReaderService.getLastScannedRfidId();
+    //    if (!String.IsNullOrEmpty(rfidTagId))
+    //    {
+    //        if (!rfidTagId.Contains("[ProductDetail]"))
+    //        {            
+    //            RfidReaderService.SaveRfidId("[ProductDetail]" + rfidTagId);
+    //        }
+
+    //    }
+    //    StateHasChanged();
+    //}
+
     void SimulateRfidCard()
     {
         if (rfidTagHasRealValue)

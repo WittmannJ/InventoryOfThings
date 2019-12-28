@@ -22,8 +22,8 @@ namespace InventoryOfThings.BackgroundWorker
         private int executionCount = 0;
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
-        //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
-        private readonly SerialPort port = new SerialPort("/dev/ttyACM0", 9600);
+        private readonly SerialPort port = new SerialPort("COM1", 9600, Parity.None, 8, StopBits.Two);
+        //private readonly SerialPort port = new SerialPort("/dev/ttyACM0", 9600);
         
 
         public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
