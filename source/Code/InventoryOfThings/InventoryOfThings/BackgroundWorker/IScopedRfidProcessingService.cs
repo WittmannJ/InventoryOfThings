@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.IO.Ports;
+using System.IO;
 
 namespace InventoryOfThings.BackgroundWorker
 {
@@ -45,17 +46,36 @@ namespace InventoryOfThings.BackgroundWorker
             var bufferSize = port.BytesToRead;
             if (bufferSize >= 4)
             {
+                if (!this.port.IsOpen) return;
                 //byte[] data = new byte[bufferSize];
                 //port.Read(data, 0, bufferSize);
-                var data = port.ReadLine();
-
-                if (data.Equals("\r"))
+                string line = string.Empty;
+                try
                 {
-                    return;
+                    line = port.ReadLine();
+                    port.DiscardInBuffer();
+                    line = line.Trim();
+                    if (line.Equals("\r"))
+                    {
+                        return;
+                    }
+
+                    this.rfidReaderService.SaveRfidId("" + line);
+                    _logger.LogInformation($"Saved the RfidId: {line} in the rfidReaderService");
+
+                    //process your data if it is "DATA C", otherwise ignore
                 }
+                catch (IOException ex)
+                {
+                    //process any errors
+                    _logger.LogError(ex.StackTrace);
+                }
+
+                //var data = port.ReadLine();
+
+                
                 //UInt32 result = BitConverter.ToUInt32(data, 0);
-                this.rfidReaderService.SaveRfidId("" + data);
-                _logger.LogInformation($"Saved the RfidId: {data} in the rfidReaderService");
+                
 
 
             }
