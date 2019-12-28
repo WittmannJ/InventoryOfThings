@@ -12,7 +12,7 @@ namespace InventoryOfThings.Store.App
         public override AppState Reduce(AppState state, RfidScanAction action)
         {
             //return new AppState(state.currentRfidTagId);
-            return new AppState($"{Guid.NewGuid()}");
+            return new AppState($"{action.newRfidTagId}");
 
         }
     }

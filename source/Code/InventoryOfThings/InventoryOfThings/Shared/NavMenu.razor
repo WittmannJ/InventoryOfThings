@@ -1,7 +1,8 @@
 ﻿@using  InventoryOfThings.Store.App
 @using Blazor.Fluxor
-@inject IState<AppState> AppState
 @inherits Blazor.Fluxor.Components.FluxorComponent
+@inject IState<AppState> AppState
+@inject IDispatcher  Dispatcher
 
 <div class="top-row pl-4 navbar navbar-dark">
     <a class="navbar-brand" href="">Digital Inventory</a>
@@ -14,11 +15,11 @@
 
     @if (String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
     {
-        <span class="badge badge-secondary">Ausleihen inaktiv</span>
+        <span class="badge badge-secondary" >Ausleihen inaktiv</span>
     }
     else
     {
-        <span class="badge badge-success">Ausleihen aktiv</span>
+        <span class="badge badge-success" @onclick="RfidReset">Ausleihen aktiv</span>
     }
     <ul class="nav flex-column">
         <li class="nav-item px-3">
@@ -55,6 +56,11 @@
     void ToggleNavMenu()
     {
         collapseNavMenu = !collapseNavMenu;
+    }
+
+    void RfidReset()
+    {
+        Dispatcher.Dispatch(new RfidResetAction());
     }
 
 }

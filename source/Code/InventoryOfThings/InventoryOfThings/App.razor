@@ -59,7 +59,7 @@
     {
 
         rfidTagId = RfidReaderService.getLastScannedRfidId();
-        Dispatcher.Dispatch(new RfidScanAction());
+        Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
         //StateHasChanged();
         //if (!String.IsNullOrEmpty(rfidTagId))
         //{

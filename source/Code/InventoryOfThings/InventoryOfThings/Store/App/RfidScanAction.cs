@@ -8,6 +8,11 @@ namespace InventoryOfThings.Store.App
 {
     public class RfidScanAction
     {
-        
+        public string newRfidTagId { get; }
+        public RfidScanAction(string newRfidTagId)
+        {
+            this.newRfidTagId = newRfidTagId;
+        }
+
     }
 }
