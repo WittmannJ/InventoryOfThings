@@ -14,8 +14,8 @@ namespace InventoryOfThings.Services.ProductServices
         Task<bool> AddProductToContainer(Guid productId, Guid containerId);
         Task<bool> UpdateProductAsync(ProductDto productToUpdate);
         Task<bool> DeleteProductAsync(Guid productId);
-        Task<bool> ReturnProduct(Guid id);
-        Task<bool> RentProduct(Guid id);
+        Task<bool> ReturnProduct(Guid id, int amountToReturn);
+        Task<bool> RentProduct(Guid id, int amountToRent);
         bool RemoveProductFromContainer(ref Container container, Guid productId);
     }
 }

@@ -109,7 +109,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -153,7 +154,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -203,7 +205,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -259,7 +262,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -323,7 +327,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -387,7 +392,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -455,7 +461,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -523,7 +530,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -590,7 +598,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -1273,7 +1282,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             // act
             Func<Task> act = (
-                async () => await productWriteService.RentProduct(testGuid)
+                async () => await productWriteService.RentProduct(testGuid, 1)
             );
 
             // Assert
@@ -1310,14 +1319,14 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return false;
             });
 
             // Act + Assert
-            Assert.False(await productWriteService.RentProduct(testGuid));
+            Assert.False(await productWriteService.RentProduct(testGuid, 2));
         }
 
         /// <summary>
@@ -1336,7 +1345,7 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return true;
@@ -1349,7 +1358,7 @@ namespace InventoryOfThings.Tests.UnitTests
             });
 
             // Act + Assert
-            Assert.False(await productWriteService.RentProduct(testGuid));
+            Assert.False(await productWriteService.RentProduct(testGuid, 2));
         }
 
         /// <summary>
@@ -1368,7 +1377,7 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.RentProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return true;
@@ -1381,7 +1390,7 @@ namespace InventoryOfThings.Tests.UnitTests
             });
 
             // Act + Assert
-            Assert.True(await productWriteService.RentProduct(testGuid));
+            Assert.True(await productWriteService.RentProduct(testGuid, 2));
         }
         #endregion
 
@@ -1453,7 +1462,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             // act
             Func<Task> act = (
-                async () => await productWriteService.ReturnProduct(testGuid)
+                async () => await productWriteService.ReturnProduct(testGuid, 0)
             );
 
             // Assert
@@ -1477,14 +1486,14 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return false;
             });
 
             // Act + Assert
-            Assert.False(await productWriteService.ReturnProduct(testGuid));
+            Assert.False(await productWriteService.ReturnProduct(testGuid, 1));
         }
 
         /// <summary>
@@ -1503,7 +1512,7 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return true;
@@ -1516,7 +1525,7 @@ namespace InventoryOfThings.Tests.UnitTests
             });
 
             // Act + Assert
-            Assert.False(await productWriteService.ReturnProduct(testGuid));
+            Assert.False(await productWriteService.ReturnProduct(testGuid, 2));
         }
 
         /// <summary>
@@ -1535,7 +1544,7 @@ namespace InventoryOfThings.Tests.UnitTests
             var productReadServiceMock = new Mock<IProductReadService>();
             var productWriteService = new ProductWriteService(uowMock.Object, containerRepoMock.Object, productRepoMock.Object, productReadServiceMock.Object);
 
-            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>())).Returns(async () =>
+            productRepoMock.Setup(x => x.ReturnProduct(It.IsAny<Guid>(), It.IsAny<int>())).Returns(async () =>
             {
                 await Task.Yield();
                 return true;
@@ -1548,7 +1557,7 @@ namespace InventoryOfThings.Tests.UnitTests
             });
 
             // Act + Assert
-            Assert.True(await productWriteService.ReturnProduct(testGuid));
+            Assert.True(await productWriteService.ReturnProduct(testGuid, 2));
         }
         #endregion
 

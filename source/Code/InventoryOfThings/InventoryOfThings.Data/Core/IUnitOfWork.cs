@@ -10,6 +10,8 @@ namespace InventoryOfThings.Data.Core
         IProductRepository Products { get; }
 
         IContainerRepository Containers { get; }
+
+        ITransactionRepository Transactions { get; }
         #endregion
 
         bool IsContextDisabled { get; }

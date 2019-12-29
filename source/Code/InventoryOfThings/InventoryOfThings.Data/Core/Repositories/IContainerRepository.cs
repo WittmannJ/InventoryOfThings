@@ -22,12 +22,6 @@ namespace InventoryOfThings.Data.Core.Repositories
         /// <param name="container">Container object which should be updated in the database</param>
         void UpdateContainer(ContainerDto container);
 
-        /// <summary>
-        /// Deletes the given container from the database
-        /// </summary>
-        /// <param name="container">Container object which should be deleted from the database</param>
-        void DeleteContainer(ContainerDto container);
-
         void AssignParentOfContainer(ContainerDto childContainer, ContainerDto parentContainer);
 
         Task<Container> GetContainerById(Guid containerId);

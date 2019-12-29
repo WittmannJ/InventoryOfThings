@@ -9,14 +9,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryOfThings.Data.Migrations
 {
     [DbContext(typeof(InventoryOfThingsContext))]
-    [Migration("20191108104430_InitialDbSchema")]
+    [Migration("20191229150354_InitialDbSchema")]
     partial class InitialDbSchema
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0");
+                .HasAnnotation("ProductVersion", "3.1.0");
 
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
@@ -67,7 +67,10 @@ namespace InventoryOfThings.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("Amount")
+                    b.Property<int>("AmountAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AmountRent")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
@@ -96,6 +99,34 @@ namespace InventoryOfThings.Data.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Transaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RfidTagId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("TimeStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TransactionType")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Transactions");
+                });
+
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
                     b.HasOne("InventoryOfThings.Data.Core.Domain.Container", "Parent")
@@ -111,6 +142,15 @@ namespace InventoryOfThings.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Transaction", b =>
+                {
                     b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")

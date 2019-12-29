@@ -20,12 +20,15 @@ namespace InventoryOfThings.Data.Persistence
 
             Products = new ProductRepository(this.context);
             Containers = new ContainerRepository(this.context);
+            Transactions = new TransactionRepository(this.context);
         }
 
         #region Repository for each table
         public IProductRepository Products { get; private set; }
 
         public IContainerRepository Containers { get; private set; }
+
+        public ITransactionRepository Transactions { get; private set; }
         #endregion
 
         #region Methods

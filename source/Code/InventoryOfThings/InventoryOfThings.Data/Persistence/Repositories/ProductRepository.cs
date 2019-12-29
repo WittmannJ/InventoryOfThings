@@ -38,14 +38,14 @@ namespace InventoryOfThings.Data.Persistence.Repositories
         }
 
         /// <summary>
-        /// Change the status of the given product.
-        /// In this case we rent the product from the inventory (Product.IsAvailable = false) and thus is not available anymore.
+        /// Changes the amount of the product (available, rent) based on the given amountToRent
         /// </summary>
         /// <param name="id"> identifier of the specific product. </param>
+        /// <param name="amountToRent"> amount of the given products which should be rent. </param>
         /// <returns>   true => operation successful
         ///             false => operation failed (Product couldn`t be found, status mismatch) 
         /// </returns>
-        public async Task<bool> RentProduct(Guid id)
+        public async Task<bool> RentProduct(Guid id, int amountToRent)
         {
             var product = await this.Context.Set<Product>().FindAsync(id);
 
@@ -53,26 +53,32 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             {
                 return false;
             }
-            else if (product.IsAvailable)
+            
+            if (product.AmountAvailable >= amountToRent)
             {
-                product.IsAvailable = false;
-                //TODO: Testen, ob das funktioniert - eventuell auch mit EDIT möglich
+                product.AmountRent = product.AmountRent + amountToRent;
+                product.AmountAvailable = product.AmountAvailable - amountToRent;
+
+                if (product.AmountAvailable == 0)
+                {
+                    product.IsAvailable = false;
+                }
+
                 this.Context.Update(product);
                 return true;
             }
-
             return false;
         }
 
         /// <summary>
-        /// Change the status of the given product.
-        /// In this case we are returning the product back to the inventory (Product.IsAvailable = true) and thus its available again.
+        /// Changes the amount of the product (available, rent) based on the given amountToRent
         /// </summary>
         /// <param name="id"> identifier of the specific product. </param>
+        /// <param name="amountToReturn"> amount of the given products which should be returned. </param>
         /// <returns>   true => operation successful
         ///             false => operation failed (Product couldn`t be found, status mismatch) 
         /// </returns>
-        public async Task<bool> ReturnProduct(Guid id)
+        public async Task<bool> ReturnProduct(Guid id, int amountToReturn)
         {
             var product = await this.Context.Set<Product>().FindAsync(id);
 
@@ -80,13 +86,19 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             {
                 return false;
             }
-            else if (!product.IsAvailable)
+
+            if (product.AmountRent >= amountToReturn)
             {
-                product.IsAvailable = true;
+                product.AmountAvailable = product.AmountAvailable + amountToReturn;
+                product.AmountRent = product.AmountRent - amountToReturn;
+
+                if (product.AmountAvailable > 0)
+                {
+                    product.IsAvailable = true;
+                }
                 this.Context.Update(product);
                 return true;
             }
-
             return false;
         }
 
@@ -105,7 +117,8 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             product.ShortDescription = productWithChanges.ShortDescription;
             product.IsWorking = productWithChanges.IsWorking;
             product.IsAvailable = productWithChanges.IsAvailable;
-            product.Amount = productWithChanges.Amount;
+            product.AmountAvailable = productWithChanges.AmountAvailable;
+            product.AmountRent = productWithChanges.AmountRent;
             product.Picture = productWithChanges.Picture;
             product.QR = productWithChanges.QR;
 

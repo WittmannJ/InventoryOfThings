@@ -5,13 +5,17 @@
 @inherits Blazor.Fluxor.Components.FluxorComponent
 @inject IState<AppState> AppState
 
+@using InventoryOfThings.Data.Core.Domain
 @using InventoryOfThings.Services
 @using InventoryOfThings.Services.ProductServices
+@using InventoryOfThings.Services.TransactionService
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
+@inject ITransactionWriteService TransactionWriteService
 @inject NavigationManager NavigationManager
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
+@using TransactionType = InventoryOfThings.Data.Core.Domain.TransactionType
 
 <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
     <MatDialogTitle style="margin:auto">SCANNER-ALARM</MatDialogTitle>
@@ -47,33 +51,75 @@
         }
     </div>
     <div>
-        Anzahl: @Product.Amount
+        Verfügbare Menge: @Product.AmountAvailable
+    </div>
+    <div>
+        Ausgeliehene Menge: @Product.AmountRent
     </div>
     <div>
         Location : @ProductReadService.GetLocationOfProduct(productId).Result
     </div>
 
     <br />
+    <br />
+    <br />
+    <br />
 
-    @if (String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
-    {
-        <strong>Lege deinen Studentenausweis auf den Rfid-Scanner um dieses Item ausleihen zu können.</strong>
-    }
-    else
-    {
-        <div>
-            Status: @if (Product.IsAvailable)
+    <button @onclick="OpenRentProductPopUp" disabled="@_isRentable">ausleihen</button>
+    <button @onclick="OpenReturnProductPopUp" disabled="@_isReturnable">zurückgeben</button>
+
+    <MatDialog @bind-IsOpen="@_rentDialogIsOpen" Style="align:center">
+        <MatDialogTitle style="margin:auto">Rent Product: @Product.Name</MatDialogTitle>
+        <MatDialogContent>
+            <EditForm Model="@Product">
+                <DataAnnotationsValidator />
+                <label>Verfügbare Menge: @Product.AmountAvailable</label>
+                <div class="form-field">
+                    <label>Amount to Rent:</label>
+                    <div>
+                        <InputNumber @bind-Value="@_amountToRent"/>
+                    </div>
+                </div>
+            </EditForm>
+            <label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>
+            @if (RentProductMessage != null)
             {
-                <a>verfügbar</a>
-                <button @onclick="RentProduct">ausleihen</button>
+                <div class="alert alert-danger" role="alert">
+                    @RentProductMessage
+                </div>
             }
-            else
+        </MatDialogContent>
+        <MatDialogActions>
+            <MatButton Raised="true" OnClick="RentProduct" style="background-color:red; margin:auto">OK</MatButton>
+            <MatButton Raised="true" OnClick="@(e => { _rentDialogIsOpen = false; })" style="background-color:red; margin:auto">Cancel</MatButton>
+        </MatDialogActions>
+    </MatDialog>
+
+    <MatDialog @bind-IsOpen="@_returnDialogIsOpen" Style="align:center">
+        <MatDialogTitle style="margin:auto">Return Product @Product.Name</MatDialogTitle>
+        <MatDialogContent>
+            <EditForm Model="@Product">
+                <DataAnnotationsValidator />
+                <div class="form-field">
+                    <label>Amount to Return:</label>
+                    <div>
+                        <InputNumber @bind-Value="@_amountToReturn" />
+                    </div>
+                </div>
+            </EditForm>
+            <label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>
+            @if (ReturnProductMessage != null)
             {
-                <a>ausgeliehen</a>
-                <button @onclick="ReturnProduct">zurückgeben</button>
+                <div class="alert alert-danger" role="alert">
+                    @ReturnProductMessage
+                </div>
             }
-        </div>
-    }
+        </MatDialogContent>
+        <MatDialogActions>
+            <MatButton Raised="true" OnClick="ReturnProduct" style="background-color:red; margin:auto">OK</MatButton>
+            <MatButton Raised="true" OnClick="@(e => { _returnDialogIsOpen = false; })" style="background-color:red; margin:auto">Cancel</MatButton>
+        </MatDialogActions>
+    </MatDialog>
 }
 
 @if (Message != null && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
@@ -96,16 +142,20 @@
     // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid productId { get; set; }
-
     public string Message { get; set; }
-
+    public string RentProductMessage { get; set; }
+    public string ReturnProductMessage { get; set; }
     ProductDto Product = new ProductDto();
-
-    bool dialogIsOpen = false;
-
     string Fehlernachricht = String.Empty;
-
     string rfidTagId = String.Empty;
+    bool _isRentable;
+    bool _isReturnable;
+    int _amountToRent = 1;
+    int _amountToReturn = 1;
+    string _transactionMessage = String.Empty;
+
+    bool _rentDialogIsOpen = false;
+    bool _returnDialogIsOpen = false;
 
     protected override void OnInitialized()
     {
@@ -154,44 +204,128 @@
         
     }
 
-    private void HelpWithRentingAProduct()
-    {
-        dialogIsOpen = true;
-        Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
-        StateHasChanged();
-    }
+    //private void HelpWithRentingAProduct()
+    //{
+    //    dialogIsOpen = true;
+    //    Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
+    //    StateHasChanged();
+    //}
 
     public async void RentProduct()
     {
         //check if there is a Rfid-Card placed on the scanner which contains a RfidTag-Id
 
-        rfidTagId = RfidReaderService.getLastScannedRfidId();
-        if (String.IsNullOrEmpty(rfidTagId))
+        //rfidTagId = RfidReaderService.getLastScannedRfidId();
+        //if (String.IsNullOrEmpty(rfidTagId))
+        //{
+        //    dialogIsOpen = true;
+        //    Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
+        //    return;
+        //}
+
+        if (_amountToRent > Product.AmountAvailable)
         {
-            dialogIsOpen = true;
-            Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
+            RentProductMessage = "You cannot rent more products than are available!";
             return;
         }
 
-        var success = await ProductWriteService.RentProduct(Product.Id);
-        if (success)
+        if (_amountToRent < 0)
         {
-            Product.IsAvailable = false;
-            Message = "Produkt wurde erfolgreich ausgeliehen!";
+            RentProductMessage = "You cannot rent a negative amount of products!";
+            return;
+        }
+
+        if (_amountToRent == 0)
+        {
+            RentProductMessage = "You cannot rent 0 products!";
+            return;
+        }
+
+        try
+        {
+            if (await ProductWriteService.RentProduct(Product.Id, _amountToRent))
+            {
+                if (await TransactionWriteService.CreateTransactionAsync(new Transaction()
+                {
+                    Id = Guid.NewGuid(),
+                    TimeStamp = DateTime.Now,
+                    ProductId = Product.Id,
+                    TransactionType = TransactionType.Rent,
+                    Amount = _amountToRent,
+                    RfidTagId = rfidTagId
+                }))
+                {
+                    _transactionMessage = "Add Transaction failed!";
+                };
+
+                Product = await ProductReadService.GetProductByIdAsync(productId);
+                _rentDialogIsOpen = false;
+                Message = "Successfully rent products!";
+            }
+            else
+            {
+                _rentDialogIsOpen = false;
+                Message = "Products could not be rent!";
+            }
+        }
+        catch (Exception e)
+        {
+            _rentDialogIsOpen = false;
+            Message = e.Message;
         }
     }
 
     public async void ReturnProduct()
     {
-        var success = await ProductWriteService.ReturnProduct(Product.Id);
-        if (success)
+        if (_amountToReturn > Product.AmountRent)
         {
-            Product.IsAvailable = true;
-            Message = "Produkt wurde erfolgreich zurückgegeben!";
+            ReturnProductMessage = "You cannot return more products than are currently rent!";
+            return;
         }
-        else
+
+        if (_amountToReturn < 0)
         {
-            Message = "Fehler...";
+            ReturnProductMessage = "You cannot return a negative amount of products!";
+            return;
+        }
+
+        if (_amountToReturn == 0)
+        {
+            ReturnProductMessage = "You cannot return 0 products!";
+            return;
+        }
+
+        try
+        {
+            if (await ProductWriteService.ReturnProduct(Product.Id, _amountToReturn))
+            {
+                if (!await TransactionWriteService.CreateTransactionAsync(new Transaction()
+                {
+                    Id = Guid.NewGuid(),
+                    TimeStamp = DateTime.Now,
+                    ProductId = Product.Id,
+                    TransactionType = TransactionType.Return,
+                    Amount = _amountToReturn,
+                    RfidTagId = rfidTagId
+                }))
+                {
+                    _transactionMessage = "Add Transaction failed!";
+                };
+
+                Product = await ProductReadService.GetProductByIdAsync(productId);
+                _returnDialogIsOpen = false;
+                Message = "Successfully returned products!";
+            }
+            else
+            {
+                _returnDialogIsOpen = false;
+                Message = "Products could not be returned!";
+            }
+        }
+        catch (Exception e)
+        {
+            _returnDialogIsOpen = false;
+            Message = e.Message;
         }
     }
 
@@ -203,5 +337,23 @@
     public void SimulateRfidCard()
     {
         RfidReaderService.SaveRfidId("testRfid");
+    }
+
+    public void OpenRentProductPopUp()
+    {
+        Message = null;
+        RentProductMessage = null;
+        _amountToRent = 1;
+        _rentDialogIsOpen = true;
+        StateHasChanged();
+    }
+
+    public void OpenReturnProductPopUp()
+    {
+        Message = null;
+        ReturnProductMessage = null;
+        _amountToReturn = 1;
+        _returnDialogIsOpen = true;
+        StateHasChanged();
     }
 }
