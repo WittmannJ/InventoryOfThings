@@ -56,7 +56,10 @@ namespace InventoryOfThings.BackgroundWorker
                         return;
                     }
                     // remove special characters from string
-                    line = line.Replace("\r\n", "").Replace("\r", "").Replace("\n", "");
+                    line = line.Replace("\r\n", "").Replace("\r", "").Replace("\n", "").Replace("?", "").Replace("H","").Replace("(","");
+
+                    //Add quality check, if line cannot be parsed into an uint then something is wrong
+                    uint rfidTagIdInInt = uint.Parse(line);
 
                     this.rfidReaderService.SaveRfidId("" + line);
                     _logger.LogInformation($"Saved the RfidId: {line} in the rfidReaderService");
@@ -65,7 +68,11 @@ namespace InventoryOfThings.BackgroundWorker
                 {
                     //process any errors
                     _logger.LogError(ex.StackTrace);
-                }                              
+                }      
+                catch (FormatException fe)
+                {
+                    _logger.LogError(fe.StackTrace);
+                }
             }
         }
 

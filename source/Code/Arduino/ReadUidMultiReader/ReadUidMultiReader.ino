@@ -83,7 +83,7 @@ void dump_byte_array(byte *buffer, byte bufferSize) {
   // but i want to avoid that you have to wait for x amount of seconds for the scan to work everytime you restart the 
   // MCU
   unsigned long timeSinceLastScan = currentTimeInMillis - timeInMillisOfLastSuccessfulScan;
-  if(scannedRfidTagId == lastScannedRfidTagId && timeSinceLastScan <= 5000){    
+  if(scannedRfidTagId == lastScannedRfidTagId && timeSinceLastScan <= 1000){    
     //do noting
   } else {
     Serial.println(scannedRfidTagId);
