@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using InventoryOfThings.BackgroundWorker;
+﻿using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Data.Core;
 using InventoryOfThings.Data.Core.Repositories;
 using InventoryOfThings.Data.Persistence;
@@ -10,7 +6,7 @@ using InventoryOfThings.Data.Persistence.Repositories;
 using InventoryOfThings.Services;
 using InventoryOfThings.Services.ContainerServices;
 using InventoryOfThings.Services.ProductServices;
-using Microsoft.EntityFrameworkCore;
+using InventoryOfThings.Services.TransactionService;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -33,11 +29,19 @@ namespace InventoryOfThings.Installers
             services.AddScoped<ITransactionRepository, TransactionRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
 
+            // Services for Products
             services.AddScoped<IProductReadService, ProductReadService>();
             services.AddScoped<IProductWriteService, ProductWriteService>();
 
+            // Services for Containers
             services.AddScoped<IContainerWriteService, ContainerWriteService>();
             services.AddScoped<IContainerReadService, ContainerReadService>();
+
+            // Services for Transactions
+            services.AddScoped<ITransactionWriteService, TransactionWriteService>();
+            services.AddScoped<ITransactionReadService, TransactionReadService>();
+
+            // Services for Rfid Reader
             services.AddSingleton<IRfidReaderService, RfidReaderService>();
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
