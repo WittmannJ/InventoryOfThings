@@ -1,5 +1,6 @@
 ﻿@page "/product/delete/{productId:guid}"
 @using InventoryOfThings.Services.ProductServices
+@using OfficeOpenXml.FormulaParsing.Excel.Functions.Logical
 @inject IProductWriteService ProductWriteService
 @inject IProductReadService ProductReadService
 @inject NavigationManager NavigationManager
@@ -47,7 +48,7 @@
     </div>
     <br />
 
-    <button class="btn btn-danger" @onclick="DeleteProductAsync">Ja</button>
+    <button class="btn btn-danger" @onclick="DeleteProductAsync" disabled="@_deleteButtonIsDisabled">Ja</button>
 }
 
 @if (Message != null)
@@ -64,10 +65,9 @@
     // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid productId { get; set; }
-
     public string Message { get; set; }
-
     ProductDto Product = new ProductDto();
+    private bool _deleteButtonIsDisabled = false;
 
     /// <summary>
     /// If the Parameter productId is set then this method gets called.
@@ -86,6 +86,7 @@
         if (success)
         {
             Message = "Produkt wurde erfolgreich gelöscht!";
+            _deleteButtonIsDisabled = true;
         }
         else
         {
