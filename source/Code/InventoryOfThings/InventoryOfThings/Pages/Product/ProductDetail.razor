@@ -13,9 +13,6 @@
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
 
-<p>@AppState.Value.currentRfidTagId</p>
-<p>Is open: @dialogIsOpen</p>
-
 <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
     <MatDialogTitle style="margin:auto">SCANNER-ALARM</MatDialogTitle>
     <MatDialogContent>
@@ -86,8 +83,7 @@
     </div>
 }
 <div>
-    <ProductDetailOperations />
-    <Counter />
+    @*<ProductDetailOperations />*@    
     @if (String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
     {
         <button class="btn btn-warning" @onclick="HelpWithRentingAProduct">Hilfe</button>
