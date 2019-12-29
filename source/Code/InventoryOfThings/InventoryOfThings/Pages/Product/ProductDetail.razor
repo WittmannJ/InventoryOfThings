@@ -248,7 +248,7 @@
                     ProductId = Product.Id,
                     TransactionType = TransactionType.Rent,
                     Amount = _amountToRent,
-                    RfidTagId = rfidTagId
+                    RfidTagId = AppState.Value.currentRfidTagId
                 }))
                 {
                     _transactionMessage = "Add Transaction failed!";
@@ -302,7 +302,7 @@
                     ProductId = Product.Id,
                     TransactionType = TransactionType.Return,
                     Amount = _amountToReturn,
-                    RfidTagId = rfidTagId
+                    RfidTagId = AppState.Value.currentRfidTagId
                 }))
                 {
                     _transactionMessage = "Add Transaction failed!";
