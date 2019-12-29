@@ -109,7 +109,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -153,7 +154,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -203,7 +205,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -259,7 +262,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -323,7 +327,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -387,7 +392,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -455,7 +461,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -523,7 +530,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,
@@ -590,7 +598,8 @@ namespace InventoryOfThings.Tests.UnitTests
             var testProduct = new ProductDto
             {
                 Id = Guid.NewGuid(),
-                Amount = 1,
+                AmountAvailable = 1,
+                AmountRent = 0,
                 Description = "test",
                 IsAvailable = true,
                 IsWorking = true,

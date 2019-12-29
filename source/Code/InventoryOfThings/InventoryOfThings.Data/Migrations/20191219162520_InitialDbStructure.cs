@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace InventoryOfThings.Data.Migrations
 {
-    public partial class InitialDbSchema : Migration
+    public partial class InitialDbStructure : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -39,7 +39,8 @@ namespace InventoryOfThings.Data.Migrations
                     ShortDescription = table.Column<string>(nullable: true),
                     IsWorking = table.Column<bool>(nullable: false),
                     IsAvailable = table.Column<bool>(nullable: false),
-                    Amount = table.Column<int>(nullable: true),
+                    AmountAvailable = table.Column<int>(nullable: false),
+                    AmountRent = table.Column<int>(nullable: false),
                     Picture = table.Column<string>(nullable: true),
                     QR = table.Column<Guid>(nullable: true)
                 },
