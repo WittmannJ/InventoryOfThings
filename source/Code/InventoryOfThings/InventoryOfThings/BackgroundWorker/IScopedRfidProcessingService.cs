@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.IO.Ports;
 using System.IO;
+using Microsoft.Extensions.Configuration;
 
 namespace InventoryOfThings.BackgroundWorker
 {
@@ -23,20 +24,17 @@ namespace InventoryOfThings.BackgroundWorker
         private int executionCount = 0;
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
-        private readonly SerialPort port = new SerialPort("COM9", 9600, Parity.None, 8, StopBits.Two);
-        //private readonly SerialPort port = new SerialPort("/dev/ttyACM0", 9600);
-        
+        private readonly IConfiguration _configuration;
+        private readonly SerialPort port = new SerialPort();        
 
-        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
+        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, 
+                                           IRfidReaderService rfidReaderService,
+                                           IConfiguration configuration)
         {
             _logger = logger;
             this.rfidReaderService = rfidReaderService;
-            //port.ReadBufferSize = 4;
+            this._configuration = configuration;
             port.DataReceived += new SerialDataReceivedEventHandler(port_DataReceived);
-            //port.DtrEnable = true;
-            //port.RtsEnable = true;
-            //port.Handshake = Handshake.None;
-
         }
 
         private void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -80,6 +78,14 @@ namespace InventoryOfThings.BackgroundWorker
         {
             try
             {
+                port.PortName = _configuration["Rfid:Port"];
+                port.BaudRate = int.Parse(_configuration["Rfid:Baudrate"]);
+                // These values are set according to the default usage of Serial.begin() of the arduino framework
+                // Therefore they mustn't be changed
+                // More information: https://www.arduino.cc/reference/en/language/functions/communication/serial/begin/
+                port.Parity = Parity.None;
+                port.DataBits = 8;
+                port.StopBits = StopBits.One;
                 port.Open();
             }
             catch (Exception ex)
@@ -88,15 +94,6 @@ namespace InventoryOfThings.BackgroundWorker
             }
             while (!stoppingToken.IsCancellationRequested)
             {
-                executionCount = (executionCount + 1) % 1000;
-
-                //_logger.LogInformation(
-                    //"Scoped Processing Service is working. Count: {Count}", executionCount);
-                //this.rfidReaderService.SaveRfidId($"Demo Id from ScopedRfidProcessingService: {executionCount}");
-
-                //var testoutput = await rfidReaderService.getFirstProduct();
-                //_logger.LogInformation($"Product-Id: {testoutput.Id}");
-
                 await Task.Delay(5000, stoppingToken);
             }
         }
