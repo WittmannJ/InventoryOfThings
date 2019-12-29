@@ -24,7 +24,7 @@
     }
     <br />
 
-    <button class="btn btn-danger" @onclick="DeleteContainerAsync">Ja</button>
+    <button class="btn btn-danger" @onclick="DeleteContainerAsync" disabled="@_deleteButtonIsDisabled">Ja</button>
 }
 
 @if (Message != null)
@@ -41,8 +41,9 @@
     // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid containerId { get; set; }
-
     public string Message { get; set; }
+    private bool _deleteButtonIsDisabled = false;
+
 
     public void goBack()
     {
@@ -71,6 +72,7 @@
             if (result)
             {
                 Message = "Container wurde erfolgreich gelöscht!";
+                _deleteButtonIsDisabled = true;
                 errorMessage = false;
                 return;
             }
