@@ -1,12 +1,15 @@
 ﻿@page "/product/{productId:guid}"
+@using InventoryOfThings.Data.Core.Domain
 @using InventoryOfThings.Services
 @using InventoryOfThings.Services.ProductServices
+@using InventoryOfThings.Services.TransactionService
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
+@inject ITransactionWriteService TransactionWriteService
 @inject NavigationManager NavigationManager
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
-
+@using TransactionType = InventoryOfThings.Data.Core.Domain.TransactionType
 
 @if (Product != null)
 {
@@ -128,6 +131,7 @@
     bool _isReturnable;
     int _amountToRent = 1;
     int _amountToReturn = 1;
+    string _transactionMessage = String.Empty;
 
     bool _rentDialogIsOpen = false;
     bool _returnDialogIsOpen = false;
@@ -199,6 +203,19 @@
         {
             if (await ProductWriteService.RentProduct(Product.Id, _amountToRent))
             {
+                if (await TransactionWriteService.CreateTransactionAsync(new Transaction()
+                {
+                    Id = Guid.NewGuid(),
+                    TimeStamp = DateTime.Now,
+                    ProductId = Product.Id,
+                    TransactionType = TransactionType.Rent,
+                    Amount = _amountToRent,
+                    RfidTagId = rfidTagId
+                }))
+                {
+                    _transactionMessage = "Add Transaction failed!";
+                };
+
                 Product = await ProductReadService.GetProductByIdAsync(productId);
                 _rentDialogIsOpen = false;
                 Message = "Successfully rent products!";
@@ -240,6 +257,19 @@
         {
             if (await ProductWriteService.ReturnProduct(Product.Id, _amountToReturn))
             {
+                if (!await TransactionWriteService.CreateTransactionAsync(new Transaction()
+                {
+                    Id = Guid.NewGuid(),
+                    TimeStamp = DateTime.Now,
+                    ProductId = Product.Id,
+                    TransactionType = TransactionType.Return,
+                    Amount = _amountToReturn,
+                    RfidTagId = rfidTagId
+                }))
+                {
+                    _transactionMessage = "Add Transaction failed!";
+                };
+
                 Product = await ProductReadService.GetProductByIdAsync(productId);
                 _returnDialogIsOpen = false;
                 Message = "Successfully returned products!";

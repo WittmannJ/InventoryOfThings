@@ -30,12 +30,6 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             Context.Update(container);
         }
 
-        //TODO: Definieren welche Delete-Operationen ausgeführt werden müssen, bevor der Container gelöscht werden kann (FK-Beziehungen)
-        public void DeleteContainer(ContainerDto container)
-        {
-            throw new NotImplementedException();
-        }
-
         public async void UpdateContainer(ContainerDto containerWithChanges)
         {
             // Get product from db
@@ -62,7 +56,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public async Task<List<Container>> GetAllContainers()
         {
-            return await this.Context.Containers.Include(r => r.Products).ToListAsync(); ;
+            return await this.Context.Containers.Include(r => r.Products).ToListAsync();
         }
 
         public async Task<bool> CheckExistanceByQR(Guid? QR)
