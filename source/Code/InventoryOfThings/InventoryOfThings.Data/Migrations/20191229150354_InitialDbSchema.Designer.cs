@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryOfThings.Data.Migrations
 {
     [DbContext(typeof(InventoryOfThingsContext))]
-    [Migration("20191219162520_InitialDbStructure")]
-    partial class InitialDbStructure
+    [Migration("20191229150354_InitialDbSchema")]
+    partial class InitialDbSchema
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -99,6 +99,34 @@ namespace InventoryOfThings.Data.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Transaction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RfidTagId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("TimeStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TransactionType")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Transactions");
+                });
+
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
                     b.HasOne("InventoryOfThings.Data.Core.Domain.Container", "Parent")
@@ -114,6 +142,15 @@ namespace InventoryOfThings.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Transaction", b =>
+                {
                     b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
