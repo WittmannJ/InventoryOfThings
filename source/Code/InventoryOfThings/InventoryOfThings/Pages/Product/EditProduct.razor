@@ -130,12 +130,12 @@
     {
         try
         {
-            var potentialQR = new Guid(qrCode.ToLower());
             var potentialContainerQR = new Guid (qrCodeContainer.ToLower());
             // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))
             {
                 // konvertiert die QR's in Guid's
+                var potentialQR = new Guid(qrCode.ToLower());
 
                 if (potentialQR.Equals(potentialContainerQR))
                 {
