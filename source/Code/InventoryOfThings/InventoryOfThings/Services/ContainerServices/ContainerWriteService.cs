@@ -109,8 +109,7 @@ namespace InventoryOfThings.Services.ContainerServices
             if (containerWithChanges.Id.Equals(Guid.Empty) 
                 || containerWithChanges.QR.Equals(Guid.Empty) 
                 || containerWithChanges.QR == null
-                || containerWithChanges.ParentQR.Equals(Guid.Empty)
-                || containerWithChanges.ParentQR == null)
+                || containerWithChanges.ParentQR.Equals(Guid.Empty))
             {
                 throw new ArgumentException("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-properties. The Guid-Value mustn't be Guid.Empty!");
             }
@@ -168,9 +167,13 @@ namespace InventoryOfThings.Services.ContainerServices
                 }
             }
             
-            // Assign ParentID to containerDTO based on the ParentQR-Code
-            containerWithChanges.ParentID = _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR)
-                .Result.Id;
+            // Check if ParentQR is null
+            if (!containerWithChanges.ParentQR.Equals(null))
+            {
+                // Assign ParentID to containerDTO based on the ParentQR-Code
+                containerWithChanges.ParentID = _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR)
+                    .Result.Id;
+            }
 
             _containerRepository.UpdateContainer(containerWithChanges);
             var databaseOperationResult = await _unitOfWork.CompleteAsync();

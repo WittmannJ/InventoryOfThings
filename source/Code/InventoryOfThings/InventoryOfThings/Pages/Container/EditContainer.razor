@@ -56,8 +56,8 @@
 <button @onclick="goBack">Gehe zurück!</button>
 
 @code {
-        // This property is set by the {productId} - part in the url
-        // We need the [Parameter] attribute if we want to set the property from outside the class
+    // This property is set by the {productId} - part in the url
+    // We need the [Parameter] attribute if we want to set the property from outside the class
     [Parameter]
     public Guid containerId { get; set; }
 
@@ -103,7 +103,15 @@
         try
         {
             container.QR = new Guid(qrCode.ToLower());
-            container.ParentQR = new Guid(parentQrCode.ToLower());
+
+            if (String.IsNullOrEmpty(parentQrCode))
+            {
+                container.ParentQR = null;
+            }
+            else
+            {
+                container.ParentQR = new Guid(parentQrCode.ToLower());
+            }
 
             var success = await ContainerWriteService.UpdateContainerAsync(container);
             NavigationManager.NavigateTo("/containerInventory");
