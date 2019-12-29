@@ -34,11 +34,11 @@ namespace InventoryOfThings.Shared
         }
 
         [Required]
-        [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
+        [Range(0, 999, ErrorMessage = "The value must be between 0 and 999")]
         public int AmountAvailable { get; set; } = 1;
 
         [Required]
-        [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
+        [Range(0, 999, ErrorMessage = "The value must be between 0 and 999")]
         [CustomValidatorForAmountRent("AmountAvailable")]
         public int AmountRent { get; set; } = 0;
 
