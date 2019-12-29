@@ -2,9 +2,13 @@
 @inject IJSRuntime JsRuntime
 @using InventoryOfThings.Services.ProductServices
 @inject IProductReadService ProductReadService
+@inject ITransactionReadService TransactionReadService
 @inject NavigationManager NavigationManager
 @using MatBlazor
 @using System.Threading
+@using InventoryOfThings.Data.Core.Domain
+@using InventoryOfThings.Services.TransactionService
+@using Microsoft.Extensions.Primitives
 
 <h1>Hello, world!</h1>
 Welcome to your new app.
@@ -16,7 +20,7 @@ Welcome to your new app.
 <h2>Statistiken</h2>
 
 <div>
-   
+
     <p>Items in Inventar: @ProductCount </p>
 
 </div>
@@ -31,14 +35,60 @@ Welcome to your new app.
     ==> a Demo-button which makes this whole process easier will eventually be implemented in the future!
 </div>
 
+<br />
+<br />
+
+@if (_task.IsCompleted)
+{
+    <GridComponent T="Transaction" Grid="@_gridTransactions"/>
+}
+else
+{
+    <p><em>Loading...</em></p>
+}
+
 
 @code
 {
+    private CGrid<Transaction> _gridTransactions;
+    private Task _task;
     public int ProductCount { get; set; }
 
     ProductDto Product = new ProductDto();
 
     //string message = "Falsch";
+
+    protected override async Task OnParametersSetAsync()
+    {
+    // Define columns for Products to display
+        Action<IGridColumnCollection<Transaction>> transactionColumns = c =>
+        {
+            c.Add(o => o.TimeStamp);
+            c.Add(o => o.Product.Name);
+            c.Add(o => o.TransactionType);
+            c.Add(o => o.Amount);
+            c.Add(o => o.RfidTagId);
+        };
+
+    // Define Products query
+        var transactionQuery = new QueryDictionary<StringValues>();
+        transactionQuery.Add("grid-page", "2");
+
+    // Create Products client
+        var transactionsClient = new GridClient<Transaction>(async (q) => await TransactionReadService.GetTransactionsGridRowsAsync(transactionColumns, q), transactionQuery, false, "transactionsGrid", transactionColumns)
+            .Sortable()
+            .SetStriped(true)
+            .WithGridItemsCount()
+            .Searchable(true, false)
+            .WithPaging(15);
+
+    // Set the CGrid
+        _gridTransactions = transactionsClient.Grid;
+
+    // Set new items to Product Grid
+        _task = transactionsClient.UpdateGrid();
+        await _task;
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -49,7 +99,7 @@ Welcome to your new app.
     {
         await JsRuntime.InvokeVoidAsync("exampleJsFunctions.SimulateScan");
     }
-     
+
     private async void LoadData()
     {
         ProductCount = await ProductReadService.GetCountOfProducts();
@@ -71,7 +121,7 @@ Welcome to your new app.
         //await exampleJsInterop.CallHelloHelperSayHello(inputFromScanner);
     }
 
-    
+
     [JSInvokable]
     public async void NavigateToProductDetailPage(string productId)
     {
@@ -81,7 +131,7 @@ Welcome to your new app.
          {
              await JsRuntime.InvokeAsync<object>("ShowAlert", message);
          }*/
-        
+
         try
         {
             Guid productGuiD = new Guid(productId);
@@ -89,15 +139,15 @@ Welcome to your new app.
 
             //Überprüfung, ob sich der eingescannte QR Code bereits in der Datenbank befindet
             if (Product == null)
-                {
-                    await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicht im Inventar");
-                }
+            {
+                await JsRuntime.InvokeAsync<object>("ShowAlert", "Das Gerät befindet sich nicht im Inventar");
+            }
             else
-                {
-            //Weiterleitung auf die ProductDetailPage
-                    NavigationManager.NavigateTo($"/product/{productId}");
-                }
-        } 
+            {
+                //Weiterleitung auf die ProductDetailPage
+                NavigationManager.NavigateTo($"/product/{productId}");
+            }
+        }
         //Geht in den Catch-Block wenn beim Einlesen des QR Codes ein Fehler auftritt.
         catch (Exception ex)
         {

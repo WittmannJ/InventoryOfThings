@@ -154,6 +154,5 @@ namespace InventoryOfThings.Services.ContainerServices
             // return items to displays
             return server.ItemsToDisplay;
         }
-
     }
 }
