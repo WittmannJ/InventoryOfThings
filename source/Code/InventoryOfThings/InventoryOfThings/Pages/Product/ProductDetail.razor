@@ -17,15 +17,6 @@
 @using MatBlazor
 @using TransactionType = InventoryOfThings.Data.Core.Domain.TransactionType
 
-<MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
-    <MatDialogTitle style="margin:auto">SCANNER-ALARM</MatDialogTitle>
-    <MatDialogContent>
-        <p>@Fehlernachricht</p>
-    </MatDialogContent>
-    <MatDialogActions>
-        <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
-    </MatDialogActions>
-</MatDialog>
 
 <br />
 
@@ -62,11 +53,20 @@
 
     <br />
     <br />
-    <br />
-    <br />
+    @*<ProductDetailOperations />*@
+    @if (!string.IsNullOrEmpty(AppState.Value.currentRfidTagId))
+    {
+        <button class="btn btn-success" @onclick="OpenRentProductPopUp" disabled="@_isRentable">ausleihen</button>
+        <button class="btn btn-warning" @onclick="OpenReturnProductPopUp" disabled="@_isReturnable">zurückgeben</button>
+        @*<button class="btn btn-warning" @onclick="helpwithrentingaproduct">hilfe</button>*@
+    } else
+    {
+        <strong>Bitte lege deinen Studentenausweis auf den Scanner um Produkte ausleihen und zurückgeben zu können!</strong>
+    }
 
-    <button @onclick="OpenRentProductPopUp" disabled="@_isRentable">ausleihen</button>
-    <button @onclick="OpenReturnProductPopUp" disabled="@_isReturnable">zurückgeben</button>
+    <br/>
+    <br/>
+
 
     <MatDialog @bind-IsOpen="@_rentDialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">Rent Product: @Product.Name</MatDialogTitle>
@@ -77,11 +77,11 @@
                 <div class="form-field">
                     <label>Amount to Rent:</label>
                     <div>
-                        <InputNumber @bind-Value="@_amountToRent"/>
+                        <InputNumber @bind-Value="@_amountToRent" />
                     </div>
                 </div>
             </EditForm>
-            <label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>
+            @*<label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>*@
             @if (RentProductMessage != null)
             {
                 <div class="alert alert-danger" role="alert">
@@ -129,11 +129,6 @@
     </div>
 }
 <div>
-    @*<ProductDetailOperations />*@    
-    @if (String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
-    {
-        <button class="btn btn-warning" @onclick="HelpWithRentingAProduct">Hilfe</button>
-    }
     <button class="btn btn-primary" @onclick="GotoAllProducts">Alle Produkte</button>
 </div>
 
@@ -156,25 +151,26 @@
 
     bool _rentDialogIsOpen = false;
     bool _returnDialogIsOpen = false;
+    bool dialogIsOpen = false;
 
     protected override void OnInitialized()
     {
         base.OnInitialized();
         AppState.Subscribe(this);
         //RfidReaderService.OnChange += OnRfidTagIdChange;
-        rfidTagId = RfidReaderService.getLastScannedRfidId();        
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
     }
 
     protected override bool ShouldRender()
-{
-    var renderUI = true;
-    //ich will dass der dialog zu ist also der wert false
-    // falls der dialog zu ist soll er zu bleiben
-    // falls der dialog offen ist und keine rfid da ist, dann soll er offen bleiben
-    // falls der dialog offen ist und eine rfid vorhanden, dann soll dieser zu gehen
-    dialogIsOpen = dialogIsOpen && String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
-    return renderUI;
-}
+    {
+        var renderUI = true;
+        //ich will dass der dialog zu ist also der wert false
+        // falls der dialog zu ist soll er zu bleiben
+        // falls der dialog offen ist und keine rfid da ist, dann soll er offen bleiben
+        // falls der dialog offen ist und eine rfid vorhanden, dann soll dieser zu gehen
+        dialogIsOpen = dialogIsOpen && String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
+        return renderUI;
+    }
 
     private void OnRfidTagIdChange()
     {
@@ -201,7 +197,7 @@
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductReadService.GetProductByIdAsync(productId);
-        
+
     }
 
     //private void HelpWithRentingAProduct()
