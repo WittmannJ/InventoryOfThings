@@ -26,18 +26,15 @@ namespace InventoryOfThings.Installers
             services.AddEntityFrameworkSqlite()
             .AddDbContext<InventoryOfThingsContext>();
 
-            
-
             // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IContainerRepository, ContainerRepository>();
             services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<ITransactionRepository, TransactionRepository>();
             services.AddScoped<InventoryOfThingsContext, InventoryOfThingsContext>();
-            //services.AddScoped<IProductService, ProductService>();
 
             services.AddScoped<IProductReadService, ProductReadService>();
             services.AddScoped<IProductWriteService, ProductWriteService>();
-
 
             services.AddScoped<IContainerWriteService, ContainerWriteService>();
             services.AddScoped<IContainerReadService, ContainerReadService>();
@@ -45,9 +42,6 @@ namespace InventoryOfThings.Installers
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();
-            
-
-            
         }
     }
 }

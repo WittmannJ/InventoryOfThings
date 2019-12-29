@@ -15,6 +15,7 @@ namespace InventoryOfThings.Data.Persistence
 
         public DbSet<ContainerProduct> ContainerProducts { get; set; }
 
+        public DbSet<Transaction> Transactions { get; set; }
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -32,6 +33,7 @@ namespace InventoryOfThings.Data.Persistence
             modelBuilder.ApplyConfiguration(new ProductConfiguration());
             modelBuilder.ApplyConfiguration(new ContainerConfiguration());
             modelBuilder.ApplyConfiguration(new ContainerProductConfiguration());
+            modelBuilder.ApplyConfiguration(new TransactionConfiguration());
 
             //Container Schrank1 = new Container()
             //{

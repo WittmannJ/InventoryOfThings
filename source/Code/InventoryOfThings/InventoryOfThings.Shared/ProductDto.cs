@@ -33,11 +33,6 @@ namespace InventoryOfThings.Shared
             set { _isAvailable = value; }
         }
 
-
-        //[Required]
-        //[Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
-        //public int? Amount { get; set; } = 1;
-
         [Required]
         [Range(0, Int16.MaxValue, ErrorMessage = "Wert muss größer als 0 sein!")]
         public int AmountAvailable { get; set; } = 1;
