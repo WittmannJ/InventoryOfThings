@@ -30,20 +30,20 @@ namespace InventoryOfThings
 {
     public class Startup
     {
-        public IConfiguration Configuration { get;  }
+        private readonly IConfiguration configuration;
         public Startup(IWebHostEnvironment env, IConfiguration configuration)
         {
             var builder = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json")
                 .AddJsonFile($"appsettings.{env.EnvironmentName}.json", optional: true);
 
-            Configuration = configuration;
+            this.configuration = configuration;
         }
 
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.InstallServicesInAssembly(Configuration);
+            services.InstallServicesInAssembly(configuration);
 
             
         }
@@ -76,7 +76,7 @@ namespace InventoryOfThings
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
             var swaggerOptions = new SwaggerOptions();
-            Configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
+            configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
             app.UseSwagger(options =>
             {
                 options.RouteTemplate = swaggerOptions.JsonRoute;

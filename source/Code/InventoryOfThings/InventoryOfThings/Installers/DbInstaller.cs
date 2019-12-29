@@ -9,6 +9,7 @@ using InventoryOfThings.Services.ProductServices;
 using InventoryOfThings.Services.TransactionService;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Blazor.Fluxor;
 
 
 namespace InventoryOfThings.Installers
@@ -43,6 +44,9 @@ namespace InventoryOfThings.Installers
 
             // Services for Rfid Reader
             services.AddSingleton<IRfidReaderService, RfidReaderService>();
+            services.AddFluxor(options => options
+                .UseDependencyInjection(typeof(Startup).Assembly)
+            );
 
             services.AddHostedService<ConsumeScopedServiceHostedService>();
             services.AddScoped<IScopedRfidProcessingService, ScopedRfidProcessingService>();

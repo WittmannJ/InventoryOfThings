@@ -30,11 +30,14 @@
 #include <SPI.h>
 #include <MFRC522.h>
 
-#define RST_PIN         9          // 22 for ESP32, 9 for Arudino Uno
-#define SS_1_PIN        10         // 21 for ESP32, 10 for Arduino Uno
+#define RST_PIN         22          // 22 for ESP32, 9 for Arudino Uno
+#define SS_1_PIN        21         // 21 for ESP32, 10 for Arduino Uno
 #define SS_2_PIN        8          // Configurable, take a unused pin, only HIGH/LOW required, must be diffrent to SS 1
 
 #define NR_OF_READERS   1
+
+uint lastScannedRfidTagId = 0;
+unsigned long timeInMillisOfLastSuccessfulScan;
 
 //byte ssPins[] = {SS_1_PIN, SS_2_PIN};
 
@@ -49,6 +52,7 @@ union ArrayToInteger {
   uint32_t integer;
 };
 void setup() {
+  timeInMillisOfLastSuccessfulScan = millis();
 
   Serial.begin(9600); // Initialize serial communications with the PC
   while (!Serial);    // Do nothing if no serial port is opened (added for Arduinos based on ATMEGA32U4)
@@ -70,8 +74,23 @@ void dump_byte_array(byte *buffer, byte bufferSize) {
   for (byte i = 0; i < bufferSize; i++) {
     converter.array[i] = buffer[i];
   }
-  Serial.println(converter.integer);
-
+  uint scannedRfidTagId = converter.integer;
+  unsigned long currentTimeInMillis = millis();  
+  // i want to check if the currentScanned Rfid has the same value as the lastScannedRfid
+  // if that is the case then I want to do nothing
+  // except if some time has passed (error prevention if someone was stupid enough to place the card on the scanner
+  // before the system was ready
+  // but i want to avoid that you have to wait for x amount of seconds for the scan to work everytime you restart the 
+  // MCU
+  unsigned long timeSinceLastScan = currentTimeInMillis - timeInMillisOfLastSuccessfulScan;
+  if(scannedRfidTagId == lastScannedRfidTagId && timeSinceLastScan <= 1000){    
+    //do noting
+  } else {
+    Serial.println(scannedRfidTagId);
+    Serial.println();
+    lastScannedRfidTagId = scannedRfidTagId;
+    timeInMillisOfLastSuccessfulScan = millis();
+  }  
 }
 
 /**
@@ -89,7 +108,7 @@ void loop() {
     //Serial.print(F("Card UID:"));
     //Serial.println("this is the size of the uid in byte" + (int)mfrc522[reader].uid.size);
     dump_byte_array(mfrc522.uid.uidByte, mfrc522.uid.size);
-    Serial.println();
+    
     //Serial.print(F("PICC type: "));
     MFRC522::PICC_Type piccType = mfrc522.PICC_GetType(mfrc522.uid.sak);
     //Serial.println(mfrc522[reader].PICC_GetTypeName(piccType));

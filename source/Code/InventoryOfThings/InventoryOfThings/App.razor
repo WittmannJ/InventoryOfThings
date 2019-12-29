@@ -1,7 +1,21 @@
-﻿@inject IJSRuntime JsRuntime
+﻿@inherits Blazor.Fluxor.Components.FluxorComponent
+@using  Blazor.Fluxor
+@using  InventoryOfThings.Store.App
+
+@inject Blazor.Fluxor.IStore Store
+@Store.Initialize()
+
+
+@inject IJSRuntime JsRuntime
 @inject NavigationManager NavigationManager
 @inject IProductReadService ProductReadService
+@inject IRfidReaderService RfidReaderService
+
+@inject IDispatcher  Dispatcher
+@inject IState<AppState> AppState
+
 @using InventoryOfThings.Services.ProductServices
+@using InventoryOfThings.Services
 @using MatBlazor
 @using System.Timers
 
@@ -17,21 +31,47 @@
         </CascadingAuthenticationState>
     </NotFound>
 </Router>
-    <MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
-        <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
-        <MatDialogContent>
-            <p  >@Fehlernachricht</p>
-        </MatDialogContent>
-        <MatDialogActions>
-            <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
-        </MatDialogActions>
-    </MatDialog>
+<MatDialog @bind-IsOpen="@dialogIsOpen" Style="align:center">
+    <MatDialogTitle style="margin:auto">DATENBANK-ALARM @name</MatDialogTitle>
+    <MatDialogContent>
+        <p>@Fehlernachricht</p>
+    </MatDialogContent>
+    <MatDialogActions>
+        <MatButton Raised="true" OnClick="@(e => { dialogIsOpen = false; })" style="background-color:red; margin:auto">OK</MatButton>
+    </MatDialogActions>
+</MatDialog>
 
 @code
 {
     public int ProductCount { get; set; }
     ProductDto Product = new ProductDto();
     string Fehlernachricht = null;
+
+    string rfidTagId = String.Empty;
+
+    protected override void OnInitialized()
+    {
+        RfidReaderService.OnChange += OnRfidTagIdChange;
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
+    }
+
+    private void OnRfidTagIdChange()
+    {
+
+        rfidTagId = RfidReaderService.getLastScannedRfidId();
+        Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
+        //StateHasChanged();
+        //if (!String.IsNullOrEmpty(rfidTagId))
+        //{
+        //    Console.WriteLine(rfidTagId);
+        //    if (rfidTagId.Contains("[ProductDetail]"))
+        //    {
+        //        //dialogIsOpen = false;
+        //    }
+
+        //}
+        //StateHasChanged();
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -69,9 +109,9 @@
     {
         try
         {
-            Guid productGuiD = new Guid(productId.ToLower());            
+            Guid productGuiD = new Guid(productId.ToLower());
             Product = await ProductReadService.GetProductByQRAsync(productGuiD);
-            if(Product == null)
+            if (Product == null)
             {
                 Fehlernachricht = "Die eingescannte ID ist nicht in der Datenbank vorhanden";
                 OpenDialogFromCode();
@@ -86,7 +126,7 @@
         {
             Fehlernachricht = "Format des QR-Codes oder Scan-Vorgang ist fehlerhaft!";
             OpenDialogFromCode();
-            StateHasChanged();            
+            StateHasChanged();
         }
     }
 }

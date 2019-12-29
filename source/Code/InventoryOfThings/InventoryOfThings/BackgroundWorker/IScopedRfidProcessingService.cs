@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.IO.Ports;
+using System.IO;
+using Microsoft.Extensions.Configuration;
 
 namespace InventoryOfThings.BackgroundWorker
 {
@@ -22,59 +24,68 @@ namespace InventoryOfThings.BackgroundWorker
         private int executionCount = 0;
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
-        //private readonly SerialPort port = new SerialPort("COM5", 9600, Parity.None, 8, StopBits.Two);
-        private readonly SerialPort port = new SerialPort("/dev/ttyACM0", 9600);
-        
+        private readonly IConfiguration _configuration;
+        private readonly SerialPort port = new SerialPort();        
 
-        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, IRfidReaderService rfidReaderService)
+        public ScopedRfidProcessingService(ILogger<ScopedRfidProcessingService> logger, 
+                                           IRfidReaderService rfidReaderService,
+                                           IConfiguration configuration)
         {
             _logger = logger;
             this.rfidReaderService = rfidReaderService;
-            //port.ReadBufferSize = 4;
+            this._configuration = configuration;
             port.DataReceived += new SerialDataReceivedEventHandler(port_DataReceived);
-            //port.DtrEnable = true;
-            //port.RtsEnable = true;
-            //port.Handshake = Handshake.None;
-
         }
 
         private void port_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
-            //byte[] rfidIdInBytesBuffer = new byte[4];
-            //var numberOfBytesRead = port.Read(rfidIdInBytesBuffer,0,4);
             var bufferSize = port.BytesToRead;
             if (bufferSize >= 4)
             {
-                //byte[] data = new byte[bufferSize];
-                //port.Read(data, 0, bufferSize);
-                var data = port.ReadLine();
-
-                if (data.Equals("\r"))
+                if (!this.port.IsOpen) return;
+                string line = string.Empty;
+                try
                 {
-                    return;
+                    line = port.ReadLine();
+                    port.DiscardInBuffer();
+                    line = line.Trim();
+                    if (line.Equals("\r"))
+                    {
+                        return;
+                    }
+                    // remove special characters from string
+                    line = line.Replace("\r\n", "").Replace("\r", "").Replace("\n", "").Replace("?", "").Replace("H","").Replace("(","");
+
+                    //Add quality check, if line cannot be parsed into an uint then something is wrong
+                    uint rfidTagIdInInt = uint.Parse(line);
+
+                    this.rfidReaderService.SaveRfidId("" + line);
+                    _logger.LogInformation($"Saved the RfidId: {line} in the rfidReaderService");
                 }
-                //UInt32 result = BitConverter.ToUInt32(data, 0);
-                this.rfidReaderService.SaveRfidId("" + data);
-                _logger.LogInformation($"Saved the RfidId: {data} in the rfidReaderService");
-
-
+                catch (IOException ex)
+                {
+                    //process any errors
+                    _logger.LogError(ex.StackTrace);
+                }      
+                catch (FormatException fe)
+                {
+                    _logger.LogError(fe.StackTrace);
+                }
             }
-            //if(numberOfBytesRead < 4 || numberOfBytesRead > 4)
-            //{
-            //    //we expect 4 bytes since a rfid-card's id consists of exactly that amount, so if we do not get 4 Bytes, then something went wrong!
-            //    return;
-            //}
-            //var rfidId = BitConverter.ToUInt32(rfidIdInBytesBuffer,0);
-            //port.DiscardInBuffer();
-            //_logger.LogInformation($"Saved the RfidId: {rfidId} in the rfidReaderService");
-            //_logger.LogInformation($"This Id: [{this.rfidReaderService.getLastScannedRfidId()}] was saved in the rfidReaderService");
-            //this.rfidReaderService.SaveRfidId(""+rfidId);
         }
 
         public async Task DoWork(CancellationToken stoppingToken)
         {
             try
             {
+                port.PortName = _configuration["Rfid:Port"];
+                port.BaudRate = int.Parse(_configuration["Rfid:Baudrate"]);
+                // These values are set according to the default usage of Serial.begin() of the arduino framework
+                // Therefore they mustn't be changed
+                // More information: https://www.arduino.cc/reference/en/language/functions/communication/serial/begin/
+                port.Parity = Parity.None;
+                port.DataBits = 8;
+                port.StopBits = StopBits.One;
                 port.Open();
             }
             catch (Exception ex)
@@ -83,15 +94,6 @@ namespace InventoryOfThings.BackgroundWorker
             }
             while (!stoppingToken.IsCancellationRequested)
             {
-                executionCount = (executionCount + 1) % 1000;
-
-                _logger.LogInformation(
-                    "Scoped Processing Service is working. Count: {Count}", executionCount);
-                //this.rfidReaderService.SaveRfidId($"Demo Id from ScopedRfidProcessingService: {executionCount}");
-
-                //var testoutput = await rfidReaderService.getFirstProduct();
-                //_logger.LogInformation($"Product-Id: {testoutput.Id}");
-
                 await Task.Delay(5000, stoppingToken);
             }
         }
