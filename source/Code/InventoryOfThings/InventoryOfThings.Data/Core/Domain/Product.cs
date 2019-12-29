@@ -19,7 +19,11 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public bool IsAvailable { get; set; }
 
-        public int? Amount { get; set; }
+        //public int? Amount { get; set; }
+
+        public int AmountAvailable { get; set; }
+
+        public int AmountRent { get; set; }
 
         public string Picture { get; set; }
         

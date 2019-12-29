@@ -14,7 +14,7 @@ namespace InventoryOfThings.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0");
+                .HasAnnotation("ProductVersion", "3.1.0");
 
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
@@ -65,7 +65,10 @@ namespace InventoryOfThings.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("Amount")
+                    b.Property<int>("AmountAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AmountRent")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")

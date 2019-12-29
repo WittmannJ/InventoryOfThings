@@ -11,9 +11,9 @@ namespace InventoryOfThings.Data.Core.Repositories
     public interface IProductRepository : IRepository<Product>
     {
         //Additional Queries for Products - just declaration
-        Task<bool> ReturnProduct(Guid id);
+        Task<bool> ReturnProduct(Guid id, int amountToReturn);
 
-        Task<bool> RentProduct(Guid id);
+        Task<bool> RentProduct(Guid id, int amountToRent);
 
         void CreateProduct(Product product);
 

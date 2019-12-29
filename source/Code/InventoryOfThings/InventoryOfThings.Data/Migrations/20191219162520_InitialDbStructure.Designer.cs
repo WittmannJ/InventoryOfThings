@@ -9,14 +9,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryOfThings.Data.Migrations
 {
     [DbContext(typeof(InventoryOfThingsContext))]
-    [Migration("20191108104430_InitialDbSchema")]
-    partial class InitialDbSchema
+    [Migration("20191219162520_InitialDbStructure")]
+    partial class InitialDbStructure
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0");
+                .HasAnnotation("ProductVersion", "3.1.0");
 
             modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Container", b =>
                 {
@@ -67,7 +67,10 @@ namespace InventoryOfThings.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("Amount")
+                    b.Property<int>("AmountAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AmountRent")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")

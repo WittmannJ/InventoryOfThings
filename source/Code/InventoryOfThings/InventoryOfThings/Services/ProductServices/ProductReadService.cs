@@ -163,7 +163,8 @@ namespace InventoryOfThings.Services.ProductServices
             {
                 Name = productFromDatabase.Name,
                 Id = productFromDatabase.Id,
-                Amount = productFromDatabase.Amount,
+                AmountAvailable = productFromDatabase.AmountAvailable,
+                AmountRent = productFromDatabase.AmountRent,
                 Description = productFromDatabase.Description,
                 IsAvailable = productFromDatabase.IsAvailable,
                 IsWorking = productFromDatabase.IsWorking,
@@ -190,7 +191,8 @@ namespace InventoryOfThings.Services.ProductServices
                 {
                     Id = product.Id,
                     Name = product.Name,
-                    Amount = product.Amount,
+                    AmountAvailable = product.AmountAvailable,
+                    AmountRent= product.AmountRent,
                     Description = product.Description,
                     IsAvailable = product.IsAvailable,
                     IsWorking = product.IsWorking,
@@ -222,7 +224,8 @@ namespace InventoryOfThings.Services.ProductServices
                         IsWorking = productFromDatabase.IsWorking,
                         ShortDescription = productFromDatabase.ShortDescription,
                         IsAvailable = productFromDatabase.IsAvailable,
-                        Amount = productFromDatabase.Amount,
+                        AmountAvailable = productFromDatabase.AmountAvailable,
+                        AmountRent = productFromDatabase.AmountRent,
                         Location = await GetLocationOfProduct(productFromDatabase.Id)
                     };
                     products.Add(productDtoToAdd);

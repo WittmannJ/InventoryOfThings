@@ -160,7 +160,8 @@ namespace InventoryOfThings.Services.ProductServices
             {
                 Id = Guid.NewGuid(),
                 Name = productToCreate.Name,
-                Amount = productToCreate.Amount,
+                AmountAvailable = productToCreate.AmountAvailable,
+                AmountRent = productToCreate.AmountRent,
                 Description = productToCreate.Description,
                 IsAvailable = productToCreate.IsAvailable,
                 IsWorking = productToCreate.IsWorking,
@@ -220,14 +221,19 @@ namespace InventoryOfThings.Services.ProductServices
             return databaseOperationResult > 0;
         }
 
-        public async Task<bool> RentProduct(Guid id)
+        public async Task<bool> ReturnProduct(Guid id, int amountToReturn)
         {
             if (id.Equals(Guid.Empty))
             {
                 throw new ArgumentException("The Guid cannot be Empty!");
             }
 
-            var success = await _productRepository.RentProduct(id);
+            if (amountToReturn < 0 || amountToReturn == 0)
+            {
+                throw new ArgumentException("The amount of the products to rent is not valid!");
+            }
+
+            var success = await _productRepository.ReturnProduct(id, amountToReturn);
             int databaseOperationSuccess = 0;
 
             if (success)
@@ -238,14 +244,19 @@ namespace InventoryOfThings.Services.ProductServices
             return databaseOperationSuccess > 0;
         }
 
-        public async Task<bool> ReturnProduct(Guid id)
+        public async Task<bool> RentProduct(Guid id, int amountToRent)
         {
             if (id.Equals(Guid.Empty))
             {
                 throw new ArgumentException("The Guid cannot be Empty!");
             }
 
-            var success = await _productRepository.ReturnProduct(id);
+            if (amountToRent < 0 || amountToRent == 0)
+            {
+                throw new ArgumentException("The amount of the products to rent is not valid!");
+            }
+
+            var success = await _productRepository.RentProduct(id, amountToRent);
             int databaseOperationSuccess = 0;
 
             if (success)
