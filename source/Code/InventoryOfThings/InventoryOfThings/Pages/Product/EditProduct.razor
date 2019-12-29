@@ -123,13 +123,18 @@
         {
             message = e.Message;
         }
-
     }
 
     async Task UpdateProductPls()
     {
         try
         {
+            if(product.AmountAvailable == 0)
+            {
+                message = "Amount cannot be 0";
+                return;
+            }
+
             var potentialContainerQR = new Guid (qrCodeContainer.ToLower());
             // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))
@@ -143,7 +148,6 @@
                     return;
                 }
 
-
                 // QR Code ist nicht identisch
                 if (!potentialQR.Equals(product.QR))
                 {
@@ -156,36 +160,37 @@
                             return;
                         }
                         product.QR = potentialQR;
-                    } catch (Exception e)
+                    }
+                    catch (Exception e)
                     {
                         message = e.Message;
                         return;
                     }
-
                 }
-            } else
+            }
+            else
             {
                 product.QR = null;
             }
 
-            
-
-
             try
             {
                 var success = await ProductWriteService.UpdateProductAsync(product);
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 message = e.Message;
                 return;
             }
 
             // ContainerQR unterscheidet sich
-            if (!potentialContainerQR.Equals(container.QR)){
+            if (!potentialContainerQR.Equals(container.QR))
+            {
                 try
                 {
                     var success2 = await ProductWriteService.AddProductToContainer(productId, potentialContainerQR);
-                } catch (Exception e)
+                }
+                catch (Exception e)
                 {
                     message = e.Message;
                     return;
@@ -202,6 +207,10 @@
         catch (OverflowException oe)
         {
             message = "falsches QR-Format";
+        }
+        catch (Exception e)
+        {
+            message = e.Message;
         }
     }
 
