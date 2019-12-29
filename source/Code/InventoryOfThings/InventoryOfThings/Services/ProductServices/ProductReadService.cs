@@ -222,6 +222,7 @@ namespace InventoryOfThings.Services.ProductServices
                         Id = productFromDatabase.Id,
                         Name = productFromDatabase.Name,
                         IsWorking = productFromDatabase.IsWorking,
+                        Description = productFromDatabase.Description,
                         ShortDescription = productFromDatabase.ShortDescription,
                         IsAvailable = productFromDatabase.IsAvailable,
                         AmountAvailable = productFromDatabase.AmountAvailable,
