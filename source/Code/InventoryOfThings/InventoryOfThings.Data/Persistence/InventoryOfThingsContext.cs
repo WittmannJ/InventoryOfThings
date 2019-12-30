@@ -1,13 +1,24 @@
 ﻿using InventoryOfThings.Data.Core.Domain;
 using InventoryOfThings.Data.Persistence.EntityConfig;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using System;
 
 namespace InventoryOfThings.Data.Persistence
 {
-    public class InventoryOfThingsContext : DbContext 
+    public class InventoryOfThingsContext : IdentityDbContext 
     {
+
+        public InventoryOfThingsContext()
+        {
+
+        }
+        public InventoryOfThingsContext(DbContextOptions<InventoryOfThingsContext> options) : base (options)
+        {
+
+        }
+
         #region Tables
         public DbSet<Product> Products { get; set; }
 
@@ -16,6 +27,7 @@ namespace InventoryOfThings.Data.Persistence
         public DbSet<ContainerProduct> ContainerProducts { get; set; }
 
         public DbSet<Transaction> Transactions { get; set; }
+
         #endregion
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

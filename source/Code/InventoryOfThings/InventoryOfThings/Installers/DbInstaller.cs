@@ -10,7 +10,9 @@ using InventoryOfThings.Services.TransactionService;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Blazor.Fluxor;
-
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Server;
 
 namespace InventoryOfThings.Installers
 {
@@ -22,6 +24,11 @@ namespace InventoryOfThings.Installers
 
             services.AddEntityFrameworkSqlite()
             .AddDbContext<InventoryOfThingsContext>();
+
+            //identity -> this is all needed for user management
+            services.AddDefaultIdentity<IdentityUser>().AddEntityFrameworkStores<InventoryOfThingsContext>();
+            services.AddScoped<AuthenticationStateProvider, ServerAuthenticationStateProvider>();
+
 
             // Injected needed classes
             services.AddScoped<IUnitOfWork, UnitOfWork>();

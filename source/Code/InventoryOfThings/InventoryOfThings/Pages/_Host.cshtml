@@ -23,11 +23,12 @@
     @Html.EmbeddedBlazorContent()
 </head>
 <body>
+    <script src="_content/MatBlazor/dist/matBlazor.js"></script>
     <app>
         @(await Html.RenderComponentAsync<App>(RenderMode.ServerPrerendered))
     </app>
 
-    <script src="_content/MatBlazor/dist/matBlazor.js"></script>
+
     <script src="~/js/interop.js"></script>
     <script src="~/lib/jquery/dist/jquery.js"></script>
     <script src="~/js/site.js"></script>
