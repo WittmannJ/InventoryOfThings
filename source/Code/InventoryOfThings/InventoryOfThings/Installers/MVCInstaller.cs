@@ -4,6 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Helper;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +20,19 @@ namespace InventoryOfThings.Installers
     {
         public void InstallServices(IServiceCollection services, IConfiguration configuration)
         {
+            // ******
+            // BLAZOR COOKIE Auth Code (begin)
+            services.Configure<CookiePolicyOptions>(options =>
+            {
+                options.CheckConsentNeeded = context => true;
+                options.MinimumSameSitePolicy = SameSiteMode.None;
+            });
+            services.AddAuthentication(
+                CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie();
+            // BLAZOR COOKIE Auth Code (end)
+            // ******
+
             services.AddRazorPages();
             services.AddServerSideBlazor().AddCircuitOptions(o =>
             {

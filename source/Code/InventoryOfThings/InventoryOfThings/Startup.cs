@@ -25,6 +25,14 @@ using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
 using Microsoft.Extensions.Hosting;
 using EmbeddedBlazorContent;
 
+// ******
+// BLAZOR COOKIE Auth Code (begin)
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+using System.Net.Http;
+// BLAZOR COOKIE Auth Code (end)
+// ******
+
 
 namespace InventoryOfThings
 {
