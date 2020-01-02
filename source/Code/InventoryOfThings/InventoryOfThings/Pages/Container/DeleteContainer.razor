@@ -1,4 +1,5 @@
-﻿@page "/container/delete/{containerId:guid}"
+﻿@attribute [Authorize]
+@page "/container/delete/{containerId:guid}"
 @using InventoryOfThings.Services.ContainerServices
 @inject IContainerReadService ContainerReadService
 @inject NavigationManager NavigationManager
@@ -64,10 +65,11 @@
     {
         Container = await ContainerReadService.GetContainerByIdAsync(containerId);
     }
-    
+
     public async void DeleteContainerAsync()
     {
-        try {
+        try
+        {
             var result = await ContainerWriteService.DeleteContainerAsync(containerId);
             if (result)
             {

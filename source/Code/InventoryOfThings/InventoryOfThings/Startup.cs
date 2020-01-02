@@ -21,9 +21,16 @@ using Swashbuckle.AspNetCore.Swagger;
 using InventoryOfThings.Helper;
 using System.IO;
 using InventoryOfThings.Installers;
-using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
 using Microsoft.Extensions.Hosting;
 using EmbeddedBlazorContent;
+
+// ******
+// BLAZOR COOKIE Auth Code (begin)
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+using System.Net.Http;
+// BLAZOR COOKIE Auth Code (end)
+// ******
 
 
 namespace InventoryOfThings
@@ -72,31 +79,42 @@ namespace InventoryOfThings
                 app.UseHttpsRedirection();
             }
 
-            app.UseStaticFiles();
+            //app.UseStaticFiles();
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
-            var swaggerOptions = new SwaggerOptions();
-            configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
-            app.UseSwagger(options =>
-            {
-                options.RouteTemplate = swaggerOptions.JsonRoute;
-            });
+            //var swaggerOptions = new SwaggerOptions();
+            //configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
+            //app.UseSwagger(options =>
+            //{
+            //    options.RouteTemplate = swaggerOptions.JsonRoute;
+            //});
 
-            app.UseSwaggerUI(options =>
-            {
-                options.SwaggerEndpoint(swaggerOptions.UIEndpoint, swaggerOptions.Description);
-            });
+            //app.UseSwaggerUI(options =>
+            //{
+            //    options.SwaggerEndpoint(swaggerOptions.UIEndpoint, swaggerOptions.Description);
+            //});
 
             app.UseRouting();
+
+            // ******
+            // BLAZOR COOKIE Auth Code (begin)
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+            app.UseCookiePolicy();
+            app.UseAuthentication();
+            //app.UseAuthorization();
+            // BLAZOR COOKIE Auth Code (end)
+            // ******
 
             app.UseEmbeddedBlazorContent(typeof(MatBlazor.BaseMatComponent).Assembly);
 
             app.UseEndpoints(endpoints =>
             {
-                endpoints.MapControllerRoute(
-                    name: "default",
-                    pattern: "{controller=Home}/{action=Index}/{id?}");
-                endpoints.MapRazorPages();
+                endpoints.MapControllers();
+                //endpoints.MapControllerRoute(
+                //    name: "default",
+                //    pattern: "{controller=Home}/{action=Index}/{id?}");
+                //endpoints.MapRazorPages();
                 endpoints.MapBlazorHub();
                 endpoints.MapFallbackToPage("/_Host");
             });

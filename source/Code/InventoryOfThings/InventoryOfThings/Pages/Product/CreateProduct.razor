@@ -1,4 +1,5 @@
-﻿@page "/product/create"
+﻿@attribute [Authorize]
+@page "/product/create"
 @inject NavigationManager NavigationManager
 @using InventoryOfThings.Services.ProductServices
 @inject IProductReadService ProductReadService
@@ -56,12 +57,12 @@
         </div>
     </div>
     @*<div class="form-field">
-        <label>Ausgeliehene Menge:</label>
-        <div>
-            <InputNumber @bind-Value="@product.AmountRent" />
-            <ValidationMessage For="@(() => product.AmountRent)" />
-        </div>
-    </div>*@
+            <label>Ausgeliehene Menge:</label>
+            <div>
+                <InputNumber @bind-Value="@product.AmountRent" />
+                <ValidationMessage For="@(() => product.AmountRent)" />
+            </div>
+        </div>*@
     <div class="form-field">
         <label>QR Code Container:</label>
         <div>
@@ -99,7 +100,7 @@
     {
         try
         {
-            if(product.AmountAvailable == 0)
+            if (product.AmountAvailable == 0)
             {
                 message = "Amount cannot be 0";
                 return;
@@ -117,7 +118,8 @@
                         message = "Produkt mit diesem QR-Code ist bereits in DB enthalten";
                         return;
                     }
-                }catch (Exception e)
+                }
+                catch (Exception e)
                 {
                     message = e.Message;
                     return;
@@ -142,7 +144,8 @@
                 {
                     NavigationManager.NavigateTo("/productInventory");
                 }
-            } catch (Exception e)
+            }
+            catch (Exception e)
             {
                 message = e.Message;
             }

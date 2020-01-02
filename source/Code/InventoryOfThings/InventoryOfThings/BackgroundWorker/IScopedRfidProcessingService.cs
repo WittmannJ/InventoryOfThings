@@ -71,6 +71,10 @@ namespace InventoryOfThings.BackgroundWorker
                 {
                     _logger.LogError(fe.StackTrace);
                 }
+                catch (OverflowException oe)
+                {
+                    _logger.LogError(oe.StackTrace);
+                }
             }
         }
 
@@ -87,6 +91,7 @@ namespace InventoryOfThings.BackgroundWorker
                 port.DataBits = 8;
                 port.StopBits = StopBits.One;
                 port.Open();
+                _logger.LogInformation("[Rfid] Rfid-Reader is listening!");
             }
             catch (Exception ex)
             {
@@ -94,6 +99,7 @@ namespace InventoryOfThings.BackgroundWorker
             }
             while (!stoppingToken.IsCancellationRequested)
             {
+                _logger.LogInformation("Background service is running!");
                 await Task.Delay(5000, stoppingToken);
             }
         }
@@ -136,6 +142,7 @@ namespace InventoryOfThings.BackgroundWorker
         {
             _logger.LogInformation(
                 "Consume Scoped Service Hosted Sevice is topping.");
+
 
             await Task.CompletedTask;
         }

@@ -1,4 +1,5 @@
-﻿@page "/container/edit/{containerId:guid}"
+﻿@attribute [Authorize]
+@page "/container/edit/{containerId:guid}"
 @inject NavigationManager NavigationManager
 @using InventoryOfThings.Services.ContainerServices
 @inject IContainerReadService  ContainerReadService
