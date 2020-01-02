@@ -21,7 +21,6 @@ using Swashbuckle.AspNetCore.Swagger;
 using InventoryOfThings.Helper;
 using System.IO;
 using InventoryOfThings.Installers;
-using SwaggerOptions = InventoryOfThings.Options.SwaggerOptions;
 using Microsoft.Extensions.Hosting;
 using EmbeddedBlazorContent;
 
