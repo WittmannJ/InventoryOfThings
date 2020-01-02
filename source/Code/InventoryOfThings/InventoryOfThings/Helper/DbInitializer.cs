@@ -15,8 +15,11 @@ namespace InventoryOfThings.Helper
             UserManager<IdentityUser> userManager, 
             ILogger<DbInitializer> logger)
         {
-            var success = await CreateDefaultUser(userManager, logger, "test@tester.com", "test@tester.com");
-            await SetPasswordForUser(userManager, logger, "test@tester.com", success, "Test123!");
+            var users = userManager.Users.Count();
+            if(users == 0) {
+                var success = await CreateDefaultUser(userManager, logger, "admin@iotlab.com", "admin@iotlab.com");
+                await SetPasswordForUser(userManager, logger, "admin@iotlab.com", success, "Test123!");
+            }            
         }        
 
         private static async Task<IdentityUser> CreateDefaultUser(UserManager<IdentityUser> userManager, ILogger<DbInitializer> logger, string displayName, string email)
@@ -53,7 +56,7 @@ namespace InventoryOfThings.Helper
             IdentityResult identityResult = await userManager.AddPasswordAsync(user, password);
             if (identityResult.Succeeded)
             {
-                logger.LogTrace($"Set password `{password}` for default user `{email}` successfully");
+                logger.LogTrace($"Set password for default user `{email}` successfully");
             }
             else
             {

@@ -80,25 +80,32 @@ namespace InventoryOfThings
                 app.UseHttpsRedirection();
             }
 
-            app.UseStaticFiles();
+            //app.UseStaticFiles();
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
-            var swaggerOptions = new SwaggerOptions();
-            configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
-            app.UseSwagger(options =>
-            {
-                options.RouteTemplate = swaggerOptions.JsonRoute;
-            });
+            //var swaggerOptions = new SwaggerOptions();
+            //configuration.GetSection(nameof(SwaggerOptions)).Bind(swaggerOptions);
+            //app.UseSwagger(options =>
+            //{
+            //    options.RouteTemplate = swaggerOptions.JsonRoute;
+            //});
 
-            app.UseSwaggerUI(options =>
-            {
-                options.SwaggerEndpoint(swaggerOptions.UIEndpoint, swaggerOptions.Description);
-            });
+            //app.UseSwaggerUI(options =>
+            //{
+            //    options.SwaggerEndpoint(swaggerOptions.UIEndpoint, swaggerOptions.Description);
+            //});
 
             app.UseRouting();
 
+            // ******
+            // BLAZOR COOKIE Auth Code (begin)
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+            app.UseCookiePolicy();
             app.UseAuthentication();
-            app.UseAuthorization();
+            //app.UseAuthorization();
+            // BLAZOR COOKIE Auth Code (end)
+            // ******
 
             app.UseEmbeddedBlazorContent(typeof(MatBlazor.BaseMatComponent).Assembly);
 

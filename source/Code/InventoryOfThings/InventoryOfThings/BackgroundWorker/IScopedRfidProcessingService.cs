@@ -71,6 +71,10 @@ namespace InventoryOfThings.BackgroundWorker
                 {
                     _logger.LogError(fe.StackTrace);
                 }
+                catch (OverflowException oe)
+                {
+                    _logger.LogError(oe.StackTrace);
+                }
             }
         }
 

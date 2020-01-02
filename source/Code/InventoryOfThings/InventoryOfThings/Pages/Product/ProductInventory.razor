@@ -7,12 +7,20 @@
 
 <h4>Produkte</h4>
 
-<div>
-    <button class="btn btn-success" @onclick="NavigateToCreate">Neues Produkt</button>
-    <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
-    <button class="btn btn-success" disabled="@_isDisabled" @onclick="NavigateToEdit">Edit</button>
-    <button class="btn btn-danger" disabled="@_isDisabled" @onclick="NavigateToDelete">Delete</button>
-</div>
+<AuthorizeView>
+    <Authorized>
+        <div>
+            <button class="btn btn-success" @onclick="NavigateToCreate">Neues Produkt</button>
+            <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
+            <button class="btn btn-success" disabled="@_isDisabled" @onclick="NavigateToEdit">Edit</button>
+            <button class="btn btn-danger" disabled="@_isDisabled" @onclick="NavigateToDelete">Delete</button>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
+    </NotAuthorized>
+</AuthorizeView>
+
 
 <br />
 

@@ -20,9 +20,10 @@
     else
     {
         <div>
-            <span class="badge badge-success" @onclick="RfidReset">Ausleihen aktiv</span>
+            <span class="badge badge-success">Ausleihen aktiv</span>
+            <br/>
             <button class="btn btn-warning" @onclick="RfidReset">Konto schließen</button>
-            <p>@AppState.Value.currentRfidTagId</p>
+            <p>@*@AppState.Value.currentRfidTagId*@</p>
         </div>
     }
 
@@ -62,6 +63,7 @@
     </NotAuthorized>
     
 </AuthorizeView>
+<LoginControl/>
   
     
 </div>

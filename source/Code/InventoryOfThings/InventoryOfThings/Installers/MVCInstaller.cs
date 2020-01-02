@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 using InventoryOfThings.BackgroundWorker;
 using InventoryOfThings.Helper;
@@ -40,17 +41,18 @@ namespace InventoryOfThings.Installers
                 o.DetailedErrors = true;
                 
             });
-            services.AddMvc(
-                //This line is necessary or else we get an error if we want to access the swagger.json file
-                //That is because the WebEssentials.PWA package is not fully compatible with Swashbuckle (nuget package for the swagger documentation)
-                //It basically disables some pwa functionality in order for swagger to work
-                //see more here: https://github.com/TrilonIO/aspnetcore-angular-universal/issues/656
-                c => {
-                    c.Conventions.Add(new ApiExplorerIgnores());
-                    c.EnableEndpointRouting = false;
-                }
+            //services.AddMvc(
+            //    //This line is necessary or else we get an error if we want to access the swagger.json file
+            //    //That is because the WebEssentials.PWA package is not fully compatible with Swashbuckle (nuget package for the swagger documentation)
+            //    //It basically disables some pwa functionality in order for swagger to work
+            //    //see more here: https://github.com/TrilonIO/aspnetcore-angular-universal/issues/656
+            //    c =>
+            //    {
+            //        c.Conventions.Add(new ApiExplorerIgnores());
+            //        c.EnableEndpointRouting = false;
+            //    }
 
-            ).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+            //).SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
 
             services.AddProgressiveWebApp(new PwaOptions
@@ -66,16 +68,27 @@ namespace InventoryOfThings.Installers
              * just call /swagger and you get an index.html file describing all available api's and also let's you test them without
              * the need for postman, curl, etc.
              */
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Version = "v1",
-                    Title = "ToDo API",                    
-                });
-            });
+            //services.AddSwaggerGen(c =>
+            //{
+            //    c.SwaggerDoc("v1", new OpenApiInfo
+            //    {
+            //        Version = "v1",
+            //        Title = "ToDo API",
+            //    });
+            //});
 
             //services.AddHostedService<Worker>();
+
+            // ******
+            // BLAZOR COOKIE Auth Code (begin)
+            // From: https://github.com/aspnet/Blazor/issues/1554
+            // HttpContextAccessor
+            services.AddHttpContextAccessor();
+            services.AddScoped<HttpContextAccessor>();
+            services.AddHttpClient();
+            services.AddScoped<HttpClient>();
+            // BLAZOR COOKIE Auth Code (end)
+            // ******
         }
     }
 }

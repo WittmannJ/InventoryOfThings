@@ -27,7 +27,7 @@ namespace InventoryOfThings.Installers
 
             //identity -> this is all needed for user management
             services.AddDefaultIdentity<IdentityUser>().AddEntityFrameworkStores<InventoryOfThingsContext>();
-            services.AddScoped<AuthenticationStateProvider, ServerAuthenticationStateProvider>();
+            //services.AddScoped<AuthenticationStateProvider, ServerAuthenticationStateProvider>();
 
 
             // Injected needed classes
