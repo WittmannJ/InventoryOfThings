@@ -42,7 +42,6 @@ namespace InventoryOfThings.Helper
             else
             {
                 ApplicationException exception = new ApplicationException($"Default user `{email}` cannot be created");
-                //logger.LogError(exception, GetIdentiryErrorsInCommaSeperatedList(identityResult));
                 throw exception;
             }
 
@@ -61,7 +60,6 @@ namespace InventoryOfThings.Helper
             else
             {
                 ApplicationException exception = new ApplicationException($"Password for the user `{email}` cannot be set");
-                //logger.LogError(exception, GetIdentiryErrorsInCommaSeperatedList(identityResult));
                 throw exception;
             }
         }
