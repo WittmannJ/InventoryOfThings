@@ -64,6 +64,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\V1\" />
+    <Folder Include="database\" />
     <Folder Include="Pages\Admin\" />
   </ItemGroup>
 

@@ -14,7 +14,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
 
         public async Task<List<Transaction>> GetAllTransactionsAsync()
         {
-            return await this.Context.Transactions.Include(r => r.Product).ToListAsync();
+            return await this.Context.Transactions.ToListAsync();
         }
     }
 }

@@ -246,6 +246,7 @@
                     Id = Guid.NewGuid(),
                     TimeStamp = DateTime.Now,
                     ProductId = Product.Id,
+                    ProductName = Product.Name,
                     TransactionType = TransactionType.Rent,
                     Amount = _amountToRent,
                     RfidTagId = AppState.Value.currentRfidTagId
@@ -300,6 +301,7 @@
                     Id = Guid.NewGuid(),
                     TimeStamp = DateTime.Now,
                     ProductId = Product.Id,
+                    ProductName = Product.Name,
                     TransactionType = TransactionType.Return,
                     Amount = _amountToReturn,
                     RfidTagId = AppState.Value.currentRfidTagId

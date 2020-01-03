@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InventoryOfThings.Data.Migrations
 {
     [DbContext(typeof(InventoryOfThingsContext))]
-    [Migration("20191230165954_adminuser2")]
-    partial class adminuser2
+    [Migration("20200103132944_InitialDbSchema")]
+    partial class InitialDbSchema
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -111,6 +111,9 @@ namespace InventoryOfThings.Data.Migrations
                     b.Property<Guid>("ProductId")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ProductName")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("RfidTagId")
                         .HasColumnType("TEXT");
 
@@ -121,8 +124,6 @@ namespace InventoryOfThings.Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
 
                     b.ToTable("Transactions");
                 });
@@ -151,22 +152,6 @@ namespace InventoryOfThings.Data.Migrations
                         .HasName("RoleNameIndex");
 
                     b.ToTable("AspNetRoles");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "d03307eb-6d09-4d1a-abcd-8dbc56db8f47",
-                            ConcurrencyStamp = "a12de48a-0277-4119-88b7-ab2eede41ce8",
-                            Name = "Admin",
-                            NormalizedName = "ADMIN"
-                        },
-                        new
-                        {
-                            Id = "da7e78db-1941-434b-8947-68896e03e8ab",
-                            ConcurrencyStamp = "e064324b-6e09-4ef0-962d-a95d9a8cb6bb",
-                            Name = "User",
-                            NormalizedName = "USER"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -254,25 +239,6 @@ namespace InventoryOfThings.Data.Migrations
                         .HasName("UserNameIndex");
 
                     b.ToTable("AspNetUsers");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = "e2ea3b80-c8f9-4282-b8ca-e5311d9f0f44",
-                            AccessFailedCount = 0,
-                            ConcurrencyStamp = "e5eadac5-736b-4554-82f3-440b1871def5",
-                            Email = "tester@test.com",
-                            EmailConfirmed = true,
-                            LockoutEnabled = false,
-                            NormalizedEmail = "TESTER@TEST.COM",
-                            NormalizedUserName = "TESTER",
-                            PasswordHash = "AQAAAAEAACcQAAAAECb9pSCvUohaqacTIaksmV00fm+1UbycScNIPRhwfAMUhr2I7iENiwta62rgnVElxQ==",
-                            PhoneNumber = "123456789",
-                            PhoneNumberConfirmed = false,
-                            SecurityStamp = "b133820b-d2ad-4589-b80a-6a6a5ebe6b76",
-                            TwoFactorEnabled = false,
-                            UserName = "tester"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -301,10 +267,12 @@ namespace InventoryOfThings.Data.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .HasMaxLength(128);
 
                     b.Property<string>("ProviderKey")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .HasMaxLength(128);
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("TEXT");
@@ -341,10 +309,12 @@ namespace InventoryOfThings.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LoginProvider")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .HasMaxLength(128);
 
                     b.Property<string>("Name")
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .HasMaxLength(128);
 
                     b.Property<string>("Value")
                         .HasColumnType("TEXT");
@@ -369,15 +339,6 @@ namespace InventoryOfThings.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("InventoryOfThings.Data.Core.Domain.Transaction", b =>
-                {
                     b.HasOne("InventoryOfThings.Data.Core.Domain.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
