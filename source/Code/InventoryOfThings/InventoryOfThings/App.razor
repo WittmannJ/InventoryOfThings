@@ -65,7 +65,7 @@
             timer.Dispose();
             timer = null;
         }
-        
+
         //RfidReaderService.SaveRfidId(string.Empty);
         Dispatcher.Dispatch(new RfidResetAction());
     }
@@ -81,6 +81,32 @@
             timer.Start();
             Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
         }
+
+        if (!string.IsNullOrEmpty(rfidTagId))
+        {
+            //falls die neue eingelesene rfid nicht den gleichen Wert wie die zuletzt eingelesene
+            //rfid hat, dann möchte ich den wert der aktuellen Rfid durch diesen ersetzen
+            //und natürlich den timer wieder bei 0 starten lassen
+            if (!AppState.Value.currentRfidTagId.Equals(rfidTagId))
+            {
+                //zuerst wird der timer gestoppt
+                if (timer != null)
+                {
+                    timer.Stop();
+                    timer.Dispose();
+                    timer = null;
+                }
+                //anschließend wird der timer neu gestartet
+                timer = new Timer();
+                timer.Interval = 60000;
+                timer.Elapsed += TimerOnElapsed;
+                timer.Start();
+
+                //und die Zustand der App wird auf die neue rfid geändert
+                Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
+            }
+        }
+
 
         //StateHasChanged();
         //if (!String.IsNullOrEmpty(rfidTagId))
