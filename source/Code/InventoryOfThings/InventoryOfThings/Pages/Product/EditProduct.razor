@@ -32,12 +32,6 @@
             <ValidationMessage For="@(() => product.ShortDescription)" />
         </div>
     </div><div class="form-field">
-        <label>Ist verfügbar:</label>
-        <div>
-            <InputCheckbox @bind-Value="@product.IsAvailable" />
-            <ValidationMessage For="@(() => product.IsAvailable)" />
-        </div>
-    </div><div class="form-field">
         <label>Ist einsatzbereit:</label>
         <div>
             <InputCheckbox @bind-Value="@product.IsWorking" />
@@ -89,7 +83,7 @@
 
     public string Message { get; set; }
 
-    ProductDto product = new ProductDto();
+    ProductEditDto product = new ProductEditDto();
     ContainerDto container = new ContainerDto();
 
     protected override void OnAfterRender(bool firstRender)
@@ -114,7 +108,7 @@
     {
         try
         {
-            product = await ProductReadService.GetProductByIdAsync(productId);
+            product = await ProductReadService.GetEditProductByIdAsync(productId);
             qrCode = product.QR.ToString();
 
             container = await ProductReadService.GetContainerByProductId(productId);
@@ -130,12 +124,6 @@
     {
         try
         {
-            if (product.AmountAvailable == 0)
-            {
-                message = "Amount cannot be 0";
-                return;
-            }
-
             var potentialContainerQR = new Guid(qrCodeContainer.ToLower());
             // QR vom Produkt ist nicht null oder leer
             if (!String.IsNullOrEmpty(qrCode))

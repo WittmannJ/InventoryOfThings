@@ -54,6 +54,20 @@ namespace InventoryOfThings.Services.ProductServices
             return await _productRepository.CheckExistanceByQR(productToCreate.QR);
         }
 
+        public async Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductCreateDto productToCreate)
+        {
+            if (productToCreate == null)
+                throw new ArgumentNullException();
+
+            if (productToCreate.QR == null)
+                return false;
+
+            if (productToCreate.QR.Equals(Guid.Empty))
+                return false;
+
+            return await _productRepository.CheckExistanceByQR(productToCreate.QR);
+        }
+
         /// <summary>
         /// Gets the corresponding container from the db and creates the location information based on the parents of the container
         /// </summary>
@@ -176,6 +190,42 @@ namespace InventoryOfThings.Services.ProductServices
             return product;
         }
 
+        public async Task<ProductEditDto> GetEditProductByIdAsync(Guid productId)
+        {
+            if (productId.Equals(Guid.Empty))
+            {
+                throw new ArgumentException("The Guid cannot be Empty!");
+            }
+
+            var productFromDatabase = await _productRepository.GetAsync(productId);
+
+            /* if (productFromDatabase == null)
+             {
+                 return null;
+             }*/
+
+            if (productFromDatabase == null)
+            {
+                throw new ArgumentNullException("The referenced is null!");
+            }
+
+            var product = new ProductEditDto
+            {
+                Name = productFromDatabase.Name,
+                Id = productFromDatabase.Id,
+                AmountAvailable = productFromDatabase.AmountAvailable,
+                AmountRent = productFromDatabase.AmountRent,
+                Description = productFromDatabase.Description,
+                IsAvailable = productFromDatabase.IsAvailable,
+                IsWorking = productFromDatabase.IsWorking,
+                Picture = productFromDatabase.Picture,
+                QR = productFromDatabase.QR,
+                ShortDescription = productFromDatabase.ShortDescription
+            };
+
+            return product;
+        }
+
         public async Task<ProductDto> GetProductByQRAsync(Guid qrCode)
         {
             if (qrCode.Equals(Guid.Empty))
@@ -192,7 +242,7 @@ namespace InventoryOfThings.Services.ProductServices
                     Id = product.Id,
                     Name = product.Name,
                     AmountAvailable = product.AmountAvailable,
-                    AmountRent= product.AmountRent,
+                    AmountRent = product.AmountRent,
                     Description = product.Description,
                     IsAvailable = product.IsAvailable,
                     IsWorking = product.IsWorking,

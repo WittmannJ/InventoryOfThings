@@ -16,6 +16,8 @@ namespace InventoryOfThings.Services.ProductServices
 
         Task<ProductDto> GetProductByIdAsync(Guid productId);
 
+        Task<ProductEditDto> GetEditProductByIdAsync(Guid productId);
+
         Task<int> GetCountOfProducts();        
 
         Task<ProductDto> GetProductByQRAsync(Guid qrCode);
@@ -44,6 +46,8 @@ namespace InventoryOfThings.Services.ProductServices
         Task<bool> CheckIfQRCodeIsNotAlreadyAssignedToAContainer(Guid? productQR);
 
         Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductDto productToCreate);
+
+        Task<bool> CheckIfQRCodeIsAlreadyAssignedToAProduct(ProductCreateDto productToCreate);
 
         Task<string> GetLocationOfProduct(Guid productId);
 

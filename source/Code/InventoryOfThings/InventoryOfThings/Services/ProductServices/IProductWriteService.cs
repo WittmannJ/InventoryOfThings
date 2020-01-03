@@ -10,9 +10,9 @@ namespace InventoryOfThings.Services.ProductServices
 {
     public interface IProductWriteService
     {
-        Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR);
+        Task<bool> CreateProductAsync(ProductCreateDto productToCreate, Guid containerQR);
         Task<bool> AddProductToContainer(Guid productId, Guid containerId);
-        Task<bool> UpdateProductAsync(ProductDto productToUpdate);
+        Task<bool> UpdateProductAsync(ProductEditDto productToUpdate);
         Task<bool> DeleteProductAsync(Guid productId);
         Task<bool> ReturnProduct(Guid id, int amountToReturn);
         Task<bool> RentProduct(Guid id, int amountToRent);

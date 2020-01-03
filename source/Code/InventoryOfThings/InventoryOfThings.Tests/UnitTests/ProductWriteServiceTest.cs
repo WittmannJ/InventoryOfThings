@@ -26,7 +26,7 @@ namespace InventoryOfThings.Tests.UnitTests
         [Theory]
         [InlineData(null, null)]
         //MethodName_StateUnderTest_ExpectedBehavior
-        public async void CreateProductAsync_GivenProductObjectIsNull_ThrowsArgumentNullException(ProductDto productToCreate, Guid containerQR)
+        public async void CreateProductAsync_GivenProductObjectIsNull_ThrowsArgumentNullException(ProductCreateDto productToCreate, Guid containerQR)
         {
             //arrange
             var uow = new Mock<IUnitOfWork>().Object;
@@ -53,7 +53,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenProductObjectIsNotNullButContainerQRIsEmpty_ThrowsArgumentException()
         {
             //arrange
-            var productToCreate = new ProductDto();
+            var productToCreate = new ProductCreateDto();
             var containerQR = Guid.Empty;
 
             var uow = new Mock<IUnitOfWork>().Object;
@@ -80,7 +80,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenProductIsNullButGuidIsValid_ThrowsArgumentNullException()
         {
             //arrange
-            ProductDto productToCreate = null;
+            ProductCreateDto productToCreate = null;
             var containerQR = Guid.NewGuid();
 
             var uow = new Mock<IUnitOfWork>().Object;
@@ -106,7 +106,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenContainerQRIsAlreadyAssignedToAnExistingProduct_ThrowsArgumentException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -151,7 +151,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenContainerQRIsNotAssignedToAContainer_ThrowsArgumentException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -202,7 +202,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenQRCodeForProductIsAlreadyAssignedToAnotherProduct_ThrowsArgumentException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -259,7 +259,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_GivenQRCodeForProductIsAlreadyAssignedToAContainer_ThrowsArgumentException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -324,7 +324,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_ContainerCouldNotBeRetrievedFromDatabase_ThrowsException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -389,7 +389,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_ContainerCouldNotBeFoundByContainerQRCode_ThrowsArgumentException()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -458,7 +458,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_ModificationCouldNotBeSafedOnTheDatabase_ReturnFalse()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -527,7 +527,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void CreateProductAsync_ModificationsWereSuccessfullySavedOnTheDatabase_ReturnTrue()
         {
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -595,7 +595,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             var sameQRCodeForProductAndContainer = Guid.NewGuid();
             // Arrange
-            var testProduct = new ProductDto
+            var testProduct = new ProductCreateDto
             {
                 Id = Guid.NewGuid(),
                 AmountAvailable = 1,
@@ -1399,7 +1399,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void UpdateProductAsync_ProductUpdateWasSuccessfullySavedInDatabase_ReturnTrue()
         {
             // Arrange
-            var productWithChanges = new ProductDto();
+            var productWithChanges = new ProductEditDto();
 
             //mock dependencies for ProductWriteService
             var uowMock = new Mock<IUnitOfWork>();
@@ -1422,7 +1422,7 @@ namespace InventoryOfThings.Tests.UnitTests
         public async void UpdateProductAsync_ProductUpdateFailedInDatabse_ReturnFalse()
         {
             // Arrange
-            var productWithChanges = new ProductDto();
+            var productWithChanges = new ProductEditDto();
 
             //mock dependencies for ProductWriteService
             var uowMock = new Mock<IUnitOfWork>();
