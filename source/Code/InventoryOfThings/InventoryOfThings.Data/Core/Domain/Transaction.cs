@@ -19,8 +19,7 @@ namespace InventoryOfThings.Data.Core.Domain
 
         public Guid ProductId { get; set; }
 
-        public virtual Product Product { get; set; }
-
+        public string ProductName { get; set; }
         public TransactionType TransactionType { get; set; }
 
         public int Amount { get; set; }
