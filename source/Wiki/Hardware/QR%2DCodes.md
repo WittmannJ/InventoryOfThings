@@ -10,3 +10,5 @@ Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule m�
 1. GUID Erzeugen (zum Beispiel über Visual Studio)
 2. In beliebigen QR-Code Generator aus dem Internet die GUID als Text hinterlegen und den QR-Code erzeugen/speichern
 3. QR-Codes über Word o.Ä. drucken
+
+Anschließend können die erzeugten QR Codes mit durchsichtigem oder doppelseitig klebendem Klebeband an den Produkten und Containern angebracht und eingescannt werden.
