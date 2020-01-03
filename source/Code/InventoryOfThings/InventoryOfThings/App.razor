@@ -1,4 +1,5 @@
 ﻿@inherits Blazor.Fluxor.Components.FluxorComponent
+@implements IDisposable
 @using  Blazor.Fluxor
 @using  InventoryOfThings.Store.App
 
@@ -46,20 +47,41 @@
     public int ProductCount { get; set; }
     ProductDto Product = new ProductDto();
     string Fehlernachricht = null;
+    bool rfidChanged = false;
 
     string rfidTagId = String.Empty;
+    Timer timer;
 
     protected override void OnInitialized()
     {
         RfidReaderService.OnChange += OnRfidTagIdChange;
         rfidTagId = RfidReaderService.getLastScannedRfidId();
     }
+    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
+    {
+        if(timer != null)
+        {
+            timer.Stop();
+            timer.Dispose();
+            timer = null;
+        }
+        
+        //RfidReaderService.SaveRfidId(string.Empty);
+        Dispatcher.Dispatch(new RfidResetAction());
+    }
 
     private void OnRfidTagIdChange()
     {
-
         rfidTagId = RfidReaderService.getLastScannedRfidId();
-        Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
+        if (!string.IsNullOrEmpty(rfidTagId) && timer==null)
+        {
+            timer = new Timer();
+            timer.Interval = 20000;
+            timer.Elapsed += TimerOnElapsed;
+            timer.Start();
+            Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
+        }
+
         //StateHasChanged();
         //if (!String.IsNullOrEmpty(rfidTagId))
         //{
@@ -127,6 +149,14 @@
             Fehlernachricht = "Format des QR-Codes oder Scan-Vorgang ist fehlerhaft!";
             OpenDialogFromCode();
             StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        if (timer != null)
+        {
+            timer.Dispose();
         }
     }
 }
