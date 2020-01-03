@@ -13,3 +13,6 @@
 * **Funk-Standard**: Bluetooth Low Energy (BLE)
 * **Basis Station vorhanden**: ja
 * **QR-Code Größe**: unbekannt (Empfohlen wird 2cm)
+
+
+[Insert: Wie übermittelt der Scanner die Daten an die Applikation]
