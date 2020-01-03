@@ -61,6 +61,7 @@ namespace InventoryOfThings.Pages
                 var authProperties = new AuthenticationProperties
                 {
                     IsPersistent = true,
+                    ExpiresUtc = DateTime.UtcNow.AddMinutes(60),
                     RedirectUri = this.Request.Host.Value
                 };
                 try
