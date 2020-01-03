@@ -115,7 +115,7 @@ namespace InventoryOfThings.Services.ProductServices
             return container.Products.Remove(container?.Products.FirstOrDefault(b => b.ProductId.Equals(productId)));
         }
 
-        public async Task<bool> CreateProductAsync(ProductDto productToCreate, Guid containerQR)
+        public async Task<bool> CreateProductAsync(ProductCreateDto productToCreate, Guid containerQR)
         {
             if (productToCreate == null)
             {
@@ -267,7 +267,7 @@ namespace InventoryOfThings.Services.ProductServices
             return databaseOperationSuccess > 0;
         }
 
-        public async Task<bool> UpdateProductAsync(ProductDto productWithChanges)
+        public async Task<bool> UpdateProductAsync(ProductEditDto productWithChanges)
         {
             _productRepository.UpdateProduct(productWithChanges);
             var databaseOperationResult = await _unitOfWork.CompleteAsync();

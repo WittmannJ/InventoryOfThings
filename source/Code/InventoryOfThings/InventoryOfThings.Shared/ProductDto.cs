@@ -39,7 +39,6 @@ namespace InventoryOfThings.Shared
 
         [Required]
         [Range(0, Int16.MaxValue)]
-        [CustomValidatorForAmountRent("AmountAvailable")]
         public int AmountRent { get; set; } = 0;
 
         public string Picture { get; set; }
