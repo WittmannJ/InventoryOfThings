@@ -94,7 +94,7 @@
             }
         </MatDialogContent>
         <MatDialogActions>
-            <MatButton Raised="true" OnClick="RentProduct" style="background-color:red; margin:auto">OK</MatButton>
+            <MatButton Disabled="@_isRentOkButtonDisabled" Raised="true" OnClick="RentProduct" style="background-color:red; margin:auto">OK</MatButton>
             <MatButton Raised="true" OnClick="@(e => { _rentDialogIsOpen = false; })" style="background-color:red; margin:auto">Cancel</MatButton>
         </MatDialogActions>
     </MatDialog>
@@ -124,7 +124,7 @@
             }
         </MatDialogContent>
         <MatDialogActions>
-            <MatButton Raised="true" OnClick="ReturnProduct" style="background-color:red; margin:auto">OK</MatButton>
+            <MatButton Disabled="@_isReturnOkButtonDisabled" Raised="true" OnClick="ReturnProduct" style="background-color:red; margin:auto">OK</MatButton>
             <MatButton Raised="true" OnClick="@(e => { _returnDialogIsOpen = false; })" style="background-color:red; margin:auto">Cancel</MatButton>
         </MatDialogActions>
     </MatDialog>
@@ -160,6 +160,8 @@
     bool _rentDialogIsOpen = false;
     bool _returnDialogIsOpen = false;
     bool dialogIsOpen = false;
+    bool _isReturnOkButtonDisabled = false;
+    bool _isRentOkButtonDisabled = false;
 
     protected override void OnInitialized()
     {
@@ -214,6 +216,8 @@
         //    Fehlernachricht = "Bitte lege deinen Studentenausweis auf den Rfid-Reader.";
         //    return;
         //}
+
+        _isRentOkButtonDisabled = true;
 
         if (_amountToRent > Product.AmountAvailable)
         {
@@ -270,6 +274,8 @@
 
     public async void ReturnProduct()
     {
+        _isReturnOkButtonDisabled = true;
+
         if (_amountToReturn > Product.AmountRent)
         {
             ReturnProductMessage = "You cannot return more products than are currently rent!";
@@ -335,6 +341,7 @@
 
     public void OpenRentProductPopUp()
     {
+        _isRentOkButtonDisabled = false;
         Message = null;
         RentProductMessage = null;
         _amountToRent = 1;
@@ -344,6 +351,7 @@
 
     public void OpenReturnProductPopUp()
     {
+        _isReturnOkButtonDisabled = false;
         Message = null;
         ReturnProductMessage = null;
         _amountToReturn = 1;
