@@ -58,29 +58,33 @@
     {
         <button class="btn btn-success" @onclick="OpenRentProductPopUp" disabled="@_isRentable">ausleihen</button>
         <button class="btn btn-warning" @onclick="OpenReturnProductPopUp" disabled="@_isReturnable">zurückgeben</button>
-        @*<button class="btn btn-warning" @onclick="helpwithrentingaproduct">hilfe</button>*@
-    } else
+    }
+    else
     {
         <strong>Bitte lege deinen Studentenausweis auf den Scanner um Produkte ausleihen und zurückgeben zu können!</strong>
     }
 
-    <br/>
-    <br/>
+    <br />
+    <br />
 
 
     <MatDialog @bind-IsOpen="@_rentDialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">Rent Product: @Product.Name</MatDialogTitle>
-        <MatDialogContent>
-            <EditForm Model="@Product">
-                <DataAnnotationsValidator />
+        <MatDialogContent>                           
                 <label>Verfügbare Menge: @Product.AmountAvailable</label>
                 <div class="form-field">
                     <label>Amount to Rent:</label>
                     <div>
-                        <InputNumber @bind-Value="@_amountToRent" />
+                        <p>
+                            <MatNumericUpDownField @bind-Value=@_amountToRent
+                                                   DecimalPlaces=0
+                                                   Outlined="true"                                                   
+                                                   AllowInput="false"
+                                                   Minimum=0 Maximum=Product.AmountAvailable>
+                            </MatNumericUpDownField>
+                        </p>
                     </div>
-                </div>
-            </EditForm>
+                </div>            
             @*<label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>*@
             @if (RentProductMessage != null)
             {
@@ -98,15 +102,19 @@
     <MatDialog @bind-IsOpen="@_returnDialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">Return Product @Product.Name</MatDialogTitle>
         <MatDialogContent>
-            <EditForm Model="@Product">
-                <DataAnnotationsValidator />
-                <div class="form-field">
-                    <label>Amount to Return:</label>
-                    <div>
-                        <InputNumber @bind-Value="@_amountToReturn" />
-                    </div>
+            <div class="form-field">
+                <label>Amount to Return:</label>
+                <div>
+                    <p>
+                        <MatNumericUpDownField @bind-Value=@_amountToReturn                                               
+                                               DecimalPlaces=0
+                                               Outlined="true"
+                                               AllowInput="false"
+                                               Minimum=0 Maximum=Product.AmountRent>
+                        </MatNumericUpDownField>
+                    </p>
                 </div>
-            </EditForm>
+            </div>
             @*<label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>*@
             @if (ReturnProductMessage != null)
             {
@@ -163,13 +171,15 @@
     protected override bool ShouldRender()
     {
         var renderUI = true;
+        _isReturnable = !(Product.AmountRent > 0);
+        _isRentable = !(Product.AmountAvailable > 0);
         //ich will dass der dialog zu ist also der wert false
         // falls der dialog zu ist soll er zu bleiben
         // falls der dialog offen ist und keine rfid da ist, dann soll er offen bleiben
         // falls der dialog offen ist und eine rfid vorhanden, dann soll dieser zu gehen
         _returnDialogIsOpen = _returnDialogIsOpen && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
-        _rentDialogIsOpen = _rentDialogIsOpen && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId);        
-        
+        _rentDialogIsOpen = _rentDialogIsOpen && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
+
         return renderUI;
     }
 

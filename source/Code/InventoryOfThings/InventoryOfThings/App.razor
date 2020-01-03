@@ -76,7 +76,7 @@
         if (!string.IsNullOrEmpty(rfidTagId) && timer==null)
         {
             timer = new Timer();
-            timer.Interval = 20000;
+            timer.Interval = 60000;
             timer.Elapsed += TimerOnElapsed;
             timer.Start();
             Dispatcher.Dispatch(new RfidScanAction(rfidTagId));
