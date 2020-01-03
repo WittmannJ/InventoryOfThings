@@ -107,7 +107,7 @@
                     </div>
                 </div>
             </EditForm>
-            <label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>
+            @*<label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>*@
             @if (ReturnProductMessage != null)
             {
                 <div class="alert alert-danger" role="alert">
@@ -157,7 +157,6 @@
     {
         base.OnInitialized();
         AppState.Subscribe(this);
-        //RfidReaderService.OnChange += OnRfidTagIdChange;
         rfidTagId = RfidReaderService.getLastScannedRfidId();
     }
 
@@ -168,25 +167,12 @@
         // falls der dialog zu ist soll er zu bleiben
         // falls der dialog offen ist und keine rfid da ist, dann soll er offen bleiben
         // falls der dialog offen ist und eine rfid vorhanden, dann soll dieser zu gehen
-        dialogIsOpen = dialogIsOpen && String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
+        _returnDialogIsOpen = _returnDialogIsOpen && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId);
+        _rentDialogIsOpen = _rentDialogIsOpen && !String.IsNullOrEmpty(AppState.Value.currentRfidTagId);        
+        
         return renderUI;
     }
 
-    private void OnRfidTagIdChange()
-    {
-
-        rfidTagId = RfidReaderService.getLastScannedRfidId();
-        if (!String.IsNullOrEmpty(rfidTagId))
-        {
-            //if (rfidTagId.Contains("[ProductDetail]"))
-            //{
-            //    dialogIsOpen = false;
-            //}
-            dialogIsOpen = false;
-
-        }
-        StateHasChanged();
-    }
 
     /// <summary>
     /// If the Parameter productId is set then this method gets called.
