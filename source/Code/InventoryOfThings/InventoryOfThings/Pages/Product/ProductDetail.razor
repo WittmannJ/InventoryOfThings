@@ -1,4 +1,5 @@
 ﻿@page "/product/{productId:guid}"
+@implements IDisposable
 
 @using InventoryOfThings.Store.App
 @using Blazor.Fluxor
@@ -70,21 +71,21 @@
 
     <MatDialog @bind-IsOpen="@_rentDialogIsOpen" Style="align:center">
         <MatDialogTitle style="margin:auto">Rent Product: @Product.Name</MatDialogTitle>
-        <MatDialogContent>                           
-                <label>Verfügbare Menge: @Product.AmountAvailable</label>
-                <div class="form-field">
-                    <label>Amount to Rent:</label>
-                    <div>
-                        <p>
-                            <MatNumericUpDownField @bind-Value=@_amountToRent
-                                                   DecimalPlaces=0
-                                                   Outlined="true"                                                   
-                                                   AllowInput="false"
-                                                   Minimum=1 Maximum=Product.AmountAvailable>
-                            </MatNumericUpDownField>
-                        </p>
-                    </div>
-                </div>            
+        <MatDialogContent>
+            <label>Verfügbare Menge: @Product.AmountAvailable</label>
+            <div class="form-field">
+                <label>Amount to Rent:</label>
+                <div>
+                    <p>
+                        <MatNumericUpDownField @bind-Value=@_amountToRent
+                                               DecimalPlaces=0
+                                               Outlined="true"
+                                               AllowInput="false"
+                                               Minimum=1 Maximum=Product.AmountAvailable>
+                        </MatNumericUpDownField>
+                    </p>
+                </div>
+            </div>
             @*<label> Nach der Eingabe der Menge bitte die Studierendenkarte auflegen!</label>*@
             @if (RentProductMessage != null)
             {
@@ -106,7 +107,7 @@
                 <label>Amount to Return:</label>
                 <div>
                     <p>
-                        <MatNumericUpDownField @bind-Value=@_amountToReturn                                               
+                        <MatNumericUpDownField @bind-Value=@_amountToReturn
                                                DecimalPlaces=0
                                                Outlined="true"
                                                AllowInput="false"
@@ -195,6 +196,8 @@
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductReadService.GetProductByIdAsync(productId);
+        _isReturnable = !(Product.AmountRent > 0);
+        _isRentable = !(Product.AmountAvailable > 0);
 
     }
 
@@ -256,6 +259,7 @@
                 };
 
                 Product = await ProductReadService.GetProductByIdAsync(productId);
+                _amountToRent = 0;
                 _rentDialogIsOpen = false;
                 Message = "Successfully rent products!";
             }
@@ -312,6 +316,7 @@
                     _transactionMessage = "Add Transaction failed!";
                 };
 
+                _amountToReturn = 0;
                 Product = await ProductReadService.GetProductByIdAsync(productId);
                 _returnDialogIsOpen = false;
                 Message = "Successfully returned products!";
@@ -357,5 +362,10 @@
         _amountToReturn = 1;
         _returnDialogIsOpen = true;
         StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        
     }
 }
