@@ -38,12 +38,12 @@ else
         Action<IGridColumnCollection<ContainerDto>> containersColumns = c =>
         {
             //c.Add(o => o.Id);
-            c.Add(o => o.Name);
-            c.Add(o => o.ParentName);
+            c.Add(o => o.Name).SetWidth(50);
+            c.Add(o => o.ParentName).SetWidth(50);
             //c.Add(o => o.QR);
             //c.Add(o => o.ParentID);
             //c.Add(o => o.ParentQR);
-            c.Add(o => o.ShortDescription);
+            c.Add(o => o.ShortDescription).SetWidth(200);
             //c.Add(o => o.Description);
         };
 

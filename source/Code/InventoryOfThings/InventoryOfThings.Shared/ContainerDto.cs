@@ -20,6 +20,7 @@ namespace InventoryOfThings.Shared
 
         public string Description { get; set; }
 
+        [StringLength(120, MinimumLength = 3, ErrorMessage = "Short description should be between 3 and 120 characters!")]
         public string ShortDescription { get; set; }
 
        // [Required]
