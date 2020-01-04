@@ -40,7 +40,7 @@ namespace InventoryOfThings.Services.ContainerServices
                 QR = containerfromDatabase.QR,
                 ShortDescription = containerfromDatabase.ShortDescription,
                 ParentQR = containerfromDatabase?.Parent?.QR,
-                ParentID = containerfromDatabase.ParentID
+                ParentID = containerfromDatabase?.ParentID
             };
 
             return container;

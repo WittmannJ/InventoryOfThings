@@ -234,7 +234,7 @@ namespace InventoryOfThings.Tests.UnitTests
                 return true;
             });
             //CheckIfQRCodeIsAlreadyAssignedToAProduct
-            productReadServiceMock.Setup(x => x.CheckIfQRCodeIsAlreadyAssignedToAProduct(It.IsAny<ProductDto>())).Returns(async () =>
+            productReadServiceMock.Setup(x => x.CheckIfQRCodeIsAlreadyAssignedToAProduct(It.IsAny<ProductCreateDto>())).Returns(async () =>
             {
                 await Task.Yield();
                 return true;
