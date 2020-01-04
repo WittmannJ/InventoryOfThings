@@ -37,13 +37,14 @@ else
         // Define columns for Containers to display
         Action<IGridColumnCollection<ContainerDto>> containersColumns = c =>
         {
-            c.Add(o => o.Id);
+            //c.Add(o => o.Id);
             c.Add(o => o.Name);
-            c.Add(o => o.QR);
-            c.Add(o => o.ParentID);
-            c.Add(o => o.ParentQR);
+            c.Add(o => o.ParentName);
+            //c.Add(o => o.QR);
+            //c.Add(o => o.ParentID);
+            //c.Add(o => o.ParentQR);
             c.Add(o => o.ShortDescription);
-            c.Add(o => o.Description);
+            //c.Add(o => o.Description);
         };
 
         // Define Containers query

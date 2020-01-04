@@ -119,7 +119,8 @@ namespace InventoryOfThings.Services.ContainerServices
                         Description = containerFromDatabase?.Description,
                         QR = containerFromDatabase?.QR,
                         ParentID = containerFromDatabase?.ParentID,
-                        ParentQR = containerFromDatabase?.Parent?.QR
+                        ParentQR = containerFromDatabase?.Parent?.QR,
+                        ParentName = containerFromDatabase?.Parent?.Name
                     };
                     containers.Add(containerDtoToAdd);
                 }
