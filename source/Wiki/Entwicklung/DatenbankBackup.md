@@ -44,6 +44,6 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
 
 <span style="text-decoration: underline;">Wichtig:</span>
-Für einen reibungslosen Ablauf des Cronjobs müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
+Für einen reibungslosen Ablauf der Backup-Funktionalität müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
 Optimalerweise: Bash Skript unter `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/`<br>
 Python Script unter  `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Python/`
