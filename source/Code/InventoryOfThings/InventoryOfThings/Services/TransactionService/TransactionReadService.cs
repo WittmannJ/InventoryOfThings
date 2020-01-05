@@ -25,6 +25,11 @@ namespace InventoryOfThings.Services.TransactionService
             return await _transactionRepository.GetAllTransactionsAsync();
         }
 
+        public async Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag)
+        {
+            return await _transactionRepository.GetAllTransactionByRfidTagAndProductId(productId, rfidTag);
+        }
+
         /// <summary>
         /// Creates a GridServer for Transactions with specific configurations and returns the item to display.
         /// </summary>

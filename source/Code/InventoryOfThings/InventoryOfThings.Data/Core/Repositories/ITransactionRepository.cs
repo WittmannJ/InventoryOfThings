@@ -9,5 +9,7 @@ namespace InventoryOfThings.Data.Core.Repositories
     public interface ITransactionRepository : IRepository<Transaction>
     {
         Task<List<Transaction>> GetAllTransactionsAsync();
+
+        Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag);
     }
 }

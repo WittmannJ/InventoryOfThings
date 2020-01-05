@@ -12,6 +12,8 @@ namespace InventoryOfThings.Services.TransactionService
     {
         Task<List<Transaction>> GetTransactionsAsync();
 
+        Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag);
+
         Task<ItemsDTO<Transaction>> GetTransactionsGridRowsAsync(Action<IGridColumnCollection<Transaction>> columns,
             QueryDictionary<StringValues> query);
     }
