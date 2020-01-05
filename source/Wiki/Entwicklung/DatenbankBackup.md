@@ -21,6 +21,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 `chmod u+x dbbackup.sh`
 
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
+-> hierfür in den Ordner /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ navigieren
 `nano flashbackup.py`
 
 -> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FPython%2Fflashbackup.py&version=GBdevelopment&_a=contents)
