@@ -12,7 +12,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 ```
 
 
-<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um das Verzeichnis "database" auf den Stick "PISTICK" zu 'backuppen'
+<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um den Inhalt des Verzeichnisses "database" auf den Stick "PISTICK" zu 'backuppen'
 
 <span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
 
@@ -42,3 +42,8 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 <span style="text-decoration: underline;">Erklärung:</span>
 Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
+
+<span style="text-decoration: underline;">Wichtig:</span>
+Für einen reibungslosen Ablauf müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
+Optimalerweise: Bash Skript unter `/source/Code/Bash/`; 
+Python Script unter  `/source/Code/Python/`
