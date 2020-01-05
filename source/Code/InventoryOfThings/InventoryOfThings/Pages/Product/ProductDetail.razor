@@ -13,6 +13,7 @@
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
 @inject ITransactionWriteService TransactionWriteService
+@inject ITransactionReadService TransactionReadService
 @inject NavigationManager NavigationManager
 @inject IRfidReaderService RfidReaderService
 @using MatBlazor
@@ -57,8 +58,8 @@
     @*<ProductDetailOperations />*@
     @if (!string.IsNullOrEmpty(AppState.Value.currentRfidTagId))
     {
-        <button class="btn btn-success" @onclick="OpenRentProductPopUp" disabled="@_isRentable">ausleihen</button>
-        <button class="btn btn-warning" @onclick="OpenReturnProductPopUp" disabled="@_isReturnable">zurückgeben</button>
+        <button class="btn btn-success" @onclick="OpenRentProductPopUp" disabled="@_isRentableDisabled">ausleihen</button>
+        <button class="btn btn-warning" @onclick="OpenReturnProductPopUp" disabled="@_isReturnableDisabled">zurückgeben</button>
     }
     else
     {
@@ -111,7 +112,7 @@
                                                DecimalPlaces=0
                                                Outlined="true"
                                                AllowInput="false"
-                                               Minimum=1 Maximum=Product.AmountRent>
+                                               Minimum=1 Maximum=_maxAmountToReturn>
                         </MatNumericUpDownField>
                     </p>
                 </div>
@@ -152,8 +153,8 @@
     ProductDto Product = new ProductDto();
     string Fehlernachricht = String.Empty;
     string rfidTagId = String.Empty;
-    bool _isRentable;
-    bool _isReturnable;
+    bool _isRentableDisabled;
+    bool _isReturnableDisabled;
     int _amountToRent = 1;
     int _amountToReturn = 1;
     string _transactionMessage = String.Empty;
@@ -163,6 +164,9 @@
     bool dialogIsOpen = false;
     bool _isReturnOkButtonDisabled = false;
     bool _isRentOkButtonDisabled = false;
+
+    int _maxAmountToReturn = 0;
+
 
     protected override void OnInitialized()
     {
@@ -174,8 +178,30 @@
     protected override bool ShouldRender()
     {
         var renderUI = true;
-        _isReturnable = !(Product.AmountRent > 0);
-        _isRentable = !(Product.AmountAvailable > 0);
+        //_isReturnableDisabled = !(Product.AmountRent > 0);
+        _isRentableDisabled = !(Product.AmountAvailable > 0);
+
+        if (!String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
+        {
+            if (Product.AmountRent == 0)
+            {
+                _isReturnableDisabled = true;
+            }
+            else
+            {
+                var result = CalculationWhetherProductCanBeReturned(Product.Id, AppState.Value.currentRfidTagId);
+                if (result > 0)
+                {
+                    _isReturnableDisabled = false;
+                    _maxAmountToReturn = result;
+                }
+                else
+                {
+                    _isReturnableDisabled = true;
+                }
+            }
+        }
+
         //ich will dass der dialog zu ist also der wert false
         // falls der dialog zu ist soll er zu bleiben
         // falls der dialog offen ist und keine rfid da ist, dann soll er offen bleiben
@@ -196,8 +222,8 @@
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductReadService.GetProductByIdAsync(productId);
-        _isReturnable = !(Product.AmountRent > 0);
-        _isRentable = !(Product.AmountAvailable > 0);
+        _isReturnableDisabled = !(Product.AmountRent > 0);
+        _isRentableDisabled = !(Product.AmountAvailable > 0);
 
     }
 
@@ -366,6 +392,27 @@
 
     public void Dispose()
     {
-        
+
+    }
+
+    public int CalculationWhetherProductCanBeReturned(Guid productId, string rfidTag)
+    {
+        var listOfSpecificTransactions = TransactionReadService.GetAllTransactionByRfidTagAndProductId(productId, rfidTag).Result;
+        int amountRent = 0;
+        int amountReturn = 0;
+
+        foreach (var item in listOfSpecificTransactions)
+        {
+            if (item.TransactionType == TransactionType.Rent)
+            {
+                amountRent = amountRent + item.Amount;
+            }
+            else
+            {
+                amountReturn = amountReturn + item.Amount;
+            }
+        }
+
+        return amountRent - amountReturn;
     }
 }
