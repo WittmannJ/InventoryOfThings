@@ -1,6 +1,7 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
+-> hierfür in den Ordner /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ navigieren<br><br>
 `nano dbbackup.sh`
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
