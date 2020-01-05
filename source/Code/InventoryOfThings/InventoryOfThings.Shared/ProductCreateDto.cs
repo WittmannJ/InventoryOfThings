@@ -36,7 +36,7 @@ namespace InventoryOfThings.Shared
         public int AmountAvailable { get; set; } = 1;
 
         [Required]
-        [Range(1, Int16.MaxValue)]
+        [Range(0, Int16.MaxValue)]
         public int AmountRent { get; set; } = 0;
 
         public string Picture { get; set; }
