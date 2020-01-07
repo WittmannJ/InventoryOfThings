@@ -72,12 +72,12 @@ namespace InventoryOfThings
             {
                 app.UseDeveloperExceptionPage();
             }
-            else
-            {
-                app.UseExceptionHandler("/Home/Error");
-                app.UseHsts();
-                app.UseHttpsRedirection();
-            }
+            //else
+            //{
+            //    app.UseExceptionHandler("/Home/Error");
+            //    app.UseHsts();
+            //    app.UseHttpsRedirection();
+            //}
 
             //app.UseStaticFiles();
 
@@ -98,7 +98,7 @@ namespace InventoryOfThings
 
             // ******
             // BLAZOR COOKIE Auth Code (begin)
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection();
             app.UseStaticFiles();
             app.UseCookiePolicy();
             app.UseAuthentication();
