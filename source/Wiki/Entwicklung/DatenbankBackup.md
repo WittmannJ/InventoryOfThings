@@ -1,6 +1,7 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
+-> hierfür in den Ordner /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ navigieren<br><br>
 `nano dbbackup.sh`
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
@@ -12,7 +13,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 ```
 
 
-<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um das Verzeichnis "database" auf den Stick "PISTICK" zu 'backuppen'
+<span style="text-decoration: underline;">Erklärung</span>: Greift auf flashbackup.py zu, um den Inhalt des Verzeichnisses "database" auf den Stick "PISTICK" zu 'backuppen'
 
 <span style="text-decoration: underline;">Bemerkung</span>: Der Stick muss Fat32 formatiert sein und als Volume Bezeichnung "PISTICK" erhalten
 
@@ -20,6 +21,7 @@ python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
 `chmod u+x dbbackup.sh`
 
 ## <span style="text-decoration: underline;">Python Skript erstellen</span>:
+-> hierfür in den Ordner /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Python/ navigieren <br><br>
 `nano flashbackup.py`
 
 -> [flashbackup.py](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FPython%2Fflashbackup.py&version=GBdevelopment&_a=contents)
@@ -42,3 +44,8 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 
 <span style="text-decoration: underline;">Erklärung:</span>
 Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
+
+<span style="text-decoration: underline;">Wichtig:</span>
+Für einen reibungslosen Ablauf der Backup-Funktionalität müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
+Optimalerweise: Bash Skript unter `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/`<br>
+Python Script unter  `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Python/`

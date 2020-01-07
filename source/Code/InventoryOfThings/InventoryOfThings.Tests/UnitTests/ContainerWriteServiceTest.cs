@@ -219,7 +219,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             //assert
             var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Contains("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-property. The Guid-Value mustn't be Guid.Empty!", exception.Message);
+            Assert.Contains("The provided instance of ContainerDto needs to have non-empty values for the Id and QR-properties. The Guid-Value mustn't be Guid.Empty!", exception.Message);
         }
 
         /// <summary>
@@ -300,7 +300,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             //assert
             var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Contains("The QR-Value for this container is already being used! Please choose another Guid for the QR-property", exception.Message);
+            Assert.Contains("The QR-Value for this container is already assigned to another container! Please choose another Guid for the QR-property", exception.Message);
         }
 
         /// <summary>
@@ -352,7 +352,7 @@ namespace InventoryOfThings.Tests.UnitTests
 
             //assert
             var exception = await Assert.ThrowsAsync<ArgumentException>(act);
-            Assert.Contains("The QR-Value for this container is already being used! Please choose another Guid for the QR-property", exception.Message);
+            Assert.Contains("The QR-Value for this container is already assigned to a product! Please choose another Guid for the QR-property", exception.Message);
         }
 
         /// <summary>

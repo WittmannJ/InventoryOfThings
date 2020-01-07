@@ -103,6 +103,12 @@
     {
         try
         {
+            if (String.IsNullOrEmpty(qrCode))
+            {
+                message = "The container QR-Code cannot be empty!";
+                return;
+            }
+
             container.QR = new Guid(qrCode.ToLower());
 
             if (String.IsNullOrEmpty(parentQrCode))

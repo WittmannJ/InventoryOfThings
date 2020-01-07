@@ -71,7 +71,7 @@ namespace InventoryOfThings.Tests.UnitTests
             //arrange
             var uowMock = new Mock<IUnitOfWork>();
 
-            uowMock.Setup(x => x.Containers.GetAsync(It.IsAny<Guid>())).Returns(async () =>
+            uowMock.Setup(x => x.Containers.GetContainerById(It.IsAny<Guid>())).Returns(async () =>
             {
                 await Task.Yield();
                 return new Container();
@@ -195,7 +195,7 @@ namespace InventoryOfThings.Tests.UnitTests
             //arrange
             var uowMock = new Mock<IUnitOfWork>();
 
-            uowMock.Setup(x => x.Containers.GetAllAsync()).Returns(async () =>
+            uowMock.Setup(x => x.Containers.GetAllContainersWithDependenciesAsync()).Returns(async () =>
             {
                 await Task.Yield();
                 var listOfContainers = new List<Container>();

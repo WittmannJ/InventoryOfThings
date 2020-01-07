@@ -45,15 +45,15 @@ else
         // Define columns for Products to display
         Action<IGridColumnCollection<ProductDto>> productColumns = c =>
         {
-            c.Add(o => o.Id);
-            c.Add(o => o.Name);
-            c.Add(o => o.IsWorking);
-            c.Add(o => o.IsAvailable);
-            c.Add(o => o.Description);
-            c.Add(o => o.ShortDescription);
-            c.Add(o => o.AmountAvailable);
-            c.Add(o => o.AmountRent);
-            c.Add(o => o.Location);
+            //c.Add(o => o.Id);
+            c.Add(o => o.Name).SetWidth(50);
+            //c.Add(o => o.IsWorking).SetWidth(50);
+            c.Add(o => o.IsAvailable).SetWidth(50);
+            c.Add(o => o.AmountAvailable).SetWidth(50);
+            //c.Add(o => o.Description);
+            c.Add(o => o.ShortDescription).SetWidth(200);
+            //c.Add(o => o.AmountRent);
+            c.Add(o => o.Location).SetWidth(100);
         };
 
         // Define Products query

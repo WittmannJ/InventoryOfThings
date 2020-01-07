@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using GridMvc.Server;
 using GridShared;
@@ -24,6 +25,11 @@ namespace InventoryOfThings.Services.TransactionService
             return await _transactionRepository.GetAllTransactionsAsync();
         }
 
+        public async Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag)
+        {
+            return await _transactionRepository.GetAllTransactionByRfidTagAndProductId(productId, rfidTag);
+        }
+
         /// <summary>
         /// Creates a GridServer for Transactions with specific configurations and returns the item to display.
         /// </summary>
@@ -33,8 +39,8 @@ namespace InventoryOfThings.Services.TransactionService
         public async Task<ItemsDTO<Transaction>> GetTransactionsGridRowsAsync(Action<IGridColumnCollection<Transaction>> columns,
             QueryDictionary<StringValues> query)
         {
-            var server = new GridServer<Transaction>(await GetTransactionsAsync(), new QueryCollection(query),
-                    true, "transactionsGrid", columns, 10)
+            var server = new GridServer<Transaction>(GetTransactionsAsync().Result.OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
+                    true, "transactionsGrid", columns, 15)
                 .Sortable()
                 .SetStriped(true)
                 .WithGridItemsCount()
