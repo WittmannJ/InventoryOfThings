@@ -30,13 +30,13 @@
 #include <SPI.h>
 #include <MFRC522.h>
 
-#define RST_PIN         22          // 22 for ESP32, 9 for Arudino Uno
-#define SS_1_PIN        21         // 21 for ESP32, 10 for Arduino Uno
+#define RST_PIN         9          // 22 for ESP32, 9 for Arudino Uno
+#define SS_1_PIN        10         // 21 for ESP32, 10 for Arduino Uno
 #define SS_2_PIN        8          // Configurable, take a unused pin, only HIGH/LOW required, must be diffrent to SS 1
 
 #define NR_OF_READERS   1
 
-uint lastScannedRfidTagId = 0;
+uint32_t lastScannedRfidTagId = 0;
 unsigned long timeInMillisOfLastSuccessfulScan;
 
 //byte ssPins[] = {SS_1_PIN, SS_2_PIN};
@@ -74,7 +74,7 @@ void dump_byte_array(byte *buffer, byte bufferSize) {
   for (byte i = 0; i < bufferSize; i++) {
     converter.array[i] = buffer[i];
   }
-  uint scannedRfidTagId = converter.integer;
+  uint32_t scannedRfidTagId = converter.integer;
   unsigned long currentTimeInMillis = millis();  
   // i want to check if the currentScanned Rfid has the same value as the lastScannedRfid
   // if that is the case then I want to do nothing
