@@ -47,7 +47,10 @@
         Verfügbare Menge: @Product.AmountAvailable
     </div>
     <div>
-        Ausgeliehene Menge: @Product.AmountRent
+        Ausgeliehene Menge (Gesamt): @Product.AmountRent
+    </div>
+    <div>
+        Ausgeliehene Menge (Aktueller Benutzer): @_maxAmountToReturn
     </div>
     <div>
         Location : @ProductReadService.GetLocationOfProduct(productId).Result
@@ -201,7 +204,7 @@
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductReadService.GetProductByIdAsync(productId);
-       
+
         SetDisabledStatusOfRentAndReturnButton();
     }
 
@@ -403,6 +406,7 @@
             if (Product.AmountRent == 0)
             {
                 _isReturnableDisabled = true;
+                _maxAmountToReturn = 0;
             }
             else
             {
@@ -415,12 +419,14 @@
                 else
                 {
                     _isReturnableDisabled = true;
+                    _maxAmountToReturn = 0;
                 }
             }
         }
         else
         {
             _isReturnableDisabled = true;
+            _maxAmountToReturn = 0;
         }
     }
 }
