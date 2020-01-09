@@ -49,7 +49,7 @@ else
 
         // Define Containers query
         var containerQuery = new QueryDictionary<StringValues>();
-        containerQuery.Add("grid-page", "2");
+        containerQuery.Add("grid-page", "1");
 
         // Create Containers client
         var containersClient = new GridClient<ContainerDto>(async (q) => await ContainerReadService.GetContainersGridRowsAsync(containersColumns, q), containerQuery, false, "containerGrid", containersColumns)
@@ -59,8 +59,8 @@ else
             .WithMultipleFilters()
             .WithGridItemsCount()
             .Searchable(true, false)
-            .WithPaging(15)
-            .Selectable(true, true, false);
+            .Selectable(true, true, false)
+            .ChangePageSize(true);
 
         // Set the CGrid
         _gridContainers = containersClient.Grid;

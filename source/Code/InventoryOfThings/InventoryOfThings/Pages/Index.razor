@@ -42,7 +42,7 @@ Welcome to your new app.
 
 @if (_task.IsCompleted)
 {
-    <GridComponent T="Transaction" Grid="@_gridTransactions"/>
+    <GridComponent T="Transaction" Grid="@_gridTransactions" />
 }
 else
 {
@@ -62,7 +62,7 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
-    // Define columns for Products to display
+        // Define columns for Products to display
         Action<IGridColumnCollection<Transaction>> transactionColumns = c =>
         {
             c.Add(o => o.TimeStamp);
@@ -73,22 +73,22 @@ else
             c.Add(o => o.RfidTagId);
         };
 
-    // Define Products query
+        // Define Products query
         var transactionQuery = new QueryDictionary<StringValues>();
-        transactionQuery.Add("grid-page", "2");
+        transactionQuery.Add("grid-page", "1");
 
-    // Create Products client
+        // Create Products client
         var transactionsClient = new GridClient<Transaction>(async (q) => await TransactionReadService.GetTransactionsGridRowsAsync(transactionColumns, q), transactionQuery, false, "transactionsGrid", transactionColumns)
             .Sortable()
             .SetStriped(true)
             .WithGridItemsCount()
             .Searchable(true, false)
-            .WithPaging(15);
+            .ChangePageSize(true);
 
-    // Set the CGrid
+        // Set the CGrid
         _gridTransactions = transactionsClient.Grid;
 
-    // Set new items to Product Grid
+        // Set new items to Product Grid
         _task = transactionsClient.UpdateGrid();
         await _task;
     }

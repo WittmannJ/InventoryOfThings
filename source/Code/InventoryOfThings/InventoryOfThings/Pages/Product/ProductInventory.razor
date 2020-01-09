@@ -58,7 +58,7 @@ else
 
         // Define Products query
         var productQuery = new QueryDictionary<StringValues>();
-        productQuery.Add("grid-page", "2");
+        productQuery.Add("grid-page", "1");
 
         // Create Products client
         var productsClient = new GridClient<ProductDto>(async (q) => await ProductReadService.GetProductsGridRowsAsync(productColumns, q), productQuery, false, "productGrid", productColumns)
@@ -68,7 +68,7 @@ else
             .WithMultipleFilters()
             .WithGridItemsCount()
             .Searchable(true, false)
-            .WithPaging(15)
+            .ChangePageSize(true)
             .Selectable(true, true, false);
 
         // Set the CGrid
