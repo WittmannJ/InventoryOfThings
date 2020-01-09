@@ -178,29 +178,8 @@
     protected override bool ShouldRender()
     {
         var renderUI = true;
-        //_isReturnableDisabled = !(Product.AmountRent > 0);
-        _isRentableDisabled = !(Product.AmountAvailable > 0);
 
-        if (!String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
-        {
-            if (Product.AmountRent == 0)
-            {
-                _isReturnableDisabled = true;
-            }
-            else
-            {
-                var result = CalculationWhetherProductCanBeReturned(Product.Id, AppState.Value.currentRfidTagId);
-                if (result > 0)
-                {
-                    _isReturnableDisabled = false;
-                    _maxAmountToReturn = result;
-                }
-                else
-                {
-                    _isReturnableDisabled = true;
-                }
-            }
-        }
+        SetDisabledStatusOfRentAndReturnButton();
 
         //ich will dass der dialog zu ist also der wert false
         // falls der dialog zu ist soll er zu bleiben
@@ -222,9 +201,8 @@
     protected async override Task OnParametersSetAsync()
     {
         Product = await ProductReadService.GetProductByIdAsync(productId);
-        _isReturnableDisabled = !(Product.AmountRent > 0);
-        _isRentableDisabled = !(Product.AmountAvailable > 0);
-
+       
+        SetDisabledStatusOfRentAndReturnButton();
     }
 
     //private void HelpWithRentingAProduct()
@@ -414,5 +392,35 @@
         }
 
         return amountRent - amountReturn;
+    }
+
+    public void SetDisabledStatusOfRentAndReturnButton()
+    {
+        _isRentableDisabled = !(Product.AmountAvailable > 0);
+
+        if (!String.IsNullOrEmpty(AppState.Value.currentRfidTagId))
+        {
+            if (Product.AmountRent == 0)
+            {
+                _isReturnableDisabled = true;
+            }
+            else
+            {
+                var result = CalculationWhetherProductCanBeReturned(Product.Id, AppState.Value.currentRfidTagId);
+                if (result > 0)
+                {
+                    _isReturnableDisabled = false;
+                    _maxAmountToReturn = result;
+                }
+                else
+                {
+                    _isReturnableDisabled = true;
+                }
+            }
+        }
+        else
+        {
+            _isReturnableDisabled = true;
+        }
     }
 }
