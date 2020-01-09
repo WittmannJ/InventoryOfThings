@@ -5,7 +5,9 @@
 @inject IProductReadService ProductReadService
 @inject IProductWriteService ProductWriteService
 
-<h4>Produkte</h4>
+<h2>Product</h2>
+<br />
+<br />
 
 <AuthorizeView>
     <Authorized>
@@ -20,7 +22,6 @@
         <button class="btn btn-primary" disabled="@_isDisabled" @onclick="NavigateToDetails">Detail</button>
     </NotAuthorized>
 </AuthorizeView>
-
 
 <br />
 
@@ -45,15 +46,15 @@ else
         // Define columns for Products to display
         Action<IGridColumnCollection<ProductDto>> productColumns = c =>
         {
-            //c.Add(o => o.Id);
-            c.Add(o => o.Name).SetWidth(50);
-            //c.Add(o => o.IsWorking).SetWidth(50);
-            c.Add(o => o.IsAvailable).SetWidth(50);
+        //c.Add(o => o.Id);
+        c.Add(o => o.Name).SetWidth(50);
+        //c.Add(o => o.IsWorking).SetWidth(50);
+        c.Add(o => o.IsAvailable).SetWidth(50);
             c.Add(o => o.AmountAvailable).SetWidth(50);
-            //c.Add(o => o.Description);
-            c.Add(o => o.ShortDescription).SetWidth(200);
-            //c.Add(o => o.AmountRent);
-            c.Add(o => o.Location).SetWidth(100);
+        //c.Add(o => o.Description);
+        c.Add(o => o.ShortDescription).SetWidth(200);
+        //c.Add(o => o.AmountRent);
+        c.Add(o => o.Location).SetWidth(100);
         };
 
         // Define Products query

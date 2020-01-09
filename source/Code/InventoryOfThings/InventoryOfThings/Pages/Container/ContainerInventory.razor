@@ -6,7 +6,9 @@
 @inject NavigationManager NavigationManager
 @inject IContainerReadService ContainerReadService
 
-<h4>Container</h4>
+<h2>Container</h2>
+<br />
+<br />
 
 <div>
     <button class="btn btn-success" @onclick="NavigateToCreate">Neuer Container</button>
@@ -37,15 +39,15 @@ else
         // Define columns for Containers to display
         Action<IGridColumnCollection<ContainerDto>> containersColumns = c =>
         {
-            //c.Add(o => o.Id);
-            c.Add(o => o.Name).SetWidth(50);
+        //c.Add(o => o.Id);
+        c.Add(o => o.Name).SetWidth(50);
             c.Add(o => o.ParentName).SetWidth(50);
             c.Add(o => o.QR).SetWidth(50);
-            //c.Add(o => o.ParentID);
-            //c.Add(o => o.ParentQR);
-            c.Add(o => o.ShortDescription).SetWidth(200);
-            //c.Add(o => o.Description);
-        };
+        //c.Add(o => o.ParentID);
+        //c.Add(o => o.ParentQR);
+        c.Add(o => o.ShortDescription).SetWidth(200);
+        //c.Add(o => o.Description);
+    };
 
         // Define Containers query
         var containerQuery = new QueryDictionary<StringValues>();
