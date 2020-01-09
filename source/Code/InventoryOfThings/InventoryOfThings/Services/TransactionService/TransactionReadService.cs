@@ -39,13 +39,13 @@ namespace InventoryOfThings.Services.TransactionService
         public async Task<ItemsDTO<Transaction>> GetTransactionsGridRowsAsync(Action<IGridColumnCollection<Transaction>> columns,
             QueryDictionary<StringValues> query)
         {
-            var server = new GridServer<Transaction>(GetTransactionsAsync().Result.OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
-                    true, "transactionsGrid", columns, 15)
+            var server = new GridServer<Transaction>((await GetTransactionsAsync()).OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
+                    false, "transactionsGrid", columns, 15)
                 .Sortable()
                 .SetStriped(true)
                 .WithGridItemsCount()
                 .Searchable(true, false)
-                .WithPaging(15);
+                .ChangePageSize(true);
 
             // return items to displays
             return server.ItemsToDisplay;
