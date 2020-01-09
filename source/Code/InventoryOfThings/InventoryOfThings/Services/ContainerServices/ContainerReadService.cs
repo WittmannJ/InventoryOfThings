@@ -143,7 +143,7 @@ namespace InventoryOfThings.Services.ContainerServices
             QueryDictionary<StringValues> query)
         {
             var server = new GridServer<ContainerDto>(await GetContainersAsync(), new QueryCollection(query),
-                    true, "containersGrid", columns, 15)
+                    true, "containersGrid", columns, 10)
                 .Sortable()
                 .Filterable()
                 .SetStriped(true)

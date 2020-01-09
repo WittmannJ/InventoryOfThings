@@ -25,6 +25,11 @@ namespace InventoryOfThings.Services.TransactionService
             return await _transactionRepository.GetAllTransactionsAsync();
         }
 
+        public async Task<List<Transaction>> GetTransactionsByRfidTagIdAsync(string rfidTagId)
+        {
+                return await _transactionRepository.GetAllTransactionByRfidTag(rfidTagId);
+        }
+
         public async Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag)
         {
             return await _transactionRepository.GetAllTransactionByRfidTagAndProductId(productId, rfidTag);
@@ -34,18 +39,35 @@ namespace InventoryOfThings.Services.TransactionService
         /// Creates a GridServer for Transactions with specific configurations and returns the item to display.
         /// </summary>
         /// <param name="columns"> Specific columns which should be displayed </param>
-        /// <param name="query"> Specific query</param>
+        /// <param name="query"> Specific query </param>
+        /// <param name="rfidTagId"> Specific rfidTag from user </param>
+        /// <param name="isAdmin"> Determines if this method was called from a admin or not </param>
         /// <returns> List of Transactions which should be displayed </returns>
         public async Task<ItemsDTO<Transaction>> GetTransactionsGridRowsAsync(Action<IGridColumnCollection<Transaction>> columns,
-            QueryDictionary<StringValues> query)
+            QueryDictionary<StringValues> query, string rfidTagId, bool isAdmin)
         {
-            var server = new GridServer<Transaction>((await GetTransactionsAsync()).OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
-                    false, "transactionsGrid", columns, 15)
-                .Sortable()
-                .SetStriped(true)
-                .WithGridItemsCount()
-                .Searchable(true, false)
-                .ChangePageSize(true);
+            IGridServer<Transaction> server;
+
+            if (isAdmin)
+            {
+                server = new GridServer<Transaction>((await GetTransactionsAsync()).OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
+                        false, "transactionsGrid", columns, 6)
+                    .Sortable()
+                    .SetStriped(true)
+                    .WithGridItemsCount()
+                    .Searchable(true, false)
+                    .ChangePageSize(true);
+            }
+            else
+            {
+                server = new GridServer<Transaction>((await GetTransactionsByRfidTagIdAsync(rfidTagId)).OrderByDescending(b => b.TimeStamp), new QueryCollection(query),
+                        false, "transactionsGrid", columns, 6)
+                    .Sortable()
+                    .SetStriped(true)
+                    .WithGridItemsCount()
+                    .Searchable(true, false)
+                    .ChangePageSize(true);
+            }
 
             // return items to displays
             return server.ItemsToDisplay;
