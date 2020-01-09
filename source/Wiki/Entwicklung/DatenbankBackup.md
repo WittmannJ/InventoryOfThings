@@ -9,7 +9,7 @@
 
 ```
 #!/bin/sh
-python3 flashbackup.py ~/InventoryOfThings/database/ /media/pi/pistick
+python3 ../Python/flashbackup.py ~/InventoryOfThings/database/ /media/pi/PISTICK
 ```
 
 
