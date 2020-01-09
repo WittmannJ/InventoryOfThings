@@ -54,7 +54,7 @@ union ArrayToInteger {
 void setup() {
   timeInMillisOfLastSuccessfulScan = millis();
 
-  Serial.begin(9600); // Initialize serial communications with the PC
+  Serial.begin(115200); // Initialize serial communications with the PC
   while (!Serial);    // Do nothing if no serial port is opened (added for Arduinos based on ATMEGA32U4)
 
   SPI.begin();        // Init SPI bus
@@ -67,6 +67,13 @@ void setup() {
   //Serial.print(F(": "));
   mfrc522.PCD_DumpVersionToSerial();
   //}
+}
+
+void sendRfidTagIdToNetCoreApp(uint32_t scannedRfidTagId){
+  for(int i = 0; i < 1; i++){
+    Serial.println(scannedRfidTagId);
+    Serial.println();
+  }  
 }
 
 void dump_byte_array(byte *buffer, byte bufferSize) {
@@ -86,8 +93,9 @@ void dump_byte_array(byte *buffer, byte bufferSize) {
   if(scannedRfidTagId == lastScannedRfidTagId && timeSinceLastScan <= 1000){    
     //do noting
   } else {
-    Serial.println(scannedRfidTagId);
-    Serial.println();
+    sendRfidTagIdToNetCoreApp(scannedRfidTagId);
+    //Serial.println(scannedRfidTagId);
+    //Serial.println();
     lastScannedRfidTagId = scannedRfidTagId;
     timeInMillisOfLastSuccessfulScan = millis();
   }  

@@ -22,6 +22,7 @@ namespace InventoryOfThings.BackgroundWorker
     internal class ScopedRfidProcessingService : IScopedRfidProcessingService
     {
         private int executionCount = 0;
+        private List<uint> listOfReadRfidTagIds = new List<uint>();
         private readonly ILogger _logger;
         private readonly IRfidReaderService rfidReaderService;
         private readonly IConfiguration _configuration;
@@ -47,9 +48,9 @@ namespace InventoryOfThings.BackgroundWorker
                 try
                 {
                     line = port.ReadLine();
-                    port.DiscardInBuffer();
+                    //port.DiscardInBuffer();
                     line = line.Trim();
-                    if (line.Equals("\r"))
+                    if (line.Equals("\r") || string.IsNullOrEmpty(line))
                     {
                         return;
                     }
@@ -58,9 +59,25 @@ namespace InventoryOfThings.BackgroundWorker
 
                     //Add quality check, if line cannot be parsed into an uint then something is wrong
                     uint rfidTagIdInInt = uint.Parse(line);
+                    listOfReadRfidTagIds.Add(rfidTagIdInInt);
+                    if(listOfReadRfidTagIds.Count >= 1)
+                    {
+                        //Console.WriteLine(listOfReadRfidTagIds.ToString());
+                        
+                        uint biggestUint = 0;
+                        foreach(uint rfidTagIdToCheck in listOfReadRfidTagIds){
+                            if(rfidTagIdToCheck > biggestUint)
+                            {
+                                biggestUint = rfidTagIdToCheck;
+                            }
+                        }
+                        this.rfidReaderService.SaveRfidId("" + biggestUint);
+                        _logger.LogInformation($"Saved the RfidId: {biggestUint} in the rfidReaderService");
+                        listOfReadRfidTagIds = new List<uint>();
+                        port.DiscardInBuffer();
+                    }
 
-                    this.rfidReaderService.SaveRfidId("" + line);
-                    _logger.LogInformation($"Saved the RfidId: {line} in the rfidReaderService");
+                    
                 }
                 catch (IOException ex)
                 {
