@@ -300,14 +300,14 @@ namespace InventoryOfThings.Services.ProductServices
             QueryDictionary<StringValues> query)
         {
             var server = new GridServer<ProductDto>(await GetProductsAsync(), new QueryCollection(query),
-                    true, "productsGrid", columns, 10)
+                    true, "productsGrid", columns, 15)
                 .Sortable()
                 .Filterable()
                 .SetStriped(true)
                 .WithMultipleFilters()
                 .WithGridItemsCount()
                 .Searchable(true, false)
-                .WithPaging(15);
+                .ChangePageSize(true);
 
             // return items to displays
             return server.ItemsToDisplay;
