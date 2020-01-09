@@ -24,5 +24,10 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             return await this.Context.Transactions.Where(b => b.RfidTagId == rfidTag)
                 .Where(b => b.ProductId.Equals(productId)).ToListAsync();
         }
+
+        public async Task<List<Transaction>> GetAllTransactionByRfidTag(string rfidTag)
+        {
+                return await this.Context.Transactions.Where(b => b.RfidTagId == rfidTag).ToListAsync();
+        }
     }
 }

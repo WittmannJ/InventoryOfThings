@@ -11,5 +11,7 @@ namespace InventoryOfThings.Data.Core.Repositories
         Task<List<Transaction>> GetAllTransactionsAsync();
 
         Task<List<Transaction>> GetAllTransactionByRfidTagAndProductId(Guid productId, string rfidTag);
+
+        Task<List<Transaction>> GetAllTransactionByRfidTag(string rfidTag);
     }
 }

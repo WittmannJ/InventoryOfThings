@@ -6,9 +6,14 @@
 @inject NavigationManager NavigationManager
 @using MatBlazor
 @using System.Threading
+@using Blazor.Fluxor
 @using InventoryOfThings.Data.Core.Domain
+@using InventoryOfThings.Services
 @using InventoryOfThings.Services.TransactionService
+@using InventoryOfThings.Store.App
 @using Microsoft.Extensions.Primitives
+@inject IState<AppState> AppState
+@inject IRfidReaderService RfidReaderService
 
 @*<LoginDisplay />*@
 
@@ -54,25 +59,50 @@ else
 
 @code
 {
+    [CascadingParameter]
+    private Task<AuthenticationState> authStateTask { get; set; }
+    private AuthenticationState authState { get; set; }
+
     private CGrid<Transaction> _gridTransactions;
     private Task _task;
     public int ProductCount { get; set; }
 
     ProductDto Product = new ProductDto();
+    private string rfidTagId = "";
+    private bool _isAdmin = false;
 
-    //string message = "Falsch";
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        AppState.Subscribe(this);
+    }
 
     protected override async Task OnParametersSetAsync()
     {
+        _isAdmin = (await authStateTask).User.Identity.IsAuthenticated;
+
+        var rfidTagId = AppState.Value.currentRfidTagId;
+
         // Define columns for Products to display
         Action<IGridColumnCollection<Transaction>> transactionColumns = c =>
         {
-            c.Add(o => o.TimeStamp);
-            c.Add(o => o.ProductId);
-            c.Add(o => o.ProductName);
-            c.Add(o => o.TransactionType);
-            c.Add(o => o.Amount);
-            c.Add(o => o.RfidTagId);
+            if (_isAdmin)
+            {
+                c.Add(o => o.TimeStamp);
+                c.Add(o => o.ProductId);
+                c.Add(o => o.ProductName);
+                c.Add(o => o.TransactionType);
+                c.Add(o => o.Amount);
+                c.Add(o => o.RfidTagId);
+            }
+            else
+            {
+                c.Add(o => o.TimeStamp);
+                c.Add(o => o.ProductId);
+                c.Add(o => o.ProductName);
+                c.Add(o => o.TransactionType);
+                c.Add(o => o.Amount);
+            }
         };
 
         // Define Products query
@@ -80,7 +110,7 @@ else
         transactionQuery.Add("grid-page", "1");
 
         // Create Products client
-        var transactionsClient = new GridClient<Transaction>(async (q) => await TransactionReadService.GetTransactionsGridRowsAsync(transactionColumns, q), transactionQuery, false, "transactionsGrid", transactionColumns)
+        var transactionsClient = new GridClient<Transaction>(async (q) => await TransactionReadService.GetTransactionsGridRowsAsync(transactionColumns, q, rfidTagId, _isAdmin), transactionQuery, false, "transactionsGrid", transactionColumns)
             .Sortable()
             .SetStriped(true)
             .WithGridItemsCount()
@@ -93,6 +123,57 @@ else
         // Set new items to Product Grid
         _task = transactionsClient.UpdateGrid();
         await _task;
+    }
+
+    protected override bool ShouldRender()
+    {
+        var renderUI = true;
+
+        _isAdmin = authStateTask.Result.User.Identity.IsAuthenticated;
+
+        var rfidTagId = AppState.Value.currentRfidTagId;
+
+        // Define columns for Products to display
+        Action<IGridColumnCollection<Transaction>> transactionColumns = c =>
+        {
+            if (_isAdmin)
+            {
+                c.Add(o => o.TimeStamp);
+                c.Add(o => o.ProductId);
+                c.Add(o => o.ProductName);
+                c.Add(o => o.TransactionType);
+                c.Add(o => o.Amount);
+                c.Add(o => o.RfidTagId);
+            }
+            else
+            {
+                c.Add(o => o.TimeStamp);
+                c.Add(o => o.ProductId);
+                c.Add(o => o.ProductName);
+                c.Add(o => o.TransactionType);
+                c.Add(o => o.Amount);
+            }
+        };
+
+        // Define Products query
+        var transactionQuery = new QueryDictionary<StringValues>();
+        transactionQuery.Add("grid-page", "1");
+
+        // Create Products client
+        var transactionsClient = new GridClient<Transaction>(async (q) => await TransactionReadService.GetTransactionsGridRowsAsync(transactionColumns, q, rfidTagId, _isAdmin), transactionQuery, false, "transactionsGrid", transactionColumns)
+            .Sortable()
+            .SetStriped(true)
+            .WithGridItemsCount()
+            .Searchable(true, false)
+            .ChangePageSize(true);
+
+        // Set the CGrid
+        _gridTransactions = transactionsClient.Grid;
+
+        // Set new items to Product Grid
+        _task = transactionsClient.UpdateGrid();
+
+        return renderUI;
     }
 
     protected override async Task OnInitializedAsync()
@@ -159,4 +240,12 @@ else
             await JsRuntime.InvokeVoidAsync("ShowAlert", "QR Code konnte nicht gescannt werden");
         }
     }
+
+    //protected override async Task OnAfterRenderAsync(bool firstRender)
+    //{
+    //    if (firstRender)
+    //    {
+    //        authState = await authStateTask;
+    //    }
+    //}
 }
