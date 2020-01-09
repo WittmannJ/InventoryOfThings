@@ -10,32 +10,34 @@
 @using InventoryOfThings.Services.TransactionService
 @using Microsoft.Extensions.Primitives
 
-    @*<LoginDisplay />*@
+@*<LoginDisplay />*@
 
-<h1>Hello, world!</h1>
-Welcome to your new app.
+@*<h1>Hello, world!</h1>
+    Welcome to your new app.
 
-<h3>Scan QR-Code to get started!</h3>
-<div><button @onclick="SimulateScan">Simuliere Scan!</button></div>
-<img src="/images/SampleQRCode.png" />
+    <h3>Scan QR-Code to get started!</h3>
+    <div><button @onclick="SimulateScan">Simuliere Scan!</button></div>
+    <img src="/images/SampleQRCode.png" />
 
-<h2>Statistiken</h2>
+    <h2>Statistiken</h2>
 
-<div>
+    <div>
 
-    <p>Items in Inventar: @ProductCount </p>
+        <p>Items in Inventar: @ProductCount </p>
 
-</div>
+    </div>
 
-<div>
-    To simulate a Scan-Event please enter the following code in the "console"-Tab of the respective development-tools (press F12) of your browser
-    <code>
-        $(document).scannerDetection('21a3a668-aafb-4967-8b31-1f796df32190');
-    </code>
-    <br>
-    if the guid inside "scannerDetection" does not work, then use a Guid from the "Bestand" page, any guid will do!
-    ==> a Demo-button which makes this whole process easier will eventually be implemented in the future!
-</div>
+    <div>
+        To simulate a Scan-Event please enter the following code in the "console"-Tab of the respective development-tools (press F12) of your browser
+        <code>
+            $(document).scannerDetection('21a3a668-aafb-4967-8b31-1f796df32190');
+        </code>
+        <br>
+        if the guid inside "scannerDetection" does not work, then use a Guid from the "Bestand" page, any guid will do!
+        ==> a Demo-button which makes this whole process easier will eventually be implemented in the future!
+    </div>*@
+
+<h2>Transactions</h2>
 
 <br />
 <br />
