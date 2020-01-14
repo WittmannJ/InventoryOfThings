@@ -13,6 +13,6 @@ Der _QR Code (parent container)_ beinhaltet den QR Code des "höheren" Container
 Beispiel: Ein Schrank beinhaltet keinen _QR Code (parent container)_
 
 
-Beispiel 2: Ein Regal beinhaltet Schrank als _QR Code (parent container)_
+Beispiel 2: Ein Regal beinhaltet die GUID von Schrank als _QR Code (parent container)_
 
-Beispiel 3: Ein Container beinhaltet Regal als _QR Code(parent container_)
+Beispiel 3: Ein Container beinhaltet die GUID von Regal als _QR Code(parent container_)
