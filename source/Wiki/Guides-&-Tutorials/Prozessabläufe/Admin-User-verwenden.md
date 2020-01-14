@@ -6,6 +6,6 @@ Password: Test123!
 
 
 Als Admin kann man:
-- Container erstellen, editieren und löschen
-- Products erstellen, editieren und löschen
+- Container erstellen, editieren, Details ansehen und löschen
+- Products erstellen, editieren, Details ansehen und löschen
 - Sämtliche Transactions ansehen
