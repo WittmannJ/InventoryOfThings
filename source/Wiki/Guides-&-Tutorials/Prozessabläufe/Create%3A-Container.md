@@ -7,3 +7,12 @@ Nach dem der Button _Neuer Container_ angeklickt wurde, erscheint folgendes Fens
 Hier müssen die Felder _Name_ und _QR Code_ ausgefüllt werden. _Beschreibung_, _Kurzbeschreibung_ und _QR Code (parent container)_ sind keine Pflichtfelder.
 
 Der _QR Code_ (und der _QR Code (parent container)_) muss als GUID eingefügt werden.
+
+Der _QR Code (parent container)_ beinhaltet den QR Code des "höheren" Containers.
+
+Beispiel: Ein Schrank beinhaltet keinen _QR Code (parent container)_
+
+
+Beispiel 2: Ein Regal beinhaltet Schrank als _QR Code (parent container)_
+
+Beispiel 3: Ein Container beinhaltet Regal als _QR Code(parent container_)
