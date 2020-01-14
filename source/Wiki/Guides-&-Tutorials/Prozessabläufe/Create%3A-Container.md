@@ -8,10 +8,9 @@ Hier müssen die Felder _Name_ und _QR Code_ ausgefüllt werden. _Beschreibung_,
 
 Der _QR Code_ (und der _QR Code (parent container)_) muss als GUID eingefügt werden.
 
-Der _QR Code (parent container)_ beinhaltet den QR Code des "höheren" Containers.
+Der _QR Code (parent container)_ beinhaltet die GUID als QR Code des "höheren" Containers.
 
 Beispiel: Ein Schrank beinhaltet keinen _QR Code (parent container)_
-
 
 Beispiel 2: Ein Regal beinhaltet die GUID von Schrank als _QR Code (parent container)_
 
