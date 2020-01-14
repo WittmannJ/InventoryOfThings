@@ -6,3 +6,4 @@ Nachdem der Button _Edit_ angeklickt wurde, erscheint folgendes Fenster:
 
 In dem aktuellen Fenster kann zum Beispiel der Ort des Containers geändert werden (den QR Code des Parent Cointainers umhängen).
 
+Die Felder _Name_ und _QR Code_ sind wie bei _Create_ die einzigen Pflichtfelder. 
