@@ -15,7 +15,7 @@ RUN dotnet build
 
 FROM build AS publish
 WORKDIR /app/InventoryOfThings
-RUN dotnet publish -c Release -o out
+RUN dotnet publish -c Release -o out --no-restore
 
 FROM mcr.microsoft.com/dotnet/core/aspnet:3.1 AS runtime
 WORKDIR /app
