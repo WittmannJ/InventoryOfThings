@@ -1,7 +1,6 @@
 # Digitale Repräsentation des Speicherkonzepts
 
-Für die spätere Repräsentation der zu speichernden Items im Inventarsystem wurden zwei Klassendiagramme angefertigt.
-Es muss noch in Absprache mit den PO's entschieden werden, welches Modell besser geeignet ist.
+Das folgende Klassendiagramm veranschaulicht die entwickelte Datenbankstruktur. Dabei ist zu erkennen, welche Tabellen entwickelt wurden und wie diese zueinander in Beziehung stehen.
 
 ## 1. Option
 
