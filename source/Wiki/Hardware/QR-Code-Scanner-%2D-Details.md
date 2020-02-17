@@ -1,5 +1,3 @@
-#Scanner
-
 ##TEEMI 2D QR Wireless Bluetooth
 
 ![Bild auf Amazon](https://images-na.ssl-images-amazon.com/images/I/81aNHl2VbRL._SL1500_.jpg =300x)
