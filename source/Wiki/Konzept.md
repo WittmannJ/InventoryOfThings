@@ -8,4 +8,3 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Raumplanung
 * Use cases 
 * Benutzerverwaltung
-* Raumkonzept
