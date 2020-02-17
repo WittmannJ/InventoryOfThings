@@ -4,7 +4,7 @@
 
 Verwendete Technologien:
 * .Net Core 3.1.101
-* Sqlite/ SqlServer
+* Sqlite
 * Razor Pages
 * Javascript, HTML, CSS
 * Docker
