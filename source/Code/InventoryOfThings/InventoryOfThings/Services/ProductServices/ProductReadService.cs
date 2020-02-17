@@ -82,15 +82,22 @@ namespace InventoryOfThings.Services.ProductServices
 
             string locationOfProduct = "";
 
-            var container = _containerRepository.GetContainerByProductId(productId).Result;
+            var container = await _containerRepository.GetContainerByProductId(productId);
 
-            locationOfProduct = container.Name;
+            //locationOfProduct = container.Name;
 
-            while (container.Parent != null)
+            while (container != null)
             {
-                locationOfProduct = locationOfProduct + " - " + container.Parent.Name;
+                if (string.IsNullOrEmpty(locationOfProduct))
+                {
+                    locationOfProduct = container.Name;
+                }
+                else
+                {
+                    locationOfProduct = locationOfProduct + " - " + container.Name;
+                }
 
-                container = container.Parent;
+                container = container?.Parent;
             }
 
             return locationOfProduct;
