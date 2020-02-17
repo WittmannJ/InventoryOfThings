@@ -1,5 +1,3 @@
-#Benutzerverwaltung
-
 ##Idea 1
 Jeder Nutzer des IoT-Labs bekommt eine NCF/ RFID-Karte welche zum Ausleihen von Devices verwendet werden kann.
 Vorteile:
