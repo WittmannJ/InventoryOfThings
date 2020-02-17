@@ -1,4 +1,4 @@
-Nachdem Softwareseitig getestet wurde, wurden auch die Funktionen in der Anwendung getestet.
+Nachdem softwareseitig getestet wurde, wurden auch die Funktionen in der Anwendung getestet.
 
 Die praktischen Tests wurden in einem Dokument in Google Drive festgehalten:
 
