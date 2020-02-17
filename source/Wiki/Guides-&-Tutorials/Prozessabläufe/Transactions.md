@@ -1,4 +1,4 @@
-Im Bereich **Home** können die **Nutzertransaktionen** (Historie aller Ausleihe- und Rückgabevorgänge) eingesehen werden. 
+Im Bereich **Home** können die **Nutzertransaktionen** (Historie aller Ausleihe- und Rückgabevorgänge ) eingesehen werden. 
 
 Ruft man **Home** als Admin User auf, sieht man alle Transaktionen aller Nutzer:
 ![image.png](/.attachments/image-87e44b82-a86c-4a4c-a6ff-03f8cbfdf88f.png)
