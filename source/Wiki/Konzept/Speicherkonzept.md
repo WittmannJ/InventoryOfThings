@@ -1,11 +1,5 @@
 # Digitale Repräsentation des Speicherkonzepts
 
-Das folgende Klassendiagramm veranschaulicht die entwickelte Datenbankstruktur. Dabei ist zu erkennen, welche Tabellen entwickelt wurden und wie diese zueinander in Beziehung stehen.
+Die entwickelte Datenbankstruktur wird im folgenden Klassendiagramm veranschaulicht.
 
-## 1. Option
-
-![1. Option](../../Images/Klassendiagramm_Container.png =500x)
-
-## 2. Option
-
-![2. Option](../../Images/Klassendiagramm_Container_WithConcreteChildren.png =800x)
+![Klassendiagramm_Container_WithConcreteChildren.png](/.attachments/Klassendiagramm_Container_WithConcreteChildren-587080d2-4451-461c-adca-ecf14538c5a3.png =1000x)
