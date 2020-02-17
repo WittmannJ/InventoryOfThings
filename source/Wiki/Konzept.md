@@ -6,6 +6,6 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Datenbank
 * GUI
 * Raumplanung
-* Use Cases
+* Use cases 
 * Benutzerverwaltung
 * Raumkonzept
