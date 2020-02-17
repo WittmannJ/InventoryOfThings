@@ -44,5 +44,7 @@ namespace InventoryOfThings.Shared
         public Guid? QR { get; set; }
 
         public string Location { get; set; }
+
+        public DateTime? LastCheckedOn { get; set; }
     }
 }

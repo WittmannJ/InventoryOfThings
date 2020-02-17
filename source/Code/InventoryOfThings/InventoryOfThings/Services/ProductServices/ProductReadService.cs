@@ -193,6 +193,7 @@ namespace InventoryOfThings.Services.ProductServices
                 IsWorking = productFromDatabase.IsWorking,
                 Picture = productFromDatabase.Picture,
                 QR = productFromDatabase.QR,
+                LastCheckedOn = productFromDatabase.LastCheckedOn,
                 ShortDescription = productFromDatabase.ShortDescription
             };
 
@@ -229,6 +230,7 @@ namespace InventoryOfThings.Services.ProductServices
                 IsWorking = productFromDatabase.IsWorking,
                 Picture = productFromDatabase.Picture,
                 QR = productFromDatabase.QR,
+                LastCheckedOn = productFromDatabase.LastCheckedOn,
                 ShortDescription = productFromDatabase.ShortDescription
             };
 
@@ -257,6 +259,7 @@ namespace InventoryOfThings.Services.ProductServices
                     IsWorking = product.IsWorking,
                     Picture = product.Picture,
                     QR = product.QR,
+                    LastCheckedOn = product.LastCheckedOn,
                     //ToDo: delete this attribute or make it dynamic/ meaningful
                     ShortDescription = product.ShortDescription
                 };
@@ -286,6 +289,7 @@ namespace InventoryOfThings.Services.ProductServices
                         IsAvailable = productFromDatabase.IsAvailable,
                         AmountAvailable = productFromDatabase.AmountAvailable,
                         AmountRent = productFromDatabase.AmountRent,
+                        LastCheckedOn = productFromDatabase.LastCheckedOn,
                         Location = await GetLocationOfProduct(productFromDatabase.Id)
                     };
                     products.Add(productDtoToAdd);

@@ -53,7 +53,10 @@
         Ausgeliehene Menge (Aktueller Benutzer): @_maxAmountToReturn
     </div>
     <div>
-        Location : @ProductReadService.GetLocationOfProduct(productId).Result
+        Location: @ProductReadService.GetLocationOfProduct(productId).Result
+    </div>
+    <div>
+        Zuletzt geprüft am: @Product.LastCheckedOn
     </div>
 
     <br />

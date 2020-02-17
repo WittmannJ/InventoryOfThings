@@ -167,6 +167,7 @@ namespace InventoryOfThings.Services.ProductServices
                 IsWorking = productToCreate.IsWorking,
                 Picture = null,
                 QR = productToCreate.QR,
+                LastCheckedOn = productToCreate.LastCheckedOn,
                 //ToDo: delete this attribute or make it dynamic/ meaningful
                 ShortDescription = productToCreate.ShortDescription
             };
