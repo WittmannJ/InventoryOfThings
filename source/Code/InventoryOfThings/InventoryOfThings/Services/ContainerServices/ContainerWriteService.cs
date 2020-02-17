@@ -120,13 +120,16 @@ namespace InventoryOfThings.Services.ContainerServices
             }
 
             //Check if the selected parent for new container results in a dependency loop
-            var parentContainer = await _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR);
-
-            if (parentContainer?.ParentID != null)
+            if (containerWithChanges.ParentQR != null)
             {
-                if (parentContainer.ParentID.Equals(containerWithChanges.Id))
+                var parentContainer = await _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR);
+
+                if (parentContainer?.ParentID != null)
                 {
-                    throw new ArgumentException("The creation of this container results in a dependency loop!");
+                    if (parentContainer.ParentID.Equals(containerWithChanges.Id))
+                    {
+                        throw new ArgumentException("The creation of this container results in a dependency loop!");
+                    }
                 }
             }
 
