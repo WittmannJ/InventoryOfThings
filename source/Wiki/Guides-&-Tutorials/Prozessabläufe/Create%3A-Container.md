@@ -14,4 +14,4 @@ Beispiel: Ein Schrank beinhaltet keinen **QR Code (parent container)**
 
 Beispiel 2: Ein Regal beinhaltet die GUID von Schrank als **QR Code (parent container)**
 
-Beispiel 3: Ein Container beinhaltet die GUID von Regal als **QR Code(parent container**)
+Beispiel 3: Ein Container beinhaltet die GUID von Regal als **QR Code (parent container**)
