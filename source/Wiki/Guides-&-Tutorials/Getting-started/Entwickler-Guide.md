@@ -3,7 +3,7 @@
 
 
 Verwendete Technologien:
-* Dotnet Core 2.1.701
+* .Net Core 3.1.101
 * Sqlite/ SqlServer
 * Razor Pages
 * Javascript, HTML, CSS
