@@ -119,6 +119,17 @@ namespace InventoryOfThings.Services.ContainerServices
                 throw new ArgumentException("The QR-Code for the container and the QR-Code for the parent of the container cannot be equals!");
             }
 
+            //Check if the selected parent for new container results in a dependency loop
+            var parentContainer = await _containerReadService.GetContainerByQRAsync((Guid)containerWithChanges.ParentQR);
+
+            if (parentContainer?.ParentID != null)
+            {
+                if (parentContainer.ParentID.Equals(containerWithChanges.Id))
+                {
+                    throw new ArgumentException("The creation of this container results in a dependency loop!");
+                }
+            }
+
             // Get ContainerDto from database
             var containerToUpdate = await _containerReadService.GetContainerByIdAsync(containerWithChanges.Id);
 
