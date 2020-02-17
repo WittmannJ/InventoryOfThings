@@ -81,7 +81,8 @@ def copyfile(fname, toname):
 def copyFile(fromname, todir):
     path = os.path.dirname(fromname)
     file = os.path.basename(fromname)
-    timestamp = strftime("%Y-%m-%d_%H-%M-%S", localtime())
+    #timestamp = strftime("%Y-%m-%d_%H-%M-%S", localtime())
+    timestamp = strftime("%Y-%m-%d_%H-%M",localtime())
     topath = todir + "/backup_"+ timestamp + "/"
     # Create full path if it does not exist
     if not os.path.exists(topath):
