@@ -1,1 +1,5 @@
-#Hardware
+**Dieser Ordner enthält die notwendigen Informationen über die verwendete Hardware.** 
+  
+So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
+* Auflistung aller Hardware Komponenten
+* QR Code Scanner Details
