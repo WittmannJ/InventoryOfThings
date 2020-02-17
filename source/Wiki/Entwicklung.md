@@ -1,8 +1,7 @@
-#Entwicklung
-
 **Dieser Ordner enthält die notwendigen Informationen über den Rahmen des Enticklungsprozesses.** 
   
-Beispiele:
-* Anleitung zur lokalen Entwicklung (Getting started)
-* Beschreibung von Abhängigkeiten z.B. Datenbank
-* Beschreibung von Schnittstellen
+So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
+* Datenbank-Backup
+* Git Branching Strategie
+* 3rd Pary Components
+* Testing
