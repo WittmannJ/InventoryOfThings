@@ -1,4 +1,4 @@
-**Der folgende Ordner enthält alle Informationen über das erarbeitete Lagerkonzept.**  
+**Dieser Ordner enthält alle Informationen über das erarbeitete Lagerkonzept.**  
 
 So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Generieren von QR Codes
