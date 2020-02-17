@@ -1,6 +1,4 @@
-# 3rd Party components
-
-folgende 3rd Party Components befinden sich in diesem Projekt (_Fokus erstmal auf außergewöhnliche Komponenten..also nicht sowas wie Entity Framework_)
+Folgende 3rd Party Components befinden sich in diesem Projekt (_Fokus erstmal auf außergewöhnliche Komponenten..also nicht sowas wie Entity Framework_)
 
 
 1. [jQuery-Scanner-Detection](https://github.com/kabachello/jQuery-Scanner-Detection)
