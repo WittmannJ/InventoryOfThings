@@ -1,14 +1,24 @@
-# Lokale Entwicklung
-*Dieses Dokument soll dem Entwickler dabei helfen lokal am Code arbeiten zu können*
+# Lokale Entwicklung (klassisch)
+Dieses Dokument soll dem Entwickler dabei helfen:  
+1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Vorraussetzungen)*
+2. den Quellcode herunterzuladen
+3. den Quellcode lokal auszuführen
+4. Rfid-Funktionalität der App mittels Emulator testen
 
 
-Verwendete Technologien:
-* .Net Core 3.1.101
-* Sqlite
-* Razor Pages
-* Javascript, HTML, CSS
-* Docker
-* Markdown (_für das Wiki_)
+## 1. Technische Voraussetzungen
+folgende minimale Abhängigkeiten müssen installiert sein:
+* .Net Core 3.1.101 (64-bit) [Link](https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.101-windows-x64-installer)
+* Visual Studio Community (64-bit) [Link](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) mit dem "Workload" "ASP.NET und Webentwicklung" (siehe Grafik)
+![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png)
+
+für ein umfangreiches Testen wird darüberhinaus noch folgendes benötigt:
+1. VSPE (32bit)
+2. termission (Einfach die ".msi"-Datei herunterladen und ausführen)
+
+
+
+<div style="margin-top: 500px"></div>
 
 Notwendige Schritte:
 1. Installiere .NET Sdk 2.1.701 [Download](https://dotnet.microsoft.com/download/dotnet-core/2.1)
@@ -25,7 +35,7 @@ Notwendige Schritte:
       `https://master-if@dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_git/Studienprojekt%20Master%20WIF`
   * Falls Visual Studio 2019 installiert ist, kann der Quellcode über dieses Tool ebenfalls heruntergeladen werden. Dieser Prozess wird über Azure DevOps gestartet und wird anhand dieser Grafiken beschrieben:
   ---
-  ![Getting started 1](../../Images/getting_started_1.PNG)
+  ![Getting started 1](../../../Images/getting_started_1.PNG)
 
 Gehe auf [Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)
 
@@ -34,7 +44,7 @@ Klicke auf den Button rechts oben namens "Clone"
 
 ---
 Nun sollte sich folgendes Fenster öffnen
-![Getting started 2](../../Images/getting_started_2.PNG)
+![Getting started 2](../../../Images/getting_started_2.PNG)
 
 Klicke auf "Clone in Visual Studio"
 
