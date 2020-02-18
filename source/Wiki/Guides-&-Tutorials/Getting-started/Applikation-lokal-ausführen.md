@@ -51,7 +51,7 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 
 13. Nun kann die Applikation durch drücken auf die Taste F5 oder mithilfe von folgendem Button (siehe Grafik) gestartet werden:
 
-![image.png](/.attachments/image-453200b7-fa7c-4b4a-8609-4ea89c1bdda9.png)
+![image.png](/.attachments/image-453200b7-fa7c-4b4a-8609-4ea89c1bdda9.png =500x)
 
 14. Der Browser sollte nun automatisch starten und auf "localhost:4435" die Applikation anzeigen (siehe Grafik)
 
