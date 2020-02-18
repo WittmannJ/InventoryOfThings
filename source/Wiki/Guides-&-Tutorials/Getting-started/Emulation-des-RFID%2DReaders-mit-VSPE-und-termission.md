@@ -79,7 +79,9 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-724f4714-2d66-437a-924a-0eed22f4d190.png =500x)
 
-5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden.
+5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden. 
+
+**Nun kann die .NET Core App gestartet werden!**
 
 ### Schritt 2: Nachrichten über den virtuellen COM-Port mit Termission verschicken
 
@@ -89,6 +91,10 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 ![image.png](/.attachments/image-3e8a91c6-a489-44ef-86f6-955b6e67d820.png =500x)
 
 3. Den "Radio-Button" namens **"String"** auswählen und die Checkbox **"LF | 0x0A"** ankreuzen und auf **"Run"** klicken
+
+![image.png](/.attachments/image-2e4f189d-4cbb-4829-a961-36cbe5fa0a7c.png)
+
+4. Anschließend kann im Eingabefeld
 
 
 
