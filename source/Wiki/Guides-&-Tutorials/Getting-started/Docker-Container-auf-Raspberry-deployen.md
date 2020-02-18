@@ -1,4 +1,4 @@
-# Applikation auf dem Raspberry in "Produktion" setzen
+# Applikation auf dem Raspberry in "Produktion" setzen bzw. "deployen"
 
 
 ## Voraussetzung an den Raspberry pi => folgende Programme müssen installiert sein:
