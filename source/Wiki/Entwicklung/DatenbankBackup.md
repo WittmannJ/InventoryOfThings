@@ -1,4 +1,6 @@
 # **Realisierung von automatisierten Backups vom Raspberry**
+
+Notwendigkeit: Backup des/der Datenbankfiles das Informationen Inventarsystem enthält.
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
 
 -> hierfür in den Ordner /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ navigieren<br><br>
