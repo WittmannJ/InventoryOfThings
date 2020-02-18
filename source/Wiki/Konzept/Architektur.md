@@ -6,7 +6,7 @@
 
 ### Bild
 
-![Systemarchitecture(rough)](../../Images/systemarchitecture_rough.png =800x)
+![grafik.png](/.attachments/grafik-ae821669-5a61-4c3b-bc73-2ed38748763f.png)
 
 ### Erklärung
 
