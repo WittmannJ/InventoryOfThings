@@ -12,9 +12,44 @@ Im Raspberry läuft nun unsere App welche über einen "BackgroundWorker" auf Ein
 
 _==> In diesem Tutorial wird gezeigt wie man **Lösung 2** anwendet_
 
-# benötigte Programme
+## benötigte Programme
 Wie bereits im "Applikation lokal ausführen" - Guide beschrieben werden folgende Programme zu Simulation benötigt:
 1. VSPE (32bit) [[Download](http://www.eterlogic.com/downloads/SetupVSPE_32.zip)]
 2. termission [[Download](https://github.com/junian/termission/releases/download/v0.1.7/Termission-v0.1.7.msi)]
 
-Mit "VSPE" wird zunächst ein virtueller COM-Port simuliert und über "termission" können nun Nachrichten über diesem simulierten COM-Port Nachrichten verschickt und von der lokal Laufenden Applikation empfangen werden.
+Mit "VSPE" wird zunächst ein virtueller COM-Port simuliert und über "termission" können nun Nachrichten über diesem simulierten COM-Port Nachrichten verschickt und von der lokal laufenden Applikation empfangen werden.
+
+## Einrichtung
+
+Bei der Kommunikation zwischen dem RFID-Reader in physischer (hier; Arduino Uno) oder virtueller Form (hier; VSPE + termission) ist es von großer Bedeutung den Inhalt der Dateien "appsettings.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.json&version=GBdevelopment&_a=contents)] und "appsettings.Development.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.Development.json&version=GBdevelopment&_a=contents)] im Projekt "InventoryOfThings" zu werfen.
+  
+Hier ein Beispiel wie die "appsettings.Development.json" - Datei des "development"-Branch am 18.02.2020 ausgesehen hat:
+
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft":  "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionString": {
+    "InventoryOfThings": "..."
+  },
+  "SwaggerOptions": {
+    "JsonRoute": "swagger/{documentName}/swagger.json",
+    "Description": "Our API",
+    "UIEndpoint": "v1/swagger.json"
+  },
+  "Rfid": {
+    "Port": "COM5",
+    "Baudrate": "9600"
+  }
+}
+```
+_Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für die serielle Schnittstelle der .NET Core App._
+
+**Wichtig:** Bei der lokalen Entwicklung wird die "appsettings.Development.json"- und auf dem Raspberry Pi im Docker-Container die "appsettings.json" - Datei als Konfigurationsdatei verwendet. Bedeutet nur Änderungen welche in der "appsettings.Development.json"-Datei gemacht werden treten bei der lokalen Entwicklung (z.B. auf dem Laptop) in Kraft.
+
