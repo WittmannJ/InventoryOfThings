@@ -8,14 +8,29 @@ Dieses Dokument soll dem Entwickler dabei helfen:
 
 ## 1. Technische Voraussetzungen
 folgende minimale Abhängigkeiten müssen installiert sein:
-* .Net Core 3.1.101 (64-bit) [Link](https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.101-windows-x64-installer)
-* Visual Studio Community (64-bit) [Link](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16) mit dem "Workload" "ASP.NET und Webentwicklung" (siehe Grafik)
-![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png)
+* Git for Windows (64-bit) [[Download](https://github.com/git-for-windows/git/releases/download/v2.25.0.windows.1/Git-2.25.0-64-bit.exe)]
+* .Net Core 3.1.101 (64-bit) [[Download](https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.101-windows-x64-installer)]
+* Visual Studio Community (64-bit) [[Download](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)] mit dem "Workload" "ASP.NET und Webentwicklung" *(siehe Grafik)* installieren
+![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png =500x) 
 
-für ein umfangreiches Testen wird darüberhinaus noch folgendes benötigt:
-1. VSPE (32bit)
-2. termission (Einfach die ".msi"-Datei herunterladen und ausführen)
+Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Simulation des "RFID-card readers" benötigt:
+1. VSPE (32bit) [[Download](http://www.eterlogic.com/downloads/SetupVSPE_32.zip)]
+2. termission [[Download](https://github.com/junian/termission/releases/download/v0.1.7/Termission-v0.1.7.msi)]
 
+
+  
+*Der genaue Umgang mit diesen Programmen wird an späterer Stelle beschrieben*
+
+## Quellcode herunterladen
+1. Gehe auf [Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)
+2. Klicke rechts oben auf den Button "Clone"
+3. Im sich öffnenden Pop-Up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
+4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen"*
+5. Auf "Microsoft [...] Selector öffnen" klicken
+6. *Es sollte sich nun Visual Studio starten*
+7. Mit Microsoft-Account bzw. dem gleichen Account wie für Azure DevOps anmelden
+8. *Anschließend sollte (nach kurzer Wartezeit) folgendes Pop-Up in Visual Studio erscheinen:*
+![image.png](/.attachments/image-adb708d0-e50d-4280-83d8-27c4ca2add28.png)
 
 
 <div style="margin-top: 500px"></div>
