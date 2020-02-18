@@ -58,7 +58,7 @@ sudo docker rm 808f
 
 **Ziel:** beim Neustart des Raspberries wird nach 20 Sekunden Chromium mit der URL der Applikation im Vollbild d.h. Kiosk-Mode gestartet
 
-<div style="font-size: 200px">Fehlt...</div>
+<div style="font-size: 200px; color: red">Fehlt...</div>
 
 ### Automatisches Datenbank-Backup einrichten
 
