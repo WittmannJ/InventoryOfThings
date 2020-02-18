@@ -1,7 +1,6 @@
 Neben den automatisierten Tests wurden auch die Funktionen der Anwendung manuell getestet.
 
-Die aufgetretenen Bugs wurden anschließend als Bug im aktuellen Sprint festgehalten und behoben. Jeder in Azure angelegte Bug enthält auch eine kurze Beschreibung, wie der Bug aufgetreten ist; und was bei dem Bug passiert (Systemabsturz, falsches Fehlerhandling etc.).
-
+Sollten bei den unten aufgelisteten Testfälle unerwartete Fehlverhalten oder Fehler der Anwendung aufgetreten sein, dann wurden diese Erkenntnisse in einem Bug-Report in Azure DevOps festgehalten. Jeder Bug-Report enthält einen Namen, eine Beschreibung zur Reproduktion und was die Auswirkungen des Bugs sind (Systemabsturz, falsches Fehlerhandling etc,...).
 
 
 #Durchgeführte Tests:
