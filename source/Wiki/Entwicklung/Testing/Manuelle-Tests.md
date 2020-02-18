@@ -19,7 +19,7 @@ Definition/Verständnis:
 <table>
   <tr>
     <td width="100px">Operationstyp</td>
-    <td width="800px">Testbeschreibung</td>
+    <td width="400px">Testbeschreibung</td>
   </tr>
   <tr>
     <td>Create</td>
@@ -122,7 +122,7 @@ Definition/Verständnis:
 <table>
   <tr>
     <td width="100px">Operationstyp</td>
-    <td width="800px">Testbeschreibung</td>
+    <td width="400px">Testbeschreibung</td>
   </tr>
   <tr>
     <td>Create</td>
