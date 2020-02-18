@@ -65,6 +65,18 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ### Schritt 1: Erstellung eines virtuellen COM-Ports mit VSPE
 1. **VSPE starten** _(Warnmeldungen wegen 64-Bit Version ignorieren, da wir die 32-Bit Version von VSPE verwenden welche nach Angaben des Herstellers komplett kostenlos verwendet werden kann [[Kann hier nachgelesen werden](http://www.eterlogic.com/Products.VSPE.html)])_
+2. Im Reiter "Device" auf "Create" klicken.
+
+![image.png](/.attachments/image-5a820cd4-c934-42c7-840e-a10701e5fc8b.png =500x)
+
+3. Im folgenden Pop-Up beim Dropdown "Device type" den Wert "Connector" auswählen und auf "Weiter klicken"
+
+![image.png](/.attachments/image-92779cb8-fce6-43c8-a937-33f153554f13.png =500x)
+
+
+
+
+
 
 
 
