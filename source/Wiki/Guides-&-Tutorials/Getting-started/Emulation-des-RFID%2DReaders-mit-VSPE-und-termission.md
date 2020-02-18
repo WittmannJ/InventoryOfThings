@@ -92,9 +92,20 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 3. Den "Radio-Button" namens **"String"** auswählen und die Checkbox **"LF | 0x0A"** ankreuzen und auf **"Run"** klicken
 
-![image.png](/.attachments/image-2e4f189d-4cbb-4829-a961-36cbe5fa0a7c.png)
+![image.png](/.attachments/image-2e4f189d-4cbb-4829-a961-36cbe5fa0a7c.png =500x)
 
-4. Anschließend kann im Eingabefeld
+4. Anschließend kann im Eingabefeld Werte eingegeben werden (müssen vom **Typ uint32** und zwischen **1** und **4294967295** sein
+
+   _Anmerkung: Je höher der gesendete Wert, desto Wahrscheinlicher dass die Applikation diesen auch empfängt_
+
+5. Beispiel: "Applikation welche bis jetzt keinen Wert über den COM-Port COM5 erhalten hat
+
+![image.png](/.attachments/image-7d0804e2-92c5-4a0e-865d-4c6d9fae1d3e.png)
+
+6. Beispiel: "Applikation welche den Wert 4294967295 über den COM-Port COM5 erhalten hat
+
+![image.png](/.attachments/image-2d9677da-8d0b-4a7c-a262-106f89fc3877.png)
+
 
 
 
