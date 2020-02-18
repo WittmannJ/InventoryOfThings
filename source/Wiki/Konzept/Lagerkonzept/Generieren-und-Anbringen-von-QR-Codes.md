@@ -1,3 +1,5 @@
+#Erstellen von QR-Codes
+
 Task 599: Nach Absprache mit Herrn Piller werden die QR-Codes vorerst per Hand generiert und mit einem standard Drucker gedruckt. In Zukunft kann hier eine Alternative definiert werden, um einen automatischen Ablauf zu gewährleisten.
 
 Dieses vorgehen erfordert etwas Zeit/Arbeit, ist aber zur Zeit die beste Lösung, da keine zusätzlichen Kosten entstehen und man genau umsetzen kann, was gewünscht ist. Falls in Zukunft keine Möglichkeit gefunden wird, die passenden QR Codes automatisch zu erstellen, kann zum Beispiel eine Studentische Hilfskraft beschäftigt werden, welche sich um den Druck und die Anbringung neuer QR Codes kümmern kann.
@@ -6,9 +8,10 @@ Task 50: In Task 50 wurden Analysen unter anderem zur benötigten Hardwaren zum 
 
 Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule möglich sei, selbstklebendes Papier/QR-Codes im speziellen zu bedrucken und drucken, nicht beantwortet.
 
-**Erstellen von QR-Codes:**
+##Erstellvorgang:
 1. GUID Erzeugen (zum Beispiel über Visual Studio)
 2. In beliebigen QR-Code Generator aus dem Internet die GUID als Text hinterlegen und den QR-Code erzeugen/speichern
 3. QR-Codes über Word o.Ä. drucken
 
+#Anbringen von QR-Codes
 Anschließend können die erzeugten QR Codes mit durchsichtigem oder doppelseitig klebendem Klebeband an den Produkten und Containern angebracht und eingescannt werden.
