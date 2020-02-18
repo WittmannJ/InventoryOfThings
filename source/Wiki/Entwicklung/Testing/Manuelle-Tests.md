@@ -18,8 +18,8 @@ Definition/Verständnis:
 ## Container Tests:
 <table>
   <tr>
-    <td>Operationstyp</td>
-    <td>Testbeschreibung</td>
+    <td width="100px">Operationstyp</td>
+    <td width="800px">Testbeschreibung</td>
   </tr>
   <tr>
     <td>Create</td>
@@ -121,8 +121,8 @@ Definition/Verständnis:
 ## Product Tests:
 <table>
   <tr>
-    <td>Operationstyp</td>
-    <td>Testbeschreibung</td>
+    <td width="100px">Operationstyp</td>
+    <td width="800px">Testbeschreibung</td>
   </tr>
   <tr>
     <td>Create</td>
