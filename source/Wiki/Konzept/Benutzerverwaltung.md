@@ -1,21 +1,8 @@
-##Idea 1
-Jeder Nutzer des IoT-Labs bekommt eine NCF/ RFID-Karte welche zum Ausleihen von Devices verwendet werden kann.
-Vorteile:
-* Kein Passwörter müssen gespeichert werden
-* Ausgeliehene Items können eindeutig dem Besitzer einer RFID-Karte zugeordnet werden
-* Kontrolle wer Ausleihen darf (muss eine Karte haben)
+Grundsätzlich existieren im Umgang mit der Inventarisierungsanwendung zwei verschiedene Arten von Benutzern:
 
-##Idea 2
-Es gibt lediglich zwei Benutzerrollen:
-* Nutzer
-* Administrator 
+##Standardnutzer
+Beim Standardnutzer handelt es sich im Prinzip um Studierende oder Personen, die keinen Administratorzugriff auf das System haben. Diese Personengruppen können nur Geräte ausleihen und zurückgeben. Die Ausleihfunktion wird jedoch erst durch das Auflegen eines Studierendenausweises auf den RFID Scanner aktiviert. Zudem erhält der Nutzer eine Übersicht über alle seine durchgeführten Transaktionen.
 
-==> Für beide Rollen gibt es nur einen Namen und ein Passwort.
-Der Administrator-Account verfügt über mehr Funktionalitäten als der Nutzer (z.b. Items einpflegen/ bearbeiten, letzte Buchungen sehen)
+##Administrator
+Ein Admininstrator hat uneingeschränkten Zugriff auf die Funktionalitäten der Anwendung. So kann er alle CRUD Operationen auf Products und Container ausführen und alle bisher durchgeführten Transaktionen einsehen.
 
-##Idea 3
-Es gibt individuelle Accounts welche über Login/Passwort funktionieren und wiederrum in folgende Rollen eingeteilt werden:
-+ Nutzer
-+ Administrator
-  
-==> Ein Nutzer muss von Prof. Khelil erstellt bzw. freigeschaltet werden, bevor dieser sich in "Inventory of Things" einloggen bzw. dessen Funktionalitäten verwenden kann.
