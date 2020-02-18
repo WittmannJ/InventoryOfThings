@@ -23,7 +23,7 @@ Beim Anbringen von QR Codes für Produkte können grundsätzlich zwei verschiede
 Falls das entsprechende Item (Product) groß genug für einen QR Code ist, wird der QR Code direkt am Item angebracht.
 
 ##Fall2:
-Falls ein Item nicht groß genug ist, um selbst einen QR Code zu tragen, werden gleichartige Items der jeweiligen Produktart in einem Behälter aufbewahrt. Für die Anbringung der QR Codes wurden grundsätzlich zwei Ansätze erdacht. Beide basieren darauf, dass am Behälter zwei QR Codes befestigt werden. Ein QR Code referenziert wiederum auf die Guid des Containers selbst, der andere auf die Guid der sich im Container befindenden Produkte. Wie ganau damit umgegangen werden soll muss leztendlich noch entschieden werden.
+Falls ein Item nicht groß genug ist, um selbst einen QR Code zu tragen, werden gleichartige Items der jeweiligen Produktart in einem Behälter aufbewahrt. Für die Anbringung der QR Codes wurden grundsätzlich zwei Ansätze erdacht. Beide basieren darauf, dass am Behälter zwei QR Codes befestigt werden. Ein QR Code referenziert wiederum auf die Guid des Containers selbst, der andere auf die Guid der sich im Container befindenden Produkte. Wie genau damit umgegangen werden soll muss leztendlich noch entschieden werden.
 
 ###Ansatz 1:
 Dabei wird so vorgegangen, dass beide QR Codes auf der Vorderseite des Behälters angebracht werden. Zudem werden die QR Codes jeweils mit "Container" und "Product" beschriftet.
