@@ -69,11 +69,13 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-5a820cd4-c934-42c7-840e-a10701e5fc8b.png =500x)
 
-3. Im folgenden Pop-Up beim Dropdown "Device type" den Wert "Connector" auswählen und auf "Weiter klicken"
+3. Im folgenden Pop-Up beim Dropdown "Device type" den Wert **"Connector"** auswählen und auf "Weiter klicken"
 
 ![image.png](/.attachments/image-92779cb8-fce6-43c8-a937-33f153554f13.png =500x)
 
+4. Im nächsten Fenster beim Dropdown "Virtual serial port" den gewünschten COM-Port einstellen _(muss übereinstimmen mit dem Wert für "Port" in der appsettings.Development.json)_ der Standard- bzw. empfohlene Wert ist **"COM5"**. Außerdem muss die Checkbox **"Emulate baud rate (optional)**" angekreuzt sein. Anschließend einfach auf **"Fertig stellen"** klicken.
 
+![image.png](/.attachments/image-724f4714-2d66-437a-924a-0eed22f4d190.png =500x)
 
 
 
