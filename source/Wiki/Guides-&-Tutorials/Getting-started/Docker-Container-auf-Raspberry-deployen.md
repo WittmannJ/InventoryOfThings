@@ -12,7 +12,7 @@
 ```bash
 sudo docker build -t inventoryofthings .
 ```
-4. Navigiere zum Ordner "pi/home/InventoryOfthings (hier sollte ein Ordner namens "database" enthalten sein)
+4. Navigiere zum Ordner "/home/pi/InventoryOfthings (hier sollte ein Ordner namens "database" enthalten sein)
 5. folgenden Befehl ausführen:
 ```bash
 sudo docker run --restart=always -p 8080:80 -v "$PWD/database:/app/database" -i --device=/dev/ttyUSB0 inventoryofthings
