@@ -5,7 +5,7 @@ Sollten bei den unten aufgelisteten Testfälle unerwartete Fehlverhalten oder Fe
 
 #Durchgeführte Tests:
 
-Gesetzte Ausgangsinformationen:
+Gesetzte Ausgangsinformationen: Die folgenden Tests werden nach dem Operationstyp (Create, Edit, Delete) aufgeteilt. Diese Aufteilung spezifiziert die durchgeführten Operationen innerhalb der Anwendung. Diese Testfälle wurden auf dem Raspberry Pi 3 und auf einem Entwickler-Laptop durchgeführt. Hierbei wurden alle aufkommenden Fehlerverhalten der Anwendung, welche bei den jeweiligen Testfällen auftraten, behoben. 
 
 Definition/Verständnis:
 
