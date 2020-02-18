@@ -8,7 +8,7 @@ Notwendigkeit: Backup des/der Datenbankfiles das Informationen Inventarsystem en
 
 <span style="text-decoration: underline;">Inhalt des Skripts</span>: 
 
-
+![image.png](/.attachments/image-5232b195-f835-44bf-9630-2c5708bd2c54.png)
 ```
 #!/bin/sh
 python3 ../Python/flashbackup.py ~/InventoryOfThings/database/ /media/pi/PISTICK
