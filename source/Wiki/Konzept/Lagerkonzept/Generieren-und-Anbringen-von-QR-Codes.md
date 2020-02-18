@@ -1,12 +1,12 @@
 #Erstellen von QR-Codes
 
-Task 599: Nach Absprache mit Herrn Piller werden die QR-Codes vorerst per Hand generiert und mit einem standard Drucker gedruckt. In Zukunft kann hier eine Alternative definiert werden, um einen automatischen Ablauf zu gewährleisten.
+Task 599: Nach Absprache mit Herrn Piller werden die QR-Codes vorerst per Hand generiert und mit einem Standard-Drucker gedruckt. In Zukunft kann hier eine Alternative definiert werden, um einen automatischen Ablauf zu gewährleisten.
 
-Dieses vorgehen erfordert etwas Zeit/Arbeit, ist aber zur Zeit die beste Lösung, da keine zusätzlichen Kosten entstehen und man genau umsetzen kann, was gewünscht ist. Falls in Zukunft keine Möglichkeit gefunden wird, die passenden QR Codes automatisch zu erstellen, kann zum Beispiel eine Studentische Hilfskraft beschäftigt werden, welche sich um den Druck und die Anbringung neuer QR Codes kümmern kann.
+Dieses Vorgehen erfordert etwas Zeit/Arbeit, ist aber zurzeit die beste Lösung, da keine zusätzlichen Kosten entstehen und man genau umsetzen kann, was gewünscht ist. Falls in Zukunft keine Möglichkeit gefunden wird, die passenden QR Codes automatisch zu erstellen, kann zum Beispiel eine studentische Hilfskraft beschäftigt werden, welche sich um den Druck und die Anbringung neuer QR Codes kümmern kann.
 
-Task 50: In Task 50 wurden Analysen unter anderem zur benötigten Hardwaren zum QR-Code drucken durchgeführt. Ob diese in Zukunft adaptiert werden, muss basierend auf den dann gewünschten Funktionen entschieden werden. Das durchschnittliche definierte Budget beläuft sich auf 200-300€ für die entsprechende Hardware.
+Task 50: In Task 50 wurden Analysen unter anderem zur benötigten Hardware zum QR-Code drucken durchgeführt. Ob diese in Zukunft adaptiert werden, muss basierend auf den dann gewünschten Funktionen entschieden werden. Das durchschnittliche definierte Budget beläuft sich auf 200-300 € für die entsprechende Hardware.
 
-Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule möglich sei, selbstklebendes Papier/QR-Codes im speziellen zu bedrucken und drucken, nicht beantwortet.
+Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule möglich sei, selbstklebendes Papier/QR-Codes im Speziellen zu bedrucken und drucken, nicht beantwortet.
 
 ##Erstellvorgang:
 1. GUID Erzeugen (zum Beispiel über Visual Studio)
@@ -23,7 +23,7 @@ Beim Anbringen von QR Codes für Produkte können grundsätzlich zwei verschiede
 Falls das entsprechende Item (Product) groß genug für einen QR Code ist, wird der QR Code direkt am Item angebracht.
 
 ##Fall2:
-Falls ein Item nicht groß genug ist, um selbst einen QR Code zu tragen, werden gleichartige Items der jeweiligen Produktart in einem Behälter aufbewahrt. Für die Anbringung der QR Codes wurden grundsätzlich zwei Ansätze erdacht. Beide basieren darauf, dass am Behälter zwei QR Codes befestigt werden. Ein QR Code referenziert wiederum auf die Guid des Containers selbst, der andere auf die Guid der sich im Container befindenden Produkte. Wie genau damit umgegangen werden soll, muss leztendlich noch entschieden werden.
+Falls ein Item nicht groß genug ist, um selbst einen QR Code zu tragen, werden gleichartige Items der jeweiligen Produktart in einem Behälter aufbewahrt. Für die Anbringung der QR Codes wurden grundsätzlich zwei Ansätze erdacht. Beide basieren darauf, dass am Behälter zwei QR Codes befestigt werden. Ein QR Code referenziert wiederum auf die Guid des Containers selbst, der andere auf die Guid der sich im Container befindenden Produkte. Wie genau damit umgegangen werden soll, muss letztendlich noch entschieden werden.
 
 ###Ansatz 1:
 Dabei wird so vorgegangen, dass beide QR Codes auf der Vorderseite des Behälters angebracht werden. Zudem werden die QR Codes jeweils mit "Container" und "Product" beschriftet.
