@@ -106,6 +106,10 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-2d9677da-8d0b-4a7c-a262-106f89fc3877.png)
 
+**Hinweis:** Die Verwendung eines simulierten COM-Ports ist nicht so stabil wie das Verwenden eines pyhsischen RFID-Readers. Das kann in seltenen Fällen dazu führen, dass hin und wieder mit Termission gesendete Nachrichten nicht ankommen. In diesem Fall einfach die Nachricht nochmal senden.
+
+7. Fertig! Weitere Punkte gibt es zur Simulation des RFID-Scanners gibt es nicht zu beachten.
+
 
 
 
