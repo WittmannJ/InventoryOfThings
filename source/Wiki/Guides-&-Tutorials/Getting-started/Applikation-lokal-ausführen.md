@@ -1,9 +1,9 @@
 # Lokale Entwicklung (klassisch)
 Dieses Dokument soll dem Entwickler dabei helfen:  
-1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Vorraussetzungen)*
+1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Voraussetzungen)*
 2. den Quellcode herunterzuladen
 3. den Quellcode lokal auszuführen
-4. Rfid-Funktionalität der App mittels Emulator testen
+4. RFID-Funktionalität der App mittels Emulator testen
 
 
 ## 1. Technische Voraussetzungen
@@ -14,7 +14,7 @@ folgende minimale Abhängigkeiten müssen installiert sein:
 
 ![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png =500x) 
 
-Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Simulation des "RFID-card readers" benötigt:
+Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur Simulation des "RFID-card readers" benötigt:
 1. VSPE (32bit) [[Download](http://www.eterlogic.com/downloads/SetupVSPE_32.zip)]
 2. termission [[Download](https://github.com/junian/termission/releases/download/v0.1.7/Termission-v0.1.7.msi)]
 
@@ -25,7 +25,7 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 ## Quellcode herunterladen
 1. Gehe auf [Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)
 2. Klicke rechts oben auf den Button "Clone"
-3. Im sich öffnenden Pop-Up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
+3. Im sich öffnenden Pop-up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
 4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
   
 ![image.png](/.attachments/image-0f5a8f68-31b4-4129-a038-2242875f460f.png =500x)
@@ -33,23 +33,23 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 5. Auf "Microsoft [...] Selector öffnen" klicken
 6. *Es sollte sich nun Visual Studio starten*
 7. Mit Microsoft-Account bzw. dem gleichen Account wie für Azure DevOps anmelden
-8. *Anschließend sollte (nach kurzer Wartezeit) folgendes Pop-Up in Visual Studio erscheinen:*
+8. *Anschließend sollte (nach kurzer Wartezeit) folgendes Pop-up in Visual Studio erscheinen:*
 
 ![image.png](/.attachments/image-adb708d0-e50d-4280-83d8-27c4ca2add28.png =500x)
 
 9. Sicherstellen das in der Angabe des "Lokalen Pfad" keine Leerzeichen enthalten sind also statt "\Studienprojekt Master WIF" lieber "\StudienprojektMasterWIF" angeben
-10. Auf "Klonen" klicken und ggf. nochmal mit Microsoft-Account anmelden falls danach gefragt wird
+10. Auf "Klonen" klicken und ggf. nochmal mit Microsoft-Account anmelden, falls danach gefragt wird
 11. Nachdem der Klon-Prozess fertig ist findet sich alle Dateien im "Projektmappen-Explorer". Um nun das ".NET Core Projekt" zu laden die Datei "InventoryOfThings.sln" (im Pfad StudienprojektMasterWif/source/Code/InventoryOfThings) doppelklicken (siehe Grafik)
 
 ![image.png](/.attachments/image-ff252619-a081-4c04-8cb3-7f98a1f5ecfb.png =500x)
   
-*Anmerkung: In diesem Fall heißt der root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
+*Anmerkung: In diesem Fall heißt der Root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
 
 12. Nun sollte sich im Projektmappen-Explorer die Teilprojekte der Applikation laden und folgendermaßen aussehen:
 
 ![image.png](/.attachments/image-f4038ca7-54e7-4b67-a141-571f78a864b9.png =500x)
 
-13. Nun kann die Applikation durch drücken auf die Taste F5 oder mithilfe von folgendem Button (siehe Grafik) gestartet werden:
+13. Nun kann die Applikation durch Drücken auf die Taste F5 oder mithilfe von folgendem Button (siehe Grafik) gestartet werden:
 
 ![image.png](/.attachments/image-453200b7-fa7c-4b4a-8609-4ea89c1bdda9.png =500x)
 
