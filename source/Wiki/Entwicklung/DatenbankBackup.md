@@ -1,4 +1,4 @@
-# **Realisierung von automatisierten Backups vom Raspberry**
+# **Realisierung von automatisierten Backups vom Raspberry Pi**
 
 Notwendigkeit: Backup des/der Datenbankfiles das Informationen Inventarsystem enthält.
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
@@ -45,7 +45,7 @@ _Minute | Stunde | Tag des Monats | Monat | Tag der Woche | Benutzer | Befehl_
 `*/15 * * * * cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/ && ./dbbackup.sh`
 
 <span style="text-decoration: underline;">Erklärung:</span>
-Cronjob führt alle 15 min das Bash-Skript aus das wiederrum das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
+Cronjob führt alle 15 min das Bash-Skript aus das wiederum, das Python File nutzt um das .db File auf den USB-Stick zu 'backuppen'. 
 
 <span style="text-decoration: underline;">Wichtig:</span>
 Für einen reibungslosen Ablauf der Backup-Funktionalität müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
