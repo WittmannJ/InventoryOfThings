@@ -56,7 +56,7 @@
         Location: @ProductReadService.GetLocationOfProduct(productId).Result
     </div>
     <div>
-        Zuletzt geprüft am: @Product.LastCheckedOn
+        elektrisch geprüft: @Product.LastCheckedOn?.Date.ToString("dddd, dd MMMM yyyy")
     </div>
 
     <br />

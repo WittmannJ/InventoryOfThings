@@ -45,7 +45,7 @@ namespace InventoryOfThings.Data.Persistence
         {
             base.OnModelCreating(modelBuilder);
 
-            //const string ADMIN_ID = "a18be9c0-aa65-4af8-bd17-00bd9344e575";
+            //const string ADMIN_ID = "a18be9c0-aa65-4af8-bd17-00bd9344e575";l
             //// any guid, but nothing is against to use the same one
             //const string ROLE_ID = ADMIN_ID;
             //modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole

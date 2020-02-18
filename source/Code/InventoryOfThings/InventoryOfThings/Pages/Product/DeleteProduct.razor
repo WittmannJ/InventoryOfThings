@@ -47,6 +47,12 @@
     <div>
         Ausgeliehene Menge: @Product.AmountRent
     </div>
+    <div>
+        Location: @ProductReadService.GetLocationOfProduct(productId).Result
+    </div>
+    <div>
+        elektrisch geprüft: @Product.LastCheckedOn?.Date.ToString("dddd, dd MMMM yyyy")
+    </div>
     <br />
 
     <button class="btn btn-danger" @onclick="DeleteProductAsync" disabled="@_deleteButtonIsDisabled">Ja</button>
