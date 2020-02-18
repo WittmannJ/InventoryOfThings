@@ -1,22 +1,23 @@
-# Datenbank von Inventory of Things
-
-*Derzeit ist noch nicht allzu klar welche Datenbank letztendlich verwendet werden soll.*  
-*Bisherige Diskussionen im Team haben ergeben, dass eine relationale Datenbank zu bevorzugen ist.*
+# Datenbank für Digital Inventory
 
 ## Auswahlkriterien
 
-* Datenbank funktioniert auf Raspberry Pi 3
+* Datenbank kompatibel mit der Ausführung auf Raspberry Pi 3
 * Datenbank ist relational
-* Datenbank funktioniert mit Dapper oder Entity Framework Core
+* Datenbank funktioniert mit Entity Framework Core
 * Datenbank ist kostenlos
 * Datenbank sollte einfach zu bedienen sein
 * Datenbank benötigt wenig Ressourcen
 
-## Kandidaten
+## Kandidaten während des Projekts
 
 1. PostgreSQL
 2. MariaDB
 3. SQLite
 
-Später im Projekt kann auch zu Lösungen wie SQL Server gegriffen werden, jedoch setzt dies vorraus, dass die Datenbank nicht mehr auf dem Raspberry selbst, sondern in der "Cloud" läuft.
+Die Entscheidung ist im Rahmen des Projekts auf die SQLLite Datenbank gefallen. Diese kann problemlos auf dem Raspberry Pi 3 lokal ausgeführt werden, ist kompatibel mit Entity Framework Core, benötigt wenig Ressourcen und kann kostenlos verwendet werden.
+
+
+## Ausblick
+Zukünftig wäre es wünschenswert auf eine stabilere Datenbank-Lösung (z.B. SQL Server) zurückzugreifen, jedoch setzt dies voraus, dass die Datenbank nicht mehr lokal auf dem Raspberry betrieben werden soll, sondern entweder in einer Cloud oder auf einem IoT Labor eigenen Server.
 
