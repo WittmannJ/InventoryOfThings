@@ -1,5 +1,7 @@
-##Bild1
+Im Rahmen der Projektphase wurde zunächst mögliche Konzepte für die Raumaufteilung erarbeitet. Diese lassen sich aus folgenden zwei Grafiken entnehmen:
+
+##Raumkonzept Version 1
 ![Raumkonzept Version1](../../../Images/Raumkonzept_IoT_bei_Tür.png =500x)
 
-##Bild2
+##Raumkonzept Version 2
 ![Raumkonzept Version2](../../../Images/Raumkonzept_IoT_bei_zweiter_Tür.png =500x)
