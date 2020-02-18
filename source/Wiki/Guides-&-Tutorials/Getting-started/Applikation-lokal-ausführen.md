@@ -11,6 +11,7 @@ folgende minimale Abhängigkeiten müssen installiert sein:
 * Git for Windows (64-bit) [[Download](https://github.com/git-for-windows/git/releases/download/v2.25.0.windows.1/Git-2.25.0-64-bit.exe)]
 * .Net Core 3.1.101 (64-bit) [[Download](https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.101-windows-x64-installer)]
 * Visual Studio Community (64-bit) [[Download](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)] mit dem "Workload" "ASP.NET und Webentwicklung" *(siehe Grafik)* installieren
+
 ![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png =500x) 
 
 Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Simulation des "RFID-card readers" benötigt:
@@ -25,8 +26,10 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 1. Gehe auf [Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)
 2. Klicke rechts oben auf den Button "Clone"
 3. Im sich öffnenden Pop-Up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
-4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*  
+4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
+  
 ![image.png](/.attachments/image-0f5a8f68-31b4-4129-a038-2242875f460f.png =500x)
+
 5. Auf "Microsoft [...] Selector öffnen" klicken
 6. *Es sollte sich nun Visual Studio starten*
 7. Mit Microsoft-Account bzw. dem gleichen Account wie für Azure DevOps anmelden
@@ -37,7 +40,7 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 9. Sicherstellen das in der Angabe des "Lokalen Pfad" keine Leerzeichen enthalten sind also statt "\Studienprojekt Master WIF" lieber "\StudienprojektMasterWIF" angeben
 10. Auf "Klonen" klicken und ggf. nochmal mit Microsoft-Account anmelden falls danach gefragt wird
 11. Nachdem der Klon-Prozess fertig ist findet sich alle Dateien im "Projektmappen-Explorer". Um nun das ".NET Core Projekt" zu laden die Datei "InventoryOfThings.sln" (im Pfad StudienprojektMasterWif/source/Code/InventoryOfThings) doppelklicken (siehe Grafik)
-<br/>
+
 ![image.png](/.attachments/image-ff252619-a081-4c04-8cb3-7f98a1f5ecfb.png =500x)
   
 *Anmerkung: In diesem Fall heißt der root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
@@ -55,4 +58,5 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 ![image.png](/.attachments/image-f94e3005-b059-4d7f-b6b1-d2c8367a8e17.png =500x)
 
 15. Sollte es beim Starten der Applikation per "IIS Express" Probleme geben, dann im Dropdown-Menü des Startknopfs auf "InventoryOfThings" wechseln
+
 ![image.png](/.attachments/image-ad0d4f4c-8208-403e-a2e0-e30260ed5675.png =500x)
