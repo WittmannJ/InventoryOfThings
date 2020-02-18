@@ -54,7 +54,9 @@ sudo docker rm 808f
 <br>
 <br>
 
-### Autostart für Chromium im Kiosk-Mode
+### Autostart des UIs in Chromium im Kiosk-Mode
+
+**Ziel:** beim Neustart des Raspberries wird nach 20 Sekunden Chromium mit der URL der Applikation im Vollbild d.h. Kiosk-Mode gestartet
 
 Fehlt...
 
