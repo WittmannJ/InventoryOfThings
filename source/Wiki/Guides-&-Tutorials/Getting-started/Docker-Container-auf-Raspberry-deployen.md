@@ -26,3 +26,31 @@ Fehlt...
 ### Automatisches Datenbank-Backup einrichten
 
 Siehe folgenden Guide [[Link](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Datenbank-Backup)]
+
+### Auslieferung einer aktualisierten Version der App _(neuer Container mit neuem Image)_
+
+1. Mit folgendem Befehl die ID des aktuellen und zu ersetzenden Docker-Containers herausfinden:
+```bash 
+sudo docker ps
+``` 
+   
+-> Die ersten vier Stellen der ID merken z.B. "808f"
+
+2. aktuell laufenden Container stoppen mit:
+```bash
+sudo docker stop <die ersten vier Stellen der Docker-id>
+```
+also z.B.
+```bash
+sudo docker stop 808f
+```
+
+3. Bisherigen Docker-Container entfernen mit:
+```bash
+sudo docker rm <die ersten vier Stellen der Docker-id>
+```
+also z.B.
+
+```bash
+sudo docker rm 808f
+```
