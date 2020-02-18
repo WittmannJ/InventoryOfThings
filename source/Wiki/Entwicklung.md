@@ -1,4 +1,4 @@
-**Dieser Ordner enthält die notwendigen Informationen über den Rahmen des Enticklungsprozesses.** 
+**Dieser Ordner enthält die notwendigen Informationen über den Rahmen des Entwicklungsprozesses.** 
   
 So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * 3rd Party Components
