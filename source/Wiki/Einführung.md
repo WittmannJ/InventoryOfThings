@@ -1,4 +1,4 @@
-# Wiki Studienprojekt "Inventory of Things"
+# Wiki Studienprojekt "Digital Inventory"
 ## Master Informatik
 
 * Team
