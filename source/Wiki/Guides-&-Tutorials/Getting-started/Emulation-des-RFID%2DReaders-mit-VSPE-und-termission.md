@@ -77,6 +77,10 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-724f4714-2d66-437a-924a-0eed22f4d190.png =500x)
 
+5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden.
+
+
+
 
 
 
