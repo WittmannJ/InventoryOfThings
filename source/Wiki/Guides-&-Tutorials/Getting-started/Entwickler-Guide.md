@@ -38,6 +38,9 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 ![image.png](/.attachments/image-ff252619-a081-4c04-8cb3-7f98a1f5ecfb.png =500x)
 12. Nun sollte sich im Projektmappen-Explorer die Teilprojekte der Applikation laden und folgendermaßen aussehen:
 ![image.png](/.attachments/image-f4038ca7-54e7-4b67-a141-571f78a864b9.png =500x)
+13. Nun kann die Applikation durch drücken auf die Taste F5 oder mithilfe von folgendem Button (siehe Grafik) gestartet werden:
+![image.png](/.attachments/image-453200b7-fa7c-4b4a-8609-4ea89c1bdda9.png)
+14. 
   
 *Anmerkung: In diesem Fall heißt der root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
 
