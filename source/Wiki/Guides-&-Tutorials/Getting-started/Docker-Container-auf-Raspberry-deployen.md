@@ -1,4 +1,5 @@
-# Grobe Schritte
+# Applikation auf dem Raspberry in "Produktion" setzen
+
 
 ## Voraussetzung an den Raspberry pi => folgende Programme müssen installiert sein:
 1. GIT
