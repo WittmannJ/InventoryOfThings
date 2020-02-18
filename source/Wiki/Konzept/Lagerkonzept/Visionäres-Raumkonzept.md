@@ -1,4 +1,4 @@
-Im Rahmen der Projektphase wurden zunächst mögliche Konzepte für die Raumaufteilung erarbeitet. Diese lassen sich aus folgenden zwei Grafiken entnehmen:
+Im Rahmen der Projektphase wurden zunächst mögliche Konzepte für die räumliche Integration der "Inventarisierungsstation" in das IoT Labor erarbeitet. Diese lassen sich aus folgenden zwei Grafiken entnehmen:
 
 ##Raumkonzept Version 1
 ![Raumkonzept Version1](../../../Images/Raumkonzept_IoT_bei_Tür.png =500x)
