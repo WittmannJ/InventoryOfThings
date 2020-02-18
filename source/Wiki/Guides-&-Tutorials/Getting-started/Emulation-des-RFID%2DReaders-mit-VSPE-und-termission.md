@@ -86,6 +86,8 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-3e8a91c6-a489-44ef-86f6-955b6e67d820.png =500x)
 
+3. Den "Radio-Button" namens **"String"** auswählen und die Checkbox **"LF | 0x0A"** ankreuzen
+
 
 
 
