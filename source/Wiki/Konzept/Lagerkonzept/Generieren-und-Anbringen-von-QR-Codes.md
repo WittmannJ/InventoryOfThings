@@ -14,4 +14,7 @@ Der Helpdesk der Hochschule Landshut hat die Anfrage, ob es an der Hochschule m�
 3. QR-Codes über Word o.Ä. drucken
 
 #Anbringen von QR-Codes
-Anschließend können die erzeugten QR Codes mit durchsichtigem oder doppelseitig klebendem Klebeband an den Produkten und Containern angebracht und eingescannt werden.
+
+Nach der Erstellung der QR Codes müssend diese an dem entsprechenden Produkt oder Container befestigt werden. Dies kann entweder mit durchsichtigem oder doppelseitigem Klebeband durchgeführt werden. 
+
+Falls ein Behälter als Container verwendet wird, um mehrere gleichartige Products aufzunehmen, wird so vorgegangen, dass an diesem Behälter zwei QR-Codes befestigt werden. Ein QR Code refernziert dabei auf die Guid des Containers selbst, der andere auf die Guid der sich im Container befindenden Items.
