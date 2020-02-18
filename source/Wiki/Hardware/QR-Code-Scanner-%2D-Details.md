@@ -1,5 +1,3 @@
-#Scanner
-
 ##TEEMI 2D QR Wireless Bluetooth
 
 ![Bild auf Amazon](https://images-na.ssl-images-amazon.com/images/I/81aNHl2VbRL._SL1500_.jpg =300x)
@@ -14,5 +12,3 @@
 * **Basis Station vorhanden**: ja
 * **QR-Code Größe**: unbekannt (Empfohlen wird 2cm)
 
-
-[Insert: Wie übermittelt der Scanner die Daten an die Applikation]
