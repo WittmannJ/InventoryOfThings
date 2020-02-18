@@ -17,4 +17,4 @@ Will man nun ein Produkt zurück geben und hat dieses zuvor ausgeliehen, ist der
 Klickt man auf diesen, kann man wieder über die Pfeile nach oben und unten auswählen, welche Anzahl des Produkts man zurück geben möchte. Man kann nur maximal die Anzahl zurückgeben, welche man selbst ausgeliehen hat:
 ![image.png](/.attachments/image-6efd867a-73f2-4752-8bc4-0909b4529fc1.png)
 
-Klickt man auf den Button **OK**, wird die entsprechende Anzahl zurückgebucht und man muss das Produkt zurück an seine **Location** senden.
+Klickt man auf den Button **OK**, wird die entsprechende Anzahl zurückgebucht und man muss das Produkt zurück an seine **Location** legen.
