@@ -19,7 +19,7 @@ Wie bereits im "Applikation lokal ausführen" - Guide beschrieben werden folgend
 
 Mit "VSPE" wird zunächst ein virtueller COM-Port simuliert und über "termission" können nun Nachrichten über diesem simulierten COM-Port Nachrichten verschickt und von der lokal laufenden Applikation empfangen werden.
 
-## Einrichtung
+## Einstellungsmöglichkeiten auf Seiten der App
 
 Bei der Kommunikation zwischen dem RFID-Reader in physischer (hier; Arduino Uno) oder virtueller Form (hier; VSPE + termission) ist es von großer Bedeutung den Inhalt der Dateien "appsettings.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.json&version=GBdevelopment&_a=contents)] und "appsettings.Development.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.Development.json&version=GBdevelopment&_a=contents)] im Projekt "InventoryOfThings" zu werfen.
   
@@ -60,6 +60,15 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 |--|--|
 |Port|hier wird der COM-Port angeben an welchen entweder der Arduino Uno angesteckt ist oder der Name des COM-Ports welcher simuliert wird  |
 |Baudrate| Angabe der verwendeten Baudrate: muss **9600** sein, falls mit dem Emulator gearbeitet wird wohingegen es beim Arduino Uno egal ist solange die gleiche Baudrate wie im Code vom Arduino verwendet wird (**Empfohlen:** 115200) |
+
+## Einrichtung und Verwendung von VSPE und termission
+
+### Schritt 1: Erstellung eines virtuellen COM-Ports mit VSPE
+1. **VSPE starten** _(Warnmeldungen wegen 64-Bit Version ignorieren, da wir die 32-Bit Version von VSPE verwenden welche nach Angaben des Herstellers komplett kostenlos verwendet werden kann [[Kann hier nachgelesen werden](http://www.eterlogic.com/Products.VSPE.html)])_
+
+
+
+
 
 
 
