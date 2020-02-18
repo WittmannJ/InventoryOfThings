@@ -51,5 +51,17 @@ Hier ein Beispiel wie die "appsettings.Development.json" - Datei des "developmen
 ```
 _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für die serielle Schnittstelle der .NET Core App._
 
-**Wichtig:** Bei der lokalen Entwicklung wird die "appsettings.Development.json"- und auf dem Raspberry Pi im Docker-Container die "appsettings.json" - Datei als Konfigurationsdatei verwendet. Bedeutet nur Änderungen welche in der "appsettings.Development.json"-Datei gemacht werden treten bei der lokalen Entwicklung (z.B. auf dem Laptop) in Kraft.
+**Anmerkung:** Bei der lokalen Entwicklung wird die "appsettings.Development.json"- und auf dem Raspberry Pi im Docker-Container die "appsettings.json" - Datei als Konfigurationsdatei verwendet. Bedeutet nur Änderungen welche in der "appsettings.Development.json"-Datei gemacht werden treten bei der lokalen Entwicklung (z.B. auf dem Laptop) in Kraft.
+
+**Wichtig:** Von diesen beiden Dateien ist für die Kommunikation mit der seriellen Schnittstelle nur die Sektion **"Rfid"** und die Werte von **"Port"** und **"Baudrate"** relevant.
+
+
+|Name|Erklärung  |
+|--|--|
+|Port|hier wird der COM-Port angeben an welchen entweder der Arduino Uno angesteckt ist oder der Name des COM-Ports welcher simuliert wird  |
+|Baudrate| Angabe der verwendeten Baudrate: muss **9600** sein, falls mit dem Emulator gearbeitet wird wohingegen es beim Arduino Uno egal ist solange die gleiche Baudrate wie im Code vom Arduino verwendet wird (**Empfohlen:** 115200) |
+
+
+
+
 
