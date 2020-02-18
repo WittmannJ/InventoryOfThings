@@ -5,4 +5,3 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Git Branching Strategie
 * Datenbank Backup
 * Testing
-*
