@@ -79,7 +79,12 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden.
 
-### Schritt 2: Nachrichten über den virtuellen COM-Port mit termission verschicken
+### Schritt 2: Nachrichten über den virtuellen COM-Port mit Termission verschicken
+
+1. Termission starten
+2. Auf "Refresh" klicken und im Dropdown den zuvor mit **VSPE** erstellen COM-Port auswählen (hier; **COM5**)
+
+![image.png](/.attachments/image-3e8a91c6-a489-44ef-86f6-955b6e67d820.png =500x)
 
 
 
