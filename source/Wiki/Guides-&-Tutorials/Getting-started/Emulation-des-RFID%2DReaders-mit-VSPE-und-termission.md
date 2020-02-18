@@ -63,6 +63,8 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ## Einrichtung und Verwendung von VSPE und termission
 
+**WICHTIG!:** alle folgenden Schritte müssen durchgeführt werden, **BEVOR** die .NET Core Applikation gestartet wird, da beim Start der Applikation geprüft wird ob der in der "appsettings.Development.json" angegebene COM-Port auch tatsächlich auf dem Computer vorhanden ist.
+
 ### Schritt 1: Erstellung eines virtuellen COM-Ports mit VSPE
 1. **VSPE starten** _(Warnmeldungen wegen 64-Bit Version ignorieren, da wir die 32-Bit Version von VSPE verwenden welche nach Angaben des Herstellers komplett kostenlos verwendet werden kann [[Kann hier nachgelesen werden](http://www.eterlogic.com/Products.VSPE.html)])_
 2. Im Reiter "Device" auf "Create" klicken.
@@ -86,7 +88,7 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-3e8a91c6-a489-44ef-86f6-955b6e67d820.png =500x)
 
-3. Den "Radio-Button" namens **"String"** auswählen und die Checkbox **"LF | 0x0A"** ankreuzen
+3. Den "Radio-Button" namens **"String"** auswählen und die Checkbox **"LF | 0x0A"** ankreuzen und auf **"Run"** klicken
 
 
 
