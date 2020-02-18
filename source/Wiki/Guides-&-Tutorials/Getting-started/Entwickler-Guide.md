@@ -25,7 +25,8 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 1. Gehe auf [Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)
 2. Klicke rechts oben auf den Button "Clone"
 3. Im sich öffnenden Pop-Up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
-4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen"*
+4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
+![image.png](/.attachments/image-0f5a8f68-31b4-4129-a038-2242875f460f.png =500x)
 5. Auf "Microsoft [...] Selector öffnen" klicken
 6. *Es sollte sich nun Visual Studio starten*
 7. Mit Microsoft-Account bzw. dem gleichen Account wie für Azure DevOps anmelden
