@@ -195,24 +195,6 @@ Definition/Verständnis:
     <td>Funktioniert</td>
     <td></td>
   </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
 </table>
 
 
@@ -329,12 +311,6 @@ Definition/Verständnis:
     <td>Funktioniert</td>
     <td></td>
   </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
-    <td></td>
-  </tr>
 </table>
 
 
@@ -351,12 +327,6 @@ Definition/Verständnis:
     <td>Suchfunktion</td>
     <td>Viele Zeichen</td>
     <td>Funktioniert</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td></td>
-    <td></td>
-    <td></td>
     <td></td>
   </tr>
 </table>
