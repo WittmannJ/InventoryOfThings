@@ -31,7 +31,9 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 6. *Es sollte sich nun Visual Studio starten*
 7. Mit Microsoft-Account bzw. dem gleichen Account wie für Azure DevOps anmelden
 8. *Anschließend sollte (nach kurzer Wartezeit) folgendes Pop-Up in Visual Studio erscheinen:*
+
 ![image.png](/.attachments/image-adb708d0-e50d-4280-83d8-27c4ca2add28.png =500x)
+
 9. Sicherstellen das in der Angabe des "Lokalen Pfad" keine Leerzeichen enthalten sind also statt "\Studienprojekt Master WIF" lieber "\StudienprojektMasterWIF" angeben
 10. Auf "Klonen" klicken und ggf. nochmal mit Microsoft-Account anmelden falls danach gefragt wird
 11. Nachdem der Klon-Prozess fertig ist findet sich alle Dateien im "Projektmappen-Explorer". Um nun das ".NET Core Projekt" zu laden die Datei "InventoryOfThings.sln" (im Pfad StudienprojektMasterWif/source/Code/InventoryOfThings) doppelklicken (siehe Grafik)
