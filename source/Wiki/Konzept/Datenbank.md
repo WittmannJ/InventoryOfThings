@@ -1,4 +1,4 @@
-# Datenbank für Digital Inventory
+
 
 ## Auswahlkriterien
 
