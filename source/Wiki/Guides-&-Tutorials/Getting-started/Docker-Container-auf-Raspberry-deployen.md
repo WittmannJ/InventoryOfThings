@@ -17,3 +17,12 @@ sudo docker build -t inventoryofthings .
 ```bash
 sudo docker run --restart=always -p 8080:80 -v "$PWD/database:/app/database" -i --device=/dev/ttyUSB0 inventoryofthings
 ```
+6. Nun kann durch starten eines Internet-Browsers die Applikation unter der Adresse "http://localhost:8080" erreicht werden. Der in 5. erstellte Docker-Container wird nun ebenfalls jedesmal starten wenn der Raspberry Pi bootet
+
+### Autostart für Chromium im Kiosk-Mode
+
+Fehlt...
+
+### Automatisches Datenbank-Backup einrichten
+
+Siehe folgenden Guide [[Link](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Datenbank-Backup)]
