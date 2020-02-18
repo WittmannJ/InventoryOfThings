@@ -1,10 +1,4 @@
-# Übersicht über die Architektur
-
-**WICHTIG: Der Inhalt dieses Dokuments ist noch in keinster Weise endgültig und wird sich im Laufe des Projekts noch des öfteren ändern!**
-
-## Systemarchitektur (Grob)
-
-### Bild
+# Systemarchitektur (Grob)
 
 ![grafik.png](/.attachments/grafik-ae821669-5a61-4c3b-bc73-2ed38748763f.png)
 
