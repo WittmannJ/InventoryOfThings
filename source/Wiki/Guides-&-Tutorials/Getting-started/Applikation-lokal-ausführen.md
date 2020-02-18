@@ -35,7 +35,7 @@ Für ein umfangreiches Testen wird darüberhinaus noch folgende Programme zur Si
 9. Sicherstellen das in der Angabe des "Lokalen Pfad" keine Leerzeichen enthalten sind also statt "\Studienprojekt Master WIF" lieber "\StudienprojektMasterWIF" angeben
 10. Auf "Klonen" klicken und ggf. nochmal mit Microsoft-Account anmelden falls danach gefragt wird
 11. Nachdem der Klon-Prozess fertig ist findet sich alle Dateien im "Projektmappen-Explorer". Um nun das ".NET Core Projekt" zu laden die Datei "InventoryOfThings.sln" (im Pfad StudienprojektMasterWif/source/Code/InventoryOfThings) doppelklicken (siehe Grafik)
-
+<br>
 ![image.png](/.attachments/image-ff252619-a081-4c04-8cb3-7f98a1f5ecfb.png =500x)
   
 *Anmerkung: In diesem Fall heißt der root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
