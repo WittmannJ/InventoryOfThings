@@ -9,7 +9,7 @@
 	* Jakob Wittmann
 
 * Product Owner
-	* Prof. Dr. Khelil
+	* Prof. Dr. Abdelmajid Khelil
 	* Tobias Piller
 
 

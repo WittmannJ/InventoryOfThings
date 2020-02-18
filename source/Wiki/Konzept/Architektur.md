@@ -1,12 +1,6 @@
-# Übersicht über die Architektur
+# Systemarchitektur (Grob)
 
-**WICHTIG: Der Inhalt dieses Dokuments ist noch in keinster Weise endgültig und wird sich im Laufe des Projekts noch des öfteren ändern!**
-
-## Systemarchitektur (Grob)
-
-### Bild
-
-![Systemarchitecture(rough)](../../Images/systemarchitecture_rough.png =800x)
+![grafik.png](/.attachments/grafik-adf170e5-c392-4029-aca8-4b785905effc.png)
 
 ### Erklärung
 
