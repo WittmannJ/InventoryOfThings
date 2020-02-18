@@ -6,3 +6,7 @@ Beim Standardnutzer handelt es sich im Prinzip um Studierende oder Personen, die
 ##Administrator
 Ein Admininstrator hat uneingeschränkten Zugriff auf die Funktionalitäten der Anwendung. So kann er alle CRUD Operationen auf Products und Container ausführen und alle bisher durchgeführten Transaktionen einsehen.
 
+###Admin Nutzerdaten:
+* **User Name**: admin@iotlab.com
+* **Password**: Test123!
+
