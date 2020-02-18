@@ -69,6 +69,12 @@
             <InputText @bind-Value="@qrCodeContainer" />
         </div>
     </div>
+    <div class="form-field">
+        <label>elektrisch geprüft:</label>
+        <div>
+            <InputDate @bind-Value="@product.LastCheckedOn" />
+        </div>
+    </div>
     <br />
     <button type="submit" class="btn btn-success">
         Erstelle Produkt

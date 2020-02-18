@@ -28,6 +28,8 @@ namespace InventoryOfThings.Data.Core.Domain
         public string Picture { get; set; }
         
         public Guid? QR { get; set; }
+
+        public DateTime? LastCheckedOn { get; set; }
         #endregion
     }
 }

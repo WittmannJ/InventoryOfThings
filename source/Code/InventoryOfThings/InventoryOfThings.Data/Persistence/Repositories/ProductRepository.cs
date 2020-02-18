@@ -120,6 +120,7 @@ namespace InventoryOfThings.Data.Persistence.Repositories
             product.AmountAvailable = productWithChanges.AmountAvailable;
             product.AmountRent = productWithChanges.AmountRent;
             product.Picture = productWithChanges.Picture;
+            product.LastCheckedOn = productWithChanges.LastCheckedOn;
             product.QR = productWithChanges.QR;
 
             // Update-Function 
