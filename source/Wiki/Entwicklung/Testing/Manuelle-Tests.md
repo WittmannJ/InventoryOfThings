@@ -19,120 +19,148 @@ Definition/Verständnis:
 ## Container Tests:
 <table>
   <tr>
+    <td>Operationstyp</td>
     <td>Testbeschreibung</td>
     <td>Funktioniert / Funktioniert nicht</td>
+    <td>Kommentar</td>
   </tr>
   <tr>
-    <td>ParentQR ist ein Product</td>
+    <td>Create</td>
+    <td>ParentQR darf kein QR von einem Product sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentQR von einem nicht vorhandenem Container</td>
+    <td>Create</td>
+    <td>ParentQR darf kein "nicht vorhandener" Container sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Container QR und Parent QR dürfen nicht gleich sein!</td>
+    <td>Create</td>
+    <td>ContainerQR und ParentQR dürfen nicht gleich sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentQR ist ein Product</td>
+    <td>Create</td>
+    <td>ContainerQR darf kein QR von einem Product sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR of container ist ein Product</td>
+    <td>Create</td>
+    <td>ContainerQR darf nicht im falschen Format sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentQR von einem nicht vorhandenem Container</td>
+    <td>Create</td>
+    <td>ParentQR darf nicht im falschen Format sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Falsches QR Format für Container QR</td>
+    <td>Create</td>
+    <td>ContainerQR darf keine empty GUID sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Falsches QR Format für ParentContainer QR</td>
+    <td>Create</td>
+    <td>ParentQR darf keine empty GUID sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentContainer wird richtig zugeordnet</td>
+    <td>Edit</td>
+    <td>ParentQR darf kein QR von einem Product sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR für container ist empty</td>
+    <td>Edit</td>
+    <td>ContainerQR darf kein QR von einem Product sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR für Parent of container is empty</td>
+    <td>Edit</td>
+    <td>ParentQR darf kein "nicht vorhandener" Container sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QRs enthalten Sonderzeichen</td>
+    <td>Edit</td>
+    <td>ContainerQR darf nicht im falschen Format sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentQR ist ein Product</td>
+    <td>Edit</td>
+    <td>ParentQR darf nicht im falschen Format sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR of container ist ein Product</td>
+    <td>Edit</td>
+    <td>ParentQR kann geändert werden</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>ParentQR von einem nicht vorhandenem Container</td>
+    <td>Edit</td>
+    <td>ContainerQR kann geändert werden</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Falsches QR Format für Container QR</td>
-    <td>Funktioniert</td>
-  </tr>
-  <tr>
-    <td>Falsches QR Format für ParentContainer QR</td>
-    <td>Funktioniert</td>
-  </tr>
-  <tr>
-    <td>Neuer ParentContainer wird richtig zugeordnet</td>
-    <td>Funktioniert</td>
-  </tr>
-  <tr>
-    <td>Neue QR für den Container wird richtig zugeordnet</td>
-    <td>Funktioniert</td>
-  </tr>
-  <tr>
+    <td>Edit</td>
     <td>Container in einen anderen Container umhängen</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR für container ist empty</td>
+    <td>Edit</td>
+    <td>ContainerQR darf keine empty GUID sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>QR für Parent of container is empty</td>
+    <td>Edit</td>
+    <td>ParentQR darf keine empty GUID sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Container QR und Parent QR dürfen nicht gleich sein! (beide Richtungen)</td>
+    <td>Edit</td>
+    <td>ContainerQR und ParentQR dürfen nicht gleich sein</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Sonderzeichen in Container QR hinzufügen funktioniert nicht</td>
+    <td>Edit</td>
+    <td>Zwei unterschiedliche Container dürfen nicht den jeweils anderen als Parent referenzieren (dependency loop)</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
-    <td>Container bereits direkt oder indirekt in einem anderen container enthalten ist dann kann dieser container nicht für jenen als parent fungieren</td>
-    <td>Funktioniert</td>
-  </tr>
-  <tr>
+    <td>Delete</td>
     <td>Container mit Produkten kann nicht gelöscht werden</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
+    <td>Delete</td>
     <td>Container der Parent von anderen Container ist, kann nicht gelöscht werden</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
   <tr>
+    <td>Delete</td>
     <td>Container ohne Inhalt kann gelöscht werden</td>
     <td>Funktioniert</td>
+    <td></td>
   </tr>
 </table>
 
