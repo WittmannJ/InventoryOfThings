@@ -10,7 +10,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 3. Docker Container deployen (Raspberry)
 4. Konfiguration des Autostarts der Web-Applikation (Raspberry)
 5. Automatisches Datenbank-Backup (Raspberry)
-6. Applikation lokal ausführen
+6. Applikation lokal ausführen (Entwickler PC)
 
 # 2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
 ##Raspberry Konfigurieren:
