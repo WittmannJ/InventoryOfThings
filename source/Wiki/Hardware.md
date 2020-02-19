@@ -3,4 +3,4 @@
 So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Auflistung aller Hardware Komponenten
 * QR Code Scanner - Details
-* QR Code Drucker - Details
+* QR Code Druck - Alternativen
