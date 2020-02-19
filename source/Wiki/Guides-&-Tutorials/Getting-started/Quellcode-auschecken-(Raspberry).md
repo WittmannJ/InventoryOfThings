@@ -13,4 +13,4 @@ git clone <span style="color:#01FF01">https://<span style="color:red">username</
 <br>
 <br>
 
-![screenshot_1683.png](/.attachments/screenshot_1683-8e1e02a8-ecc1-42f9-a508-1a12b65a3834.png)
+![screenshot_1683.png](/.attachments/screenshot_1683-8e1e02a8-ecc1-42f9-a508-1a12b65a3834.png =600x)
