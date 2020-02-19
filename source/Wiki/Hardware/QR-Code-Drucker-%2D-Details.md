@@ -1,6 +1,6 @@
 #Alternativlösungen für Druck von QR Codes (Task 50)
 
-##Erster Ansatz:
+##Erster Ansatz Task 598:
 
 Drucken von QR Codes mit Hilfe eines speziellen Etikettendruckers
 Betreiben einer Analyse welche Drucker dafür in Frage kommen würden
@@ -26,6 +26,7 @@ Alternative 1 ist nicht sinnvoll
 Alternative 2 wäre vermutlich die beste Lösung, da keine zusätzlichen HW Kosten für den Drucker anfallen 
 
 ---
+##Task 599: 
 Als Lösung wurde vorerst beschlossen, die QR Codes manuell zu erstellen, in Word o.Ä. einzufügen und von dort aus zu drucken. Funktionierende Alternativlösungen können in einem späteren Verlauf definiert werden.
 
 ---
