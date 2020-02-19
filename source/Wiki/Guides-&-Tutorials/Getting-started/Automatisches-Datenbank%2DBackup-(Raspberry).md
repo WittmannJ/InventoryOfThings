@@ -1,4 +1,4 @@
-# **Realisierung von automatisierten Backups vom Raspberry Pi**
+# **5 Automatisches Datenbank-Backup (Raspberry)**
 
 Notwendigkeit: Backup des/der Datenbankfiles das Informationen Inventarsystem enthält.
 ## <span style="text-decoration: underline;">Bash Skript (zum Starten des Python Skripts verwendet): </span>
