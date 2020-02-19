@@ -11,6 +11,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 4. Konfiguration des Autostarts der Web-Applikation (Raspberry)
 5. Automatisches Datenbank-Backup (Raspberry)
 6. Applikation lokal ausführen (Entwickler PC)
+7. Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
 
 # 2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
 ##Raspberry Konfigurieren:
