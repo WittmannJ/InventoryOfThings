@@ -1,4 +1,4 @@
-Im Bereich **Containers** kann über den Button **Delete** der ausgewählte Container unter bestimmten Voraussetzungen gelöscht werden.
+Im Bereich **Containers** kann über den Button **Delete** der ausgewählte Container unter bestimmten Voraussetzungen gelöscht werden (nur als Admin möglich).
 ![image.png](/.attachments/image-ce0b5b63-7822-4f75-9076-de9996bf43b3.png)
 
 Nachdem der Button **Delete** angeklickt wurde, erscheint folgendes Fenster:
