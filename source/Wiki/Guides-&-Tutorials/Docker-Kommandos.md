@@ -11,6 +11,7 @@
 | docker container prune | löscht alle gestoppten Container -> sollte man regelmäßig machen |
 | docker image prune | Remove unused images |
 | dokcer image prune -a | Remove all unused images, not just dangling ones **Anmerkung:** Besonders dieser Befehl sollte man an einem Entwicklungs-PC des Öfteren durchführen... es sammeln sich so schnell viele und vor allem große Images|
+|docker system prune -a| Löscht ALLE Images und Container auf dem jeweiligen Gerät kann z.B. verwendet werden damit die aktuellsten Images gezogen werden falls eine eindeutige Identifizierung der Image-Version über den Namen nicht möglich ist|
 | sudo docker run --name inventoryofthingscontainer -d -p 8080:80 --restart unless-stopped inventoryofthings:latest | runs an image inside a container and automatically restarts the container at os runtime e.g. after a restart|
 | docker start <container_name> | started einen gestoppten aber bereits mit einem Image versehenen Container. Macht sinn, sobald mal ein container z.B. mit `sudo docker run ...` erstellt wurde ==> damit wird verhindert, dass immer wieder ein neuer container erstellt wird  |
 | docker stop <container_name> | stoppt einen laufenden container. Kann verwendet werden wenn z.B. ein Container mit dem `--restart unless-stopped`flag gestartet wurde |
