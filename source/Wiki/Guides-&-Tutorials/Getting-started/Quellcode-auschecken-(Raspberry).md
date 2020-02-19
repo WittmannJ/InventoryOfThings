@@ -4,5 +4,5 @@
 
 Wichtig: username muss durch eigene credentials ersetzt werden!
 ```
-git clone https://username@dev-azure.com/master-if/Studienprojekt%20Master%20WIF/_git/Studienprojekt%20Master%20WIF
+git clone https://master-if@dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_git/Studienprojekt%20Master%20WIF
 ```
