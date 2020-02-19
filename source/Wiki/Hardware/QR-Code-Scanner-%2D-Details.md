@@ -12,5 +12,5 @@ Für die Nutzung der Inventarisierungsanwendung wird aktuell folgender Scanner v
 * **Akku**: 2.500 mAh
 * **Funk-Standard**: Bluetooth Low Energy (BLE)
 * **Basis Station vorhanden**: ja
-* **QR-Code Größe**: unbekannt (Empfohlen wird 2cm)
+* **QR-Code Größe**: xcm x xcm (minimale Größe - Erkenntnis aus manuellen Tests)
 
