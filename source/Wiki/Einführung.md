@@ -1,16 +1,16 @@
-# Wiki Studienprojekt "Digital Inventory"
-## Master Informatik
+# Wiki Studienprojekt Master Informatik - "Digital Inventory"
 
-* Team
-	* Fabian Ammer
-	* Andreas Ott
-	* Simon Spornraft
-	* Waldemar Stell
-	* Jakob Wittmann
+#
+**Team:**
+* Fabian Ammer
+* Andreas Ott
+* Simon Spornraft
+* Waldemar Stell
+* Jakob Wittmann
 
-* Product Owner
-	* Prof. Dr. Abdelmajid Khelil
-	* Tobias Piller
+**Product Owner:**
+* Prof. Dr. Abdelmajid Khelil
+* Tobias Piller
 
 ##Projektbeschreibung
 
