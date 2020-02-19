@@ -15,7 +15,7 @@ sudo raspi-config
 
 Eingaben: 
 
-![1.png](/.attachments/1-6c4feebc-4213-4bfd-a5e0-2f3af0f9c75f.png)<br>![2_LocalisationOptions.png](/.attachments/2_LocalisationOptions-dc9eb456-fb6e-41bb-8f9d-4397923d037c.png =600x)<br>![3_ChangeKeyboardLayout.png](/.attachments/3_ChangeKeyboardLayout-80ccca5d-4fdf-4162-883d-f514e6d84225.png =600x)<br>![4_GenericLogitechKeyboard.png](/.attachments/4_GenericLogitechKeyboard-94764c30-1ce8-45b8-b94f-65e6289c82be.png =600x)<br>![5_DeutschDeutschT3.png](/.attachments/5_DeutschDeutschT3-c643b79e-b89b-4e1c-babc-f4777fc105fb.png =600x)<br>![6_AltGR.png](/.attachments/6_AltGR-21defa78-a153-4220-94fb-b2eee1fe0588.png =600x)<br>![7_Compose.png](/.attachments/7_Compose-f1240a18-de15-4275-a3eb-d1c0e920851b.png =600x)<br>![8_CtrlAltBackspace.png](/.attachments/8_CtrlAltBackspace-4e254daf-d122-4463-a92d-342830ebd381.png =600x)
+![1.png](/.attachments/1-e4b54f6f-b24d-4b1a-870b-fa55c29feca2.png)<br>![2_LocalisationOptions.png](/.attachments/2_LocalisationOptions-5eee1902-2c99-49a4-809d-fc989ba5207d.png)<br>![3_ChangeKeyboardLayout.png](/.attachments/3_ChangeKeyboardLayout-d1c8a88c-bfe2-4ce4-accd-9fee778b2f91.png)<br>![4_GenericLogitechKeyboard.png](/.attachments/4_GenericLogitechKeyboard-290b8a8c-0ffb-425c-a0f1-1bc4c579ba90.png)<br>![5_DeutschDeutschT3.png](/.attachments/5_DeutschDeutschT3-6de30622-8ffc-4ee9-bce8-dbd6b9323e5a.png)<br>![6_AltGR.png](/.attachments/6_AltGR-64a7fdc7-ee93-4839-b444-a29bf867e43a.png)<br>![7_Compose.png](/.attachments/7_Compose-951bb145-670d-4628-910d-7a1736cb28bc.png)<br>![8_CtrlAltBackspace.png](/.attachments/8_CtrlAltBackspace-f2eda2ba-08b8-41e4-ac90-2276d76d0c23.png)
 
 
 
