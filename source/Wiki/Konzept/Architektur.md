@@ -15,4 +15,4 @@ Auf dem Raspberry Pi läuft die Webapplikation welche CRUD-Operationen auf die D
 
 ### Erklärung
 
-*Comming soon...*
+Diese Grafik zeigt den oben beschriebenen Aufbau nochmal detaillierter im Hinblick auf Schnittstellen bzw. inwiefern die jeweiligen Komponenten zusammenhängen und wo sich diese befinden z.B. innerhalb oder außerhalb des Raspberry bzw. Docker.
