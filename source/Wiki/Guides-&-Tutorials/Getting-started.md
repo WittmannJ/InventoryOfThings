@@ -8,7 +8,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 1. Credentials auf DevOps für Git Nutzung erstellen
 2. Konfiguration Tastaturlayout
 3. Auf Docker Wiki Seite verlinken 
-4. Autostart lokal einrichten
+4. Konfiguration des Autostarts der Web-Applikation
 5. Automatisches Datenbackup verlinken
 
 # 2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
