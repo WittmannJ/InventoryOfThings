@@ -1,6 +1,9 @@
 # 4 Konfiguration des Autostarts der Webapplikation (Raspberry)
 
 ##Editieren des autostart-files auf dem Raspberry:
+```
+nano ~/.config/lxsession/LXDE-pi/autostart
+```
 ![1_autostart.png](/.attachments/1_autostart-10a9f7b9-3903-4d8a-abf3-70c9fa1618e1.png =700x)<br>
 
 Zusätzlichen Code am Ende einfügen (letzte Zeile): 
@@ -11,7 +14,7 @@ Zusätzlichen Code am Ende einfügen (letzte Zeile):
 
 Nun in das Projektverzeichnis navigieren und das frontend_start.sh Skript editieren (nano editor):<br>
 
-```bash
+```
 nano /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/frontend_start.sh
 ```
 
