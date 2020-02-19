@@ -14,7 +14,7 @@
 
 ##Beschreibung des Projekts
 
-Aufgrund der Unübersichtlichkeit der vorhandenen Geräte im IoT Labor entstand die Idee, das IoT Labor zu digitalisieren und eine Ausleihfunktion für die vorhandenen Geräte, ähnlich wie in Bibliotheken, zu ermöglichen. Nach einer initalen Inventarisierung aller Geräte im IoT Labor ermöglicht das Studienprojekt "Digital Inventory" eine Vielzahl von Möglichkeiten. 
+Aufgrund der unübersichtlichen Situation der vorhandenen Geräte im IoT Labor entstand die Idee, das IoT Labor zu digitalisieren und eine Ausleihfunktion für die vorhandenen Geräte, ähnlich wie in Bibliotheken, zu ermöglichen. Nach einer initalen Inventarisierung aller Geräte im IoT Labor ermöglicht das Studienprojekt "Digital Inventory" eine Vielzahl von Möglichkeiten. 
 
 So ermöglicht das Projekt folgende Funktionen:
 - Eine Übersicht über alle Geräte (z.B. Wo sich diese befinden oder die Anzahl dieser) im IoT Labor
