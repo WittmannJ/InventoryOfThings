@@ -14,11 +14,22 @@
 
 ##Projektbeschreibung
 
-Aufgrund der unübersichtlichen Situation der vorhandenen Geräte im IoT Labor entstand die Idee, das Labor zu digitalisieren und eine Ausleihfunktionalität für die vorhandenen Geräte, ähnlich wie in Bibliotheken, zu implementieren. Dadurch soll gewährleistet werden, dass die Verantwortlichen des IoT Labors stets im Bilde sind, welche Geräte funktionsfähig und defekt sind, wo sich diese befinden und welches Gerät von einem Studenten verwendet wird, oder für ein Projekt ausgeliehen und nicht zum Verleih bereit steht und somit eine Nachbestellung fehlender Exemplare erfordert.
+Aufgrund der unübersichtlichen Situation der vorhandenen Geräte im IoT Labor entstand die Idee, das Labor zu digitalisieren und eine Ausleihfunktionalität für die vorhandenen Geräte, ähnlich wie in Bibliotheken, zu implementieren. Dadurch soll gewährleistet werden, dass die Verantwortlichen des IoT Labors stets über folgende Aspekte im Bilde sind:
 
-Nach einer initialen Inventarisierung aller Geräte des IoT Labors im "Digital Inventory" ermöglicht das Studienprojek eine Vielzahl von Funktionen, welche der genannten unübersichtlichen Situation entgegenwirken: 
+* Zusammensetzung des Inventars
+* Ort der Einlagerung (Schrank – Regal) der Geräte 
+* Funktionsfähigkeit der Geräte
+* Status der Geräte („entliehen“ oder „zur Ausleihe verfügbar“)
+* Vergangene Transaktionen
 
-- Eine Übersicht über alle Geräte (z.B. In welchem Schrank sich diese befinden oder die Anzahl dieser) im IoT Labor
-- Eine Übersicht welche Geräte funktionsfähig oder defekt sind
-- Welcher Student (über die RFID Nummer im Studentenausweis) welches Gerät ausgeliehen hat
-- Die Anzahl der verfügbaren und ausgeliehenen Geräte
+So entstand im Rahmen des Projekts "Digital Inventory" ein Inventarisierungssystem, das folgende Funktionalitäten mit sich bringt: 
+
+**Nutzerfunktionen**:
+* Ausleihen von Geräten
+* Zurückgeben von Geräten
+* Anzeigen von nutzerspezifischen Transaktionen
+
+**Adminfunktionen**:
+* Anlegen, Bearbeiten und Löschen von Items
+* Anlegen, Bearbeiten und Löschen von „Containern“, die wiederum Items enthalten
+* Einsehen aller bisherigen Transaktionen aller Nutzer
