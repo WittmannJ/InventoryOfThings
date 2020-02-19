@@ -6,7 +6,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 -->
 #Bestandteile von Getting Started:
 1. Credentials auf DevOps für Git Nutzung erstellen (auf beste Möglichkeit eingehen)
-2. Raspberry Tastaturlayout einstellen für Scanner Nutzung (Raspberry)
+2. Konfiguration Tastaturlayout (für Scanner Nutzung am Raspberry)
 3. Auf Docker Wiki Seite verlinken (Raspberry)
 4. Autostart lokal einrichten (Raspberry)
 5. Automatisches Datenbackup verlinken (Raspberry)
