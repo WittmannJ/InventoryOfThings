@@ -4,22 +4,9 @@
 
 ### Erklärung
 
+Auf dem Raspberry Pi läuft die Webapplikation welche CRUD-Operationen auf die Datenbank durchführt. An den Raspberry Pi ist sowohl ein QR-Code Scanner als auch ein RFID-Reader angeschlossen. Mit dem QR-Code Scanner können die Guid der Produkte bzw. Container ausgelesen und an den Raspberry geschickt werden, welcher diesen Input für einige Operationen benötigt. Der RFID-Reader wird verwendet um die ID des jeweils verbauten RFID-Chips in einem Studentenausweis auszulesen und ebenfalls an den Raspberry zu schicken. Durch diese gesendete ID werden Rückgabe- und Entleihprozesse ermöglicht.
 
-**Physischer Aufbau**
 
-Das Ziel ist eine sog. "Inventar Mgmt Station" im IoT-Lab zu implementieren d.h. ein zentraler Platz an welchem neuer Bestand eingetragen und ausgeliehen werden kann.
-Diese Station besteht aus folgenden Komponenten:
-* Raspberry Pi (hier läuft das Programm)
-* tragbarer QR-Code Scanner
-* Bildschirm
-* Tastatur
-* Maus
-* QR-Code Drucker
-
-Zählt nicht direkt zu den Komponenten, ist jedoch trotzdem ein wichtiger Bestandteil:
-* sechs Aufbewahrungsschränke für die "Items"
-* sinnvolle Unterteilung dieser Schränke mittels Beschriftungen z.B. für die verschiedenen Etagen eines Schranks
-* ggf. normierte Boxen zur Aufbewahrung der "Items" innerhalb der Schränke z.B. Große, mittlere und kleine Boxen
 
 
 ## Systemarchitektur (Detailliert)
