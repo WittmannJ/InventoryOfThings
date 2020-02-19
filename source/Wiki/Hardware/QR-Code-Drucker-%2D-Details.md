@@ -27,3 +27,22 @@ Alternative 2 wäre vermutlich die beste Lösung, da keine zusätzlichen HW Kost
 
 ---
 Als Lösung wurde vorerst beschlossen, die QR Codes manuell zu erstellen, in Word o.Ä. einzufügen und von dort aus zu drucken. Funktionierende Alternativlösungen können in einem späteren Verlauf definiert werden.
+
+---
+_Allgemein:_ 
+
+Gewöhnliche Etikettendrucker mit einer passenden Auflösung für gute Qualität (min. 200 dpi)
+Eignung für kleine Etikettenbreiten (1 - 2 cm)
+
+Modelle:
+https://www.amazon.de/Brother-P-touch-Etikettendrucker-schwarz-silber/dp/B001FQL2HI/ref=sr_1_4?hvadid=184623540906&hvdev=c&hvlocphy=9042479&hvnetw=g&hvpos=1o2&hvqmt=e&hvrand=9358614327189755304&hvtargid=kwd-48241281675&keywords=qr+code+drucker&qid=1557090267&s=gateway&sr=8-4
+o   https://www.brother.de/alte-geraete/beschriftungsgeraete/ql-570
+
+https://www.amazon.de/Brother-P-Touch-QL-500-BW-Etikettendrucker/dp/B002V4I8TI/ref=sr_1_5?hvadid=184623540906&hvdev=c&hvlocphy=9042479&hvnetw=g&hvpos=1o2&hvqmt=e&hvrand=9358614327189755304&hvtargid=kwd-48241281675&keywords=qr+code+drucker&qid=1557090818&s=gateway&sr=8-5
+o   https://www.brother.de/alte-geraete/beschriftungsgeraete/ql-500
+
+https://www.amazon.de/Brother-QL700-Original-Etikettendrucker/dp/B0083WHWGM/ref=sr_1_6?hvadid=184623540906&hvdev=c&hvlocphy=9042479&hvnetw=g&hvpos=1o2&hvqmt=e&hvrand=9358614327189755304&hvtargid=kwd-48241281675&keywords=qr+code+drucker&qid=1557091600&s=gateway&sr=8-6
+o   https://www.brother.de/beschriftungsgeraete/ql-700
+
+https://www.amazon.de/Brother-QL-820NWB-Netzwerk-Etikettendrucker-Rot-Schwarz-Druckfunktion-Schnittstellen/dp/B01MSA1JE6/ref=pd_sbs_229_6/262-8150807-1165927?_encoding=UTF8&pd_rd_i=B01MSA1JE6&pd_rd_r=82a0bd0e-6f80-11e9-bd12- 
+o   https://www.brother.de/beschriftungsgeraete/ql-820nwb
