@@ -24,9 +24,7 @@ Zählt nicht direkt zu den Komponenten, ist jedoch trotzdem ein wichtiger Bestan
 
 ## Systemarchitektur (Detailliert)
 
-### Bild
-
-![image.png](/.attachments/image-609a43f1-195f-4228-8328-65ad220fa90f.png)
+![image.png](/.attachments/image-6b60e6ee-1531-4500-a8b6-5daac9db674e.png)
 
 ### Erklärung
 
