@@ -4,7 +4,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Emulation des RFID-Readers mit VSPE und termission
 * Applikation lokal ausführen
 -->
-#Bestandteile von Getting Started:
+#Bestandteile:
 1. Quellcode auschecken (Raspberry)
 2. Konfiguration Tastaturlayout
 3. Docker Container deployen (Raspberry)
