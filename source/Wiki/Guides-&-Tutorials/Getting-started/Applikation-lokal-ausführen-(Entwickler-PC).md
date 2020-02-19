@@ -1,5 +1,5 @@
 # 7 Applikation lokal ausführen (Entwickler PC)
-# Lokale Entwicklung (klassisch)
+
 Dieses Dokument soll dem Entwickler dabei helfen:  
 1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Voraussetzungen)*
 2. den Quellcode herunterzuladen
