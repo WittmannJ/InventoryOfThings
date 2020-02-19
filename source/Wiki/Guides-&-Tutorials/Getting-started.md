@@ -1,6 +1,6 @@
 #Bestandteile:
 
-Folgende Schritte sollten für die initiale Konfiguration des Inventar-Systems getätigt werden.
+## Folgende Schritte sollten für die initiale Konfiguration des Inventar-Systems getätigt werden.
 # [1 Quellcode auschecken (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/125/Quellcode-auschecken-(Raspberry))
 
 # [2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/126/Konfiguration-Tastaturlayout-(Raspberry)):
