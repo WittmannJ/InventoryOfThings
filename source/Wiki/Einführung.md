@@ -12,7 +12,7 @@
 	* Prof. Dr. Abdelmajid Khelil
 	* Tobias Piller
 
-##Beschreibung des Projekts
+##Projektbeschreibung
 
 Aufgrund der unübersichtlichen Situation der vorhandenen Geräte im IoT Labor entstand die Idee, das IoT Labor zu digitalisieren und eine Ausleihfunktion für die vorhandenen Geräte, ähnlich wie in Bibliotheken, zu ermöglichen. Nach einer initalen Inventarisierung aller Geräte im IoT Labor ermöglicht das Studienprojekt "Digital Inventory" eine Vielzahl von Möglichkeiten. 
 
