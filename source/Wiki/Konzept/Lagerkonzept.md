@@ -2,5 +2,5 @@
 
 So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Lagerhaltungsmanagement
-* Generieren von QR Codes
+* Generieren und Anbringen von QR Codes
 * Visionäres Raumkonzept
