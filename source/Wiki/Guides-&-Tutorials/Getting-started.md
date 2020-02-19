@@ -10,8 +10,9 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 3. Docker Container deployen (Raspberry)
 4. Konfiguration des Autostarts der Web-Applikation (Raspberry)
 5. Automatisches Datenbank-Backup (Raspberry)
-6. Applikation lokal ausführen (Entwickler PC)
-7. Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
+6. Konfiguration RFID-Reader (Arduino)
+7. Applikation lokal ausführen (Entwickler PC)
+8. Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
 
 # [1 Quellcode auschecken (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/125/Quellcode-auschecken-(Raspberry))
 
@@ -38,4 +39,7 @@ nano /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/frontend_star
 -> Anschließend wird der Chromium Browser im Full-Screen gestartet (kiosk mode) und die lokale Adresse geöffnet
 </p>
 
-# 5 Automatisches Datenbackup
+# 5 Automatisches Datenbackup (Raspberry)
+# 6 Konfiguration RFID-Reader (Arduino)
+# 7 Applikation lokal ausführen (Entwickler PC)
+# 8 Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
