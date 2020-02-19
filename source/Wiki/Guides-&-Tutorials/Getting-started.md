@@ -4,6 +4,13 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Emulation des RFID-Readers mit VSPE und termission
 * Applikation lokal ausführen
 -->
+#Bestandteile von Getting Started:
+* Credentials auf DevOps für Git Nutzung erstellen (auf beste Möglichkeit eingehen)
+* Raspberry Tastaturlayout einstellen für Scanner Nutzung
+* Auf Docker Wiki Seite verlinken
+* Autostart lokal einrichten
+* Automatisches Datenbackup verlinken
+
 #Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
 ##Raspberry Konfigurieren:
 <code>
