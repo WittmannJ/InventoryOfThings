@@ -5,7 +5,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Applikation lokal ausführen
 -->
 #Bestandteile von Getting Started:
-1. Credentials auf DevOps für Git Nutzung erstellen
+1. Quellcode auschecken (Raspberry)
 2. Konfiguration Tastaturlayout
 3. Docker Container deployen (Raspberry)
 4. Konfiguration des Autostarts der Web-Applikation
