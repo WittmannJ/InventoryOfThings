@@ -25,11 +25,11 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 ## Quellcode herunterladen
 1. Gehe auf Azure DevOps Repos -> Files [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF)]
 
-![image.png](/.attachments/image-75b7a02a-38de-48a1-a18d-63e830a04de4.png =200x)
+![image.png](/.attachments/image-75b7a02a-38de-48a1-a18d-63e830a04de4.png =300x)
 
 2. Klicke rechts oben auf den Button "Clone"
 
-![image.png](/.attachments/image-0c1b6871-a995-4fa7-9377-78c9d7dc3770.png =200x)
+![image.png](/.attachments/image-0c1b6871-a995-4fa7-9377-78c9d7dc3770.png =300x)
 
 3. Im sich öffnenden Pop-up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
 4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
