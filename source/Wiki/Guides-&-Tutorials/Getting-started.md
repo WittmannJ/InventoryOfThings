@@ -5,11 +5,11 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Applikation lokal ausführen
 -->
 #Bestandteile von Getting Started:
-1. Credentials auf DevOps für Git Nutzung erstellen (auf beste Möglichkeit eingehen)
-2. Konfiguration Tastaturlayout (Raspberry)
-3. Auf Docker Wiki Seite verlinken (Raspberry)
-4. Autostart lokal einrichten (Raspberry)
-5. Automatisches Datenbackup verlinken (Raspberry)
+1. Credentials auf DevOps für Git Nutzung erstellen
+2. Konfiguration Tastaturlayout
+3. Auf Docker Wiki Seite verlinken 
+4. Autostart lokal einrichten
+5. Automatisches Datenbackup verlinken
 
 # 1 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
 ##Raspberry Konfigurieren:
