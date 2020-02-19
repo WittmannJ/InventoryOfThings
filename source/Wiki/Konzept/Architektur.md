@@ -1,6 +1,6 @@
 # Systemarchitektur (Grob)
 
-![grafik.png](/.attachments/grafik-adf170e5-c392-4029-aca8-4b785905effc.png =800x)
+![grafik.png](/.attachments/grafik-adf170e5-c392-4029-aca8-4b785905effc.png =1000x)
 
 ### Erklärung
 
