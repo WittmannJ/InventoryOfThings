@@ -22,4 +22,5 @@ Navigieren zum Projektverzeichnis und öffnen des frontend_start.sh Skripts:<br>
 <code>
 nano /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/frontend_start.sh</code><br>
 <br>![frontend_start_inhalt.png](/.attachments/frontend_start_inhalt-aa84ce62-7db4-4f87-bf82-1d680d8b0a59.png =600x)
--> Hierüber wird der Chromium Browser im Full-Screen gestartet (kiosk mode) und die lokale Adresse geöffnet
+-> nach Neustart des Raspberry vergehen 20 Sekunden Sleeptimer
+-> Anschließend wird der Chromium Browser im Full-Screen gestartet (kiosk mode) und die lokale Adresse geöffnet
