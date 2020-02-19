@@ -1,4 +1,4 @@
-Im Bereich **Containers** kann über den Button **Edit** ein Container editiert werden.
+Im Bereich **Containers** kann über den Button **Edit** ein Container editiert werden (nur als Admin möglich).
 ![image.png](/.attachments/image-ae27f2db-3c60-4f10-8785-580c80dcfe2c.png)
 
 Nachdem der Button **Edit** angeklickt wurde, erscheint folgendes Fenster:
