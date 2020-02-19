@@ -1,4 +1,4 @@
-Für den Umgang mit dem verwendeten TEEMI Scanner ist das zugehörige Nutzerhandbuch grundsätzlich in den Schränken des IoT Labors in der zugehörigen Verpackung hinterlegt. Dort sind verschiedene Anweisungen zur Konfiguration des Scanners im Falle eines Resets hinterlegt.
+Für den Umgang mit dem verwendeten TEEMI Scanner ist das zugehörige Nutzerhandbuch grundsätzlich in den Schränken des IoT Labors in der zugehörigen Verpackung hinterlegt. Dort sind verschiedene Anweisungen zur Konfiguration des Scanners im Falle eines Resets enthalten.
 
 Falls der Scanner jedoch aus unerfindlichen Gründen die QR Codes nicht richtig erfassen kann, soll bei der Einstellung des Scanners wie folgt forgegangen werden:
 * Scanner via Cradle mit dem Raspberry Pitop verbinden
