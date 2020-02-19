@@ -39,7 +39,7 @@ nano /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/frontend_star
 -> Anschließend wird der Chromium Browser im Full-Screen gestartet (kiosk mode) und die lokale Adresse geöffnet
 </p>
 
-# 5 Automatisches Datenbackup (Raspberry)
-# 6 Konfiguration RFID-Reader (Arduino)
-# 7 Applikation lokal ausführen (Entwickler PC)
-# 8 Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
+# [5 Automatisches Datenbackup (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Automatisches-Datenbank-Backup-(Raspberry))
+# [6 Konfiguration RFID-Reader (Arduino)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory?wikiVersion=GBdevelopment&pagePath=%2FGuides%20%26%20Tutorials%2FGetting%20started%2FKonfiguration%20RFID%252DReader%20(Arduino)&pageId=122&_a=edit)
+# [7 Applikation lokal ausführen (Entwickler PC)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/55/Applikation-lokal-ausf%C3%BChren-(Entwickler-PC))
+# [8 Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/117/Emulation-des-RFID-Readers-mit-VSPE-und-termission-(Entwickler-PC))
