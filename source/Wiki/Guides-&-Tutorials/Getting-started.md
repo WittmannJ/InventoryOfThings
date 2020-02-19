@@ -5,14 +5,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Applikation lokal ausführen
 -->
 #Bestandteile:
-1. Quellcode auschecken (Raspberry)
-2. Konfiguration Tastaturlayout
-3. Docker Container deployen (Raspberry)
-4. Konfiguration des Autostarts der Web-Applikation (Raspberry)
-5. Automatisches Datenbank-Backup (Raspberry)
-6. Konfiguration RFID-Reader (Arduino)
-7. Applikation lokal ausführen (Entwickler PC)
-8. Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)
+
 
 # [1 Quellcode auschecken (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/125/Quellcode-auschecken-(Raspberry))
 
