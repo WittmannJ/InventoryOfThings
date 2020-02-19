@@ -25,6 +25,7 @@ Aufgrund der unübersichtlichen Situation der vorhandenen Geräte im IoT Labor e
 So entstand im Rahmen des Projekts "Digital Inventory" ein Inventarisierungssystem, das folgende Funktionalitäten mit sich bringt: 
 
 **Nutzerfunktionen**:
+* Einloggen durch Auflegen des Studierendenausweises auf einen RFID Scanner
 * Ausleihen von Geräten
 * Zurückgeben von Geräten
 * Anzeigen von nutzerspezifischen Transaktionen
