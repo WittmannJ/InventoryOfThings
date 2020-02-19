@@ -11,7 +11,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 4. Autostart lokal einrichten
 5. Automatisches Datenbackup verlinken
 
-# 1 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
+# 2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig):
 ##Raspberry Konfigurieren:
 <code>
 sudo raspi-config
