@@ -36,6 +36,7 @@ Gewöhnliche Etikettendrucker mit einer passenden Auflösung für gute Qualität
 Eignung für kleine Etikettenbreiten (1 - 2 cm)
 
 ##Modelle:
+Folgende Modelle wurden analysiert:
 
 https://www.amazon.de/Brother-P-touch-Etikettendrucker-schwarz-silber/dp/B001FQL2HI/ref=sr_1_4?hvadid=184623540906&hvdev=c&hvlocphy=9042479&hvnetw=g&hvpos=1o2&hvqmt=e&hvrand=9358614327189755304&hvtargid=kwd-48241281675&keywords=qr+code+drucker&qid=1557090267&s=gateway&sr=8-4
 o   https://www.brother.de/alte-geraete/beschriftungsgeraete/ql-570
