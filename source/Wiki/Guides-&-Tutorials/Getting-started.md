@@ -16,4 +16,10 @@ sudo raspi-config
 
 #Konfiguration des Autostarts der Web-Applikation
 
-![1_autostart.png](/.attachments/1_autostart-c051ccf9-146f-4638-b984-d042e467e4ba.png =600x)<br>![2_autostart_shell_script.png](/.attachments/2_autostart_shell_script-904b2208-8761-4cdc-bf6a-3fa3ed0dee39.png =600x)<br>![frontend_start_inhalt.png](/.attachments/frontend_start_inhalt-aa84ce62-7db4-4f87-bf82-1d680d8b0a59.png =600x)
+![1_autostart.png](/.attachments/1_autostart-c051ccf9-146f-4638-b984-d042e467e4ba.png =600x)<br>![2_autostart_shell_script.png](/.attachments/2_autostart_shell_script-904b2208-8761-4cdc-bf6a-3fa3ed0dee39.png =600x)<br>
+
+Navigieren zum Projektverzeichnis und öffnen des frontend_start.sh Skripts:<br>
+<code>
+nano /home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/frontend_start.sh</code><br>
+<br>![frontend_start_inhalt.png](/.attachments/frontend_start_inhalt-aa84ce62-7db4-4f87-bf82-1d680d8b0a59.png =600x)
+-> Hierüber wird der Chromium Browser im Full-Screen gestartet (kiosk mode) und die lokale Adresse geöffnet
