@@ -6,7 +6,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Emulation des RFID-Readers mit VSPE und termission
 * Applikation lokal ausführen
 -->
-<u>Tastaturlayout Konfigurieren (Für richtiges Scanformat notwendig):</u><br>
+#Tastaturlayout Konfigurieren (Für richtiges Scanformat notwendig):<br>
 
 Raspberry Config öffnen: <br>
 <code>
