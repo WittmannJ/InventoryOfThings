@@ -3,7 +3,7 @@ Dieses Dokument soll dem Entwickler dabei helfen:
 1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Voraussetzungen)*
 2. den Quellcode herunterzuladen
 3. den Quellcode lokal auszuführen
-4. RFID-Funktionalität der App mittels Emulator testen
+
 
 
 ## 1. Technische Voraussetzungen
@@ -69,3 +69,5 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 15. Sollte es beim Starten der Applikation per "IIS Express" Probleme geben, dann im Dropdown-Menü des Startknopfs auf "InventoryOfThings" wechseln
 
 ![image.png](/.attachments/image-ad0d4f4c-8208-403e-a2e0-e30260ed5675.png =500x)
+
+16. Fertig! Viel Spaß beim Programmieren!
