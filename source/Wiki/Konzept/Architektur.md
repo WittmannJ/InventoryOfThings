@@ -27,4 +27,5 @@ Zu beachten ist dass die Applikation:
 
 1. über Docker-Volume Mapping die Datenbank in Form einer ".db"-Datei auf dem Dateisystem des Rasperry Pi speichert (/home/pi/InventoryOfThings/database)
 2. über USB-Schnittstelle die Eingabe des Scanners bekommt und mit der Javascript-Library "jquery.scannerdetection.js" [[Link zu Github-Repo](https://github.com/kabachello/jQuery-Scanner-Detection)] und der "Javascript-Interoperability"-Funktionalität des Blazor Frameworks [[Link zur offiziellen Doku](https://docs.microsoft.com/de-de/aspnet/core/blazor/hosting-models?view=aspnetcore-3.1)] diese dynamisch verarbeitet.
+3. 
 
