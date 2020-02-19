@@ -2,10 +2,10 @@
 ## Master Informatik
 
 * Team
-	* Waldemar Stell
+	* Fabian Ammer
 	* Andreas Ott
 	* Simon Spornraft
-	* Fabian Ammer
+	* Waldemar Stell
 	* Jakob Wittmann
 
 * Product Owner
