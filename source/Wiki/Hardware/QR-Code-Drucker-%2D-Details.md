@@ -1,6 +1,6 @@
-**Alternativlösungen für Druck von QR Codes (Task 50)**
+#Alternativlösungen für Druck von QR Codes (Task 50)
 
-_Erster Ansatz:_
+##Erster Ansatz:
 
 Drucken von QR Codes mit Hilfe eines speziellen Etikettendruckers
 Betreiben einer Analyse welche Drucker dafür in Frage kommen würden
@@ -9,18 +9,18 @@ Andere Drucker haben auch feste Größen in diesem Bereich, jedoch war nicht kla
 
 Grundsätzlich würde ein extra Etikettendrucker mit guter Qualität und Features wie z. B. Bluetooth und WLAN Anbindung auch viel Geld kosten (100 bis 200 €), daher wurden während des Sprints Alternativen zur Anschaffung eines extra Druckers analysiert
 
-_Alternative 1:_
+##Alternative 1:
 
 Erstellen von QR Codes und Vergabe des Druckauftrags an dafür spezialisierte Unternehmen
 Problem: Kostentechnisch nicht sinnvoll (Kosten würden bei einer großen Menge an QR Codes schon bis zu 500 € betragen)
 
-_Alternative 2:_
+##Alternative 2:
 
 Drucken der QR Codes mit einem gewöhnlichem Laserdrucker auf dafür geeigneten, sich auf einer Größe von DIN A4 befindenden Etiketten
 Für die Erstellung des zu verwendenden Dokuments werden Features von Word verwendet, wodurch mit einer einfachen Vorlage und der Verwendung von Excel die einzelnen QR Codes in ein Word Dokument eingefügt und anschließend gedruckt werden können
 Dieses Vorgehen muss jedoch noch getestet werden
 
-_Fazit:_
+##Fazit:
 
 Alternative 1 ist nicht sinnvoll
 Alternative 2 wäre vermutlich die beste Lösung, da keine zusätzlichen HW Kosten für den Drucker anfallen 
@@ -29,12 +29,13 @@ Alternative 2 wäre vermutlich die beste Lösung, da keine zusätzlichen HW Kost
 Als Lösung wurde vorerst beschlossen, die QR Codes manuell zu erstellen, in Word o.Ä. einzufügen und von dort aus zu drucken. Funktionierende Alternativlösungen können in einem späteren Verlauf definiert werden.
 
 ---
-_Allgemein:_ 
+##Allgemein: 
 
 Gewöhnliche Etikettendrucker mit einer passenden Auflösung für gute Qualität (min. 200 dpi)
 Eignung für kleine Etikettenbreiten (1 - 2 cm)
 
-Modelle:
+##Modelle:
+
 https://www.amazon.de/Brother-P-touch-Etikettendrucker-schwarz-silber/dp/B001FQL2HI/ref=sr_1_4?hvadid=184623540906&hvdev=c&hvlocphy=9042479&hvnetw=g&hvpos=1o2&hvqmt=e&hvrand=9358614327189755304&hvtargid=kwd-48241281675&keywords=qr+code+drucker&qid=1557090267&s=gateway&sr=8-4
 o   https://www.brother.de/alte-geraete/beschriftungsgeraete/ql-570
 
