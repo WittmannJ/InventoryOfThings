@@ -9,7 +9,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 * Edit: Product
 * Detail: Product
 * Create: Product
-* Delete Container
+* Delete: Container
 * Edit: Container
 * Detail: Container
 * Create: Container
