@@ -32,6 +32,9 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 ![image.png](/.attachments/image-0c1b6871-a995-4fa7-9377-78c9d7dc3770.png =300x)
 
 3. Im sich öffnenden Pop-up beim Dropdown "IDE" den Eintrag "Visual Studio" auswählen
+
+![image.png](/.attachments/image-26a36686-3f36-4b72-a078-1ace9be936f9.png =300x)
+
 4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
   
 ![image.png](/.attachments/image-0f5a8f68-31b4-4129-a038-2242875f460f.png =500x)
