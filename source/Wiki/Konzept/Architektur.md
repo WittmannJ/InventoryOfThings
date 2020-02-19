@@ -26,7 +26,7 @@ Zählt nicht direkt zu den Komponenten, ist jedoch trotzdem ein wichtiger Bestan
 
 ### Bild
 
-![Systemarchitecture(detail)](../../Images/systemarchitecture_detail.png =1000x)
+![image.png](/.attachments/image-609a43f1-195f-4228-8328-65ad220fa90f.png)
 
 ### Erklärung
 
