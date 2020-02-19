@@ -4,7 +4,7 @@ Falls der Scanner jedoch aus unerfindlichen Gründen die QR Codes nicht richtig 
 * Scanner via Cradle mit dem Raspberry Pitop verbinden
 * Folgenden QR-Code einscannen:
 
-![grafik.png](/.attachments/grafik-503108f7-57a2-4486-b693-e230d9a6f4fb.png)
+![grafik.png](/.attachments/grafik-503108f7-57a2-4486-b693-e230d9a6f4fb.png =600x)
 
 Falls es weiterhin zu irgendwelchen Problemen kommt, steht der TEEMI Support mit einer Reaktionszeit innerhalb von 24 Stunden zur Verfügung:
 * support@teemistore.com
