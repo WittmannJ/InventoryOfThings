@@ -3,8 +3,10 @@
 ##Editieren des autostart-files auf dem Raspberry:
 ![1_autostart.png](/.attachments/1_autostart-10a9f7b9-3903-4d8a-abf3-70c9fa1618e1.png =700x)<br>
 
-Inhalt: 
-
+Zusätzlichen Code am Ende einfügen (letzte Zeile): 
+```
+@sh /home/pi/InventoryOfThings/InventoryOfThings/source/code/Bash/frontend_start.sh
+```
 ![2_autostart_shell_script.png](/.attachments/2_autostart_shell_script-7a48eaad-391e-4007-b7e4-c9401ccb17e7.png =700x)<br>
 
 Nun in das Projektverzeichnis navigieren und das frontend_start.sh Skript editieren (nano editor):<br>
