@@ -28,7 +28,7 @@ sudo raspi-config
 
 # [3 Docker Container deployen (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/119/Docker-Container-deployen-(Raspberry))
 
-# 4 Konfiguration des Autostarts der Web-Applikation
+# [4 Konfiguration des Autostarts der Web-Applikation](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/128/Konfiguration-des-Autostarts-der-Webapplikation-(Raspberry))
 ![1_autostart.png](/.attachments/1_autostart-c051ccf9-146f-4638-b984-d042e467e4ba.png =700x)<br>![2_autostart_shell_script.png](/.attachments/2_autostart_shell_script-904b2208-8761-4cdc-bf6a-3fa3ed0dee39.png =700x)<br>
 
 Navigieren zum Projektverzeichnis und öffnen des frontend_start.sh Skripts:<br>
