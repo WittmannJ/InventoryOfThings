@@ -8,7 +8,7 @@ So wird auf den entsprechenden Seiten auf Folgendes eingegangen:
 1. Quellcode auschecken (Raspberry)
 2. Konfiguration Tastaturlayout
 3. Docker Container deployen (Raspberry)
-4. Konfiguration des Autostarts der Web-Applikation
+4. Konfiguration des Autostarts der Web-Applikation (Raspberry)
 5. Automatisches Datenbank-Backup (Raspberry)
 6. Applikation lokal ausführen
 
