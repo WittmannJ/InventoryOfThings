@@ -1,4 +1,4 @@
-Im Bereich **Containers** kann über den Button **Neuer Container** ein Container erstellt werden.
+Im Bereich **Containers** kann über den Button **Neuer Container** ein Container erstellt werden (nur als Admin möglich).
 ![image.png](/.attachments/image-9c793203-8301-4ee1-8c61-e9d59e4c0fc0.png)
 
 Nachdem der Button **Neuer Container** angeklickt wurde, erscheint folgendes Fenster:
