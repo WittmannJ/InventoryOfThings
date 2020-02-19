@@ -6,5 +6,5 @@ Falls der Scanner jedoch aus unerfindlichen Gründen die QR Codes nicht richtig 
 
 ![grafik.png](/.attachments/grafik-503108f7-57a2-4486-b693-e230d9a6f4fb.png)
 
-Falls es zu Problemen jeglicher Natur kommt, steht der TEEMI Support mit einer Reaktionszeit innerhalb von 24 Stunden zur Verfügung:
+Falls es weiterhin zu irgendwelchen Problemen kommt, steht der TEEMI Support mit einer Reaktionszeit innerhalb von 24 Stunden zur Verfügung:
 * support@teemistore.com
