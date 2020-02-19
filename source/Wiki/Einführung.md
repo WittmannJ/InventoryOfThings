@@ -19,7 +19,7 @@ Aufgrund der Unübersichtlichkeit der vorhandenen Geräte im IoT Labor entstand 
 So ermöglicht das Projekt folgende Funktionen:
 - Eine Übersicht über alle Geräte (z.B. Wo sich diese befinden oder die Anzahl dieser) im IoT Labor
 - Eine Übersicht welche Geräte funktionsfähig oder defekt sind
-- Welcher Student welchen Geräte ausgeliehen hat
+- Welcher Student welches Geräte ausgeliehen hat
 ----
 - Beschreibung der Ziele
 - Beschreibung des Nutzens
