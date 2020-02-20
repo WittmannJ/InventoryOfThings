@@ -112,6 +112,8 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 7. Fertig! Weitere Punkte gibt es zur Simulation des RFID-Scanners gibt es nicht zu beachten.
 
 
+# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+
 
 
 
