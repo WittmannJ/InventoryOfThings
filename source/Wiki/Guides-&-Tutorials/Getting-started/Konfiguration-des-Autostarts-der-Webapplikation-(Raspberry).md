@@ -28,4 +28,4 @@ chromium-browser --kiosk http://localhost:8080
 
 ![frontend_start_inhalt.png](/.attachments/frontend_start_inhalt-a5e0e2c8-3d59-4e0e-8294-f6a9f0d3c862.png =700x)
 
-# [Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
