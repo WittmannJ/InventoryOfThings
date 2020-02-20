@@ -8,6 +8,7 @@
 - Einrichtung von Continuous Deployment
 - Smartes Tracking der Produkte mithilfe von RFID-Chips
 - Migration des Raspberrys auf einen Computer mit SSD => Erhöhung der Zuverlässigkeit
+- Klärung der Datenschutzaspekte hinsichtlich der Verwendung von Studierendenkarten als Authentifizierungsmittel
 
 
 
@@ -18,3 +19,4 @@
 - Darstellung von Bildern für die jeweiligen Produkte
 - Zuweisung von Container mithilfe von Dropdowns mit kontextabhängigen Vorschlägen optimieren (Intuitive Benutzerführung)
 - Durchs Klicken auf einen Transaktionslog des jeweiligen Benutzer findet eine Weiterleitung zum jeweiligen Produkt statt
+- Implementierung von automatisierten Benachrichtigungen, wenn ein Meldebestand für die jeweiligen Produkte überschritten wurde
