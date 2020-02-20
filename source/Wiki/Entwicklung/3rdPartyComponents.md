@@ -20,12 +20,6 @@ Die wichtigsten OpenSource Libraries im Überblick:
 | System.IO.Ports | Diese Bibliothek wird verwendet um Daten im .Net Core Backend zu empfangen welche mittels serieller Schnittstelle z.B. per Arduino Uno gesendet wurden | [Link](https://docs.microsoft.com/de-de/dotnet/api/system.io.ports.serialport?view=netframework-4.8) |
 
 
-
-
-1. 
-2. [PWA.Essentials](https://github.com/madskristensen/WebEssentials.AspNetCore.ServiceWorker)
-3. [Swagger](https://docs.microsoft.com/de-de/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-2.2&tabs=visual-studio)
-
 ## Hinweise für Entwicklung
 
 |Name | Beschreibung|
