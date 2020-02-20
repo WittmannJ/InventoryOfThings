@@ -15,7 +15,7 @@
 2. MariaDB
 3. SQLite
 
-Die Entscheidung ist im Rahmen des Projekts auf die SQLLite Datenbank gefallen. Diese kann problemlos auf dem Raspberry Pi 3 lokal ausgeführt werden, ist kompatibel mit Entity Framework Core, benötigt wenig Ressourcen und kann kostenlos verwendet werden.
+Die Entscheidung ist im Rahmen des Projekts auf die SQLite Datenbank gefallen. Diese kann problemlos auf dem Raspberry Pi 3 lokal ausgeführt werden, ist kompatibel mit Entity Framework Core, benötigt wenig Ressourcen und kann kostenlos verwendet werden.
 
 ## Zugriff auf die Datenbestände (CRUD)
 Für die Implementierung der notwendigen CRUD-Operationen, sowie für die Verwaltung des Datenbank-Kontexts mit Entity Framework Core wurde das Repository- und Unit-Of-Work-Pattern verwendet.
