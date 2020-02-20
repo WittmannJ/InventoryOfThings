@@ -8,7 +8,7 @@
 
 ## Initiale Auslieferung auf einen Raspberry pi
 
-1. aktuellen Code per git auschecken (entweder development oder master branch)
+1. aktuellen Code per git auschecken (entweder development oder master branch) [[Link zu Guide](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/125/Quellcode-auschecken-(Raspberry))]
 2. zum Order mit dem "Dockerfile" navigieren
 ```
 cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/InventoryOfThings
