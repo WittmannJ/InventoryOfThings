@@ -51,3 +51,5 @@ Cronjob führt alle 15 min das Bash-Skript aus das wiederum, das Python File nut
 Für einen reibungslosen Ablauf der Backup-Funktionalität müssen die Pfadangaben identisch sein, bzw. falls notwendig angepasst werden.<br>
 Optimalerweise: Bash Skript unter `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Bash/`<br>
 Python Script unter  `/home/pi/InventoryOfThings/InventoryOfThings/source/Code/Python/`
+
+# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
