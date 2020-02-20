@@ -9,7 +9,7 @@
 
 # [4 Konfiguration des Autostarts der Web-Applikation (Raspberry)](Getting-started/Konfiguration-des-Autostarts-der-Webapplikation-(Raspberry).md)
 
-# [5 Automatisches Datenbackup (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Automatisches-Datenbank-Backup-(Raspberry))
+# [5 Automatisches Datenbackup (Raspberry)](Getting-started/Automatisches-Datenbank%2DBackup-(Raspberry).md)
 
 # [6 Konfiguration RFID-Reader (Arduino)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory?wikiVersion=GBdevelopment&pagePath=%2FGuides%20%26%20Tutorials%2FGetting%20started%2FKonfiguration%20RFID%252DReader%20(Arduino)&pageId=122&_a=edit)<br>
 
