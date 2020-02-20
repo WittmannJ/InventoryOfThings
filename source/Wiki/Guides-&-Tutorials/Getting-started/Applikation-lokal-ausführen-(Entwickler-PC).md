@@ -71,4 +71,5 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 
 ![image.png](/.attachments/image-ad0d4f4c-8208-403e-a2e0-e30260ed5675.png =500x)
 
-16. Fertig! Viel Spaß beim Programmieren!
+# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+
