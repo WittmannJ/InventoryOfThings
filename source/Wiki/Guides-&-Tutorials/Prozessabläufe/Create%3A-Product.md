@@ -1,4 +1,4 @@
-Im Bereich **Products** kann über den Button **Neues Produkt** ein neues Produkt angelegt werden.
+Im Bereich **Products** kann über den Button **Neues Produkt** ein neues Produkt angelegt werden (nur als Admin möglich).
 
 ![image.png](/.attachments/image-2adea88a-e93b-4cbe-8555-624039474668.png)
 
