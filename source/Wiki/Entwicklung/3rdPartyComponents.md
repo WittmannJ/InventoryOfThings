@@ -18,10 +18,3 @@ Die wichtigsten OpenSource Libraries im Überblick:
 | WebEssentials.AspNetCore.PWA | Erweitert Applikationen um die Eigenschaften einer "Progressive Web App" und kann dadurch z.B. auf dem Raspberry Pi "installiert" bzw. im Vollbild ausgeführt werden => Aktuell werden nur die minimalsten Funktionen genutzt | [Link](https://github.com/madskristensen/WebEssentials.AspNetCore.ServiceWorker) |
 | Entity Framework Core | Fungiert als Schnittstelle zur Datenbank und ermöglicht durch Autogenerierung und -ausführung von SQL Statements die "Code first"-Vorgehensweise d.h. Datebank wird z.B. mittels Angabe von C#-Klassen passend aufgebaut. | [Link](https://docs.microsoft.com/de-de/ef/core/) |
 | System.IO.Ports | Diese Bibliothek wird verwendet um Daten im .Net Core Backend zu empfangen welche mittels serieller Schnittstelle z.B. per Arduino Uno gesendet wurden | [Link](https://docs.microsoft.com/de-de/dotnet/api/system.io.ports.serialport?view=netframework-4.8) |
-
-
-## Hinweise für Entwicklung
-
-|Name | Beschreibung|
-|---|---|
-|jQuery-Scanner-Detection|Wenn man folgenden Befehl in die Konsole der Entwicklertools vom jeweiligen Webbrowser eingibt, dann kann man die Eingabe(input) eines "echten" Scanners simulieren `$(document).scannerDetection('ac7da594-fa8e-4770-9a62-4d08bbeb7304');`|
