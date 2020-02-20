@@ -1,6 +1,14 @@
 '''
 Flashbackup
 
+____________________________
+Dieser Code basiert dem Projekt "flashbackup" von klaxxon
+https://github.com/klaxxon/FlashBackup und ist unter der MIT Lizenz veröffentlicht.
+
+Im Folgenden ist der unter dem Link verfügbare Code restrukturiert und auf den 
+Use-Case angepasst worden.
+____________________________
+
 Simple, database backed backup utility with compression
 
 Usage: python flashbackup.py [fromdir1 fromdir2 ...] todir
