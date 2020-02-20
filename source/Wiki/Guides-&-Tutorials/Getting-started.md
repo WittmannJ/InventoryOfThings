@@ -7,7 +7,7 @@
  
 # [3 Docker Container deployen (Raspberry)](Getting-started/Docker-Container-deployen-(Raspberry).md)
 
-# [4 Konfiguration des Autostarts der Web-Applikation (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/128/Konfiguration-des-Autostarts-der-Webapplikation-(Raspberry))
+# [4 Konfiguration des Autostarts der Web-Applikation (Raspberry)](Getting-started/Konfiguration-des-Autostarts-der-Webapplikation-(Raspberry).md)
 
 # [5 Automatisches Datenbackup (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Automatisches-Datenbank-Backup-(Raspberry))
 
