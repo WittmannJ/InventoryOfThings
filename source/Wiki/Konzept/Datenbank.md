@@ -24,5 +24,5 @@ Eine genauere Erklärung bezüglich der Bestandteile und Funktionsweisen kann fo
 
 
 ## Ausblick
-Zukünftig wäre es wünschenswert auf eine stabilere Datenbank-Lösung (z.B. SQL Server) zurückzugreifen, jedoch setzt dies voraus, dass die Datenbank nicht mehr lokal auf dem Raspberry betrieben werden soll, sondern entweder in einer Cloud oder auf einem IoT Labor eigenen Server.
+Zukünftig wäre es wünschenswert, auf eine stabilere Datenbank-Lösung (z.B. SQL Server) zurückzugreifen. Dies setzt jedoch dies voraus, dass die Datenbank nicht mehr lokal auf dem Raspberry betrieben werden soll, sondern entweder in einer Cloud oder auf einem IoT Labor eigenen Server.
 
