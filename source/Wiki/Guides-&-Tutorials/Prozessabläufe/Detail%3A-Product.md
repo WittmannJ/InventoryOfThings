@@ -6,4 +6,4 @@ Nachdem der Button **Detail** angeklickt wurde, erscheint folgendes Fenster:
 
 Die Detailansicht ist für Normale-, sowie Adminnutzer identisch.
 
-Liegt der Studentenausweis aus, ist es möglich, das Produkt auszuleihen. Dies wird im Wikieintrag **Product ausleihen** behandelt.
+Liegt der Studentenausweis auf, ist es möglich, das Produkt auszuleihen. Dies wird im Wikieintrag **Product ausleihen** behandelt.
