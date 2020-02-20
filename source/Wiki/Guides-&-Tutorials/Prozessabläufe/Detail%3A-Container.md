@@ -1,4 +1,4 @@
-Im Bereich **Containers** kann über den Button **Detail** Details zu dem aktuellen Container ausgewählt werden.
+Im Bereich **Containers** kann über den Button **Detail** Details zu dem aktuellen Container ausgewählt werden (nur als Admin möglich).
 
 ![image.png](/.attachments/image-9d854b90-5bfd-429c-a659-f58cab336725.png)
 
