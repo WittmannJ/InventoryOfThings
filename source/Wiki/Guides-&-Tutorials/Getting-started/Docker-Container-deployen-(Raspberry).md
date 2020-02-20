@@ -10,7 +10,7 @@
 
 1. aktuellen Code per git auschecken (entweder development oder master branch)
 2. zum Order mit dem "Dockerfile" navigieren
-```bash
+```
 cd /home/pi/InventoryOfThings/InventoryOfThings/source/Code/InventoryOfThings
 ```
 3. Neues Image mit folgendem Befehl bauen: _(Hinweis: kann ca. bis zu einer halben Stunde dauern!)_
