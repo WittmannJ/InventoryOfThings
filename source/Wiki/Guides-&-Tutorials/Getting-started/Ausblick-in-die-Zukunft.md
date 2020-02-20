@@ -18,5 +18,5 @@
 ##Funktionale Erweiterungen: 
 - Darstellung von Bildern für die jeweiligen Produkte
 - Zuweisung von Container mithilfe von Dropdowns mit kontextabhängigen Vorschlägen optimieren (Intuitive Benutzerführung)
-- Durchs Klicken auf einen Transaktionslog des jeweiligen Benutzer findet eine Weiterleitung zum jeweiligen Produkt statt
+- Durchs Klicken auf einen Transaktionslog des jeweiligen Benutzers findet eine Weiterleitung zum jeweiligen Produkt statt
 - Implementierung von automatisierten Benachrichtigungen, wenn ein Meldebestand für die jeweiligen Produkte überschritten wurde
