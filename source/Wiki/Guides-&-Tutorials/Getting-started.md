@@ -16,4 +16,4 @@
 #Erweiterungen (nicht für das "Hauptsystem" relevant):
 # [7 Applikation lokal ausführen (Entwickler PC)](Getting-started/Applikation-lokal-ausführen-(Entwickler-PC).md)
 
-# [8 Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/117/Emulation-des-RFID-Readers-mit-VSPE-und-termission-(Entwickler-PC))
+# [8 Emulation des RFID-Readers mit VSPE und termission (Entwickler PC)](Getting-started/Emulation-des-RFID%2DReaders-mit-VSPE-und-termission-(Entwickler-PC).md)
