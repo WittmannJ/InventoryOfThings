@@ -1,0 +1,1 @@
+This folder contains all reports dealing with security apsects e.g. if the repository is "Using Components with Known Vulnerabilities" [[Read about it on owasp.org](https://owasp.org/www-project-top-ten/OWASP_Top_Ten_2017/Top_10-2017_A9-Using_Components_with_Known_Vulnerabilities)]
