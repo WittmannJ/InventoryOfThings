@@ -5,7 +5,7 @@
 
 # [2 Konfiguration Tastaturlayout (Für richtiges Scanformat notwendig)](Getting-started/Konfiguration-Tastaturlayout-(Raspberry).md):
  
-# [3 Docker Container deployen (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/119/Docker-Container-deployen-(Raspberry))
+# [3 Docker Container deployen (Raspberry)](Getting-started/Docker-Container-deployen-(Raspberry).md)
 
 # [4 Konfiguration des Autostarts der Web-Applikation (Raspberry)](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/128/Konfiguration-des-Autostarts-der-Webapplikation-(Raspberry))
 
