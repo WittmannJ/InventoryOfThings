@@ -8,3 +8,9 @@ Falls der Scanner jedoch aus unerfindlichen Gründen die QR Codes nicht richtig 
 
 Falls es weiterhin zu irgendwelchen Problemen kommt, steht der TEEMI Support mit einer Reaktionszeit innerhalb von 24 Stunden zur Verfügung:
 * support@teemistore.com
+
+## Hinweise für Entwicklung
+
+Wenn man folgenden Befehl in die Konsole der Entwicklertools vom jeweiligen Webbrowser eingibt, dann kann man die Eingabe(input) eines "echten" Scanners simulieren: 
+
+`$(document).scannerDetection('ac7da594-fa8e-4770-9a62-4d08bbeb7304');`
