@@ -1,7 +1,7 @@
 #Erster Ansatz:
 
-Drucken von QR Codes mit Hilfe eines speziellen Etikettendruckers
-Betreiben einer Analyse welche Drucker dafür in Frage kommen würden
+* Drucken von QR Codes mit Hilfe eines speziellen Etikettendruckers
+und Betreiben einer Analyse welche Drucker dafür in Frage kommen würden
 
 Grundsätzlich gibt es zwar Drucker, die für kleine Etikettengrößen mit einer Breite von ca. 1,5 bis 2 cm geeignet wären (aufgrund variabel einstellbarer Breite), jedoch müsste man die Etiketten dann auch in der Breite zuschneiden.
 Andere Drucker haben auch feste Größen in diesem Bereich, jedoch war nicht klar ob diese auch für QR Codes geeignet wären.
