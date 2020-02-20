@@ -3,7 +3,8 @@
 ##Allgemeine Verbesserungen:
 - Stabilere Datenbank-Lösung (z.B. Microsoft SQL Server) - Betrieb der Datenbank entweder in einer Cloud oder auf einem IoT Labor eigenen Server
 - Optimierung der GUI, um die User Experience zu verbessern
-- Stabilerer Aufbau des Terminals und zusätzliche Verschiebung des Terminals in die Nähe der Schränke
+- Robuster Aufbau des Terminals
+- Verschiebung des Terminals in die Nähe der Schränke
 - Optimierung der Datenbank-Backups
 - Einrichtung von Continuous Deployment
 - Smartes Tracking der Produkte mithilfe von RFID-Chips
