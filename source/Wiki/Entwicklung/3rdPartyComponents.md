@@ -15,7 +15,9 @@ Die wichtigsten OpenSource Libraries im Überblick:
 | MatBlazor | Implementation der Google Material Design Richtlinien für Blazor und Bereitstellung von "out-of-the-box" UI-Elementenwie z.B. Pop-ups  | [Link](https://www.matblazor.com/) |
 | Fluxor | Redux-Implementation für Blazor welche das "State-Management" der Applikation zentral steuert/ verwaltet | [Link](https://github.com/mrpmorris/blazor-fluxor) |
 | GridBlazor | Wird verwendet um Transaktionen, Items und Container in einer sortier- und filterbaren Liste/ Tabelle anzuzeigen | [Link](https://github.com/gustavnavar/Grid.Blazor) |
-| WebEssentials.AspNetCore.PWA | Erweitert Applikationen um die Eigenschaften einer "Progressive Web App" und kann dadurch z.B. auf dem Raspberry Pi "installiert" bzw. im Vollbild ausgeführt werden => Aktuell werden nur die minimalsten Funktionen genutzt | [Link](https://github.com/madskristensen/WebEssentials.AspNetCore.ServiceWorker)
+| WebEssentials.AspNetCore.PWA | Erweitert Applikationen um die Eigenschaften einer "Progressive Web App" und kann dadurch z.B. auf dem Raspberry Pi "installiert" bzw. im Vollbild ausgeführt werden => Aktuell werden nur die minimalsten Funktionen genutzt | [Link](https://github.com/madskristensen/WebEssentials.AspNetCore.ServiceWorker) |
+| Entity Framework Core | Fungiert als Schnittstelle zur Datenbank und ermöglicht durch Autogenerierung und -ausführung von SQL Statements die "Code first"-Vorgehensweise d.h. Datebank wird z.B. mittels Angabe von C#-Klassen passend aufgebaut. | [Link](https://docs.microsoft.com/de-de/ef/core/) |
+| System.IO.Ports | Diese Bibliothek wird verwendet um Daten im .Net Core Backend zu empfangen welche mittels serieller Schnittstelle z.B. per Arduino Uno gesendet wurden | [Link](https://docs.microsoft.com/de-de/dotnet/api/system.io.ports.serialport?view=netframework-4.8) |
 
 
 
