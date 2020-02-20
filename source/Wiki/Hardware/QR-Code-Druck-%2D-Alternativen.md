@@ -4,7 +4,7 @@ Drucken von QR Codes mit Hilfe eines speziellen Etikettendruckers
 Betreiben einer Analyse welche Drucker dafür in Frage kommen würden
 
 Grundsätzlich gibt es zwar Drucker, die für kleine Etikettengrößen mit einer Breite von ca. 1,5 bis 2 cm geeignet wären (aufgrund variabel einstellbarer Breite), jedoch müsste man die Etiketten dann auch in der Breite zuschneiden.
-Andere Drucker haben auch feste Größen in diesem Bereich, jedoch war nicht klar ob diese auch für QR Codes geeignet wären
+Andere Drucker haben auch feste Größen in diesem Bereich, jedoch war nicht klar ob diese auch für QR Codes geeignet wären.
 
 Grundsätzlich würde ein extra Etikettendrucker mit guter Qualität und Features wie z. B. Bluetooth und WLAN Anbindung auch viel Geld kosten (100 bis 200 €), daher wurden während des Sprints Alternativen zur Anschaffung eines extra Druckers analysiert
 
