@@ -28,7 +28,7 @@ Falls ein Item nicht groß genug ist, um selbst einen QR Code zu tragen, werden 
 ###Ansatz 1:
 Dabei wird so vorgegangen, dass beide QR Codes auf der Vorderseite des Behälters angebracht werden. Zudem werden die QR Codes jeweils mit "Container" und "Product" beschriftet.
 
-![grafik.png](/.attachments/grafik-814e64e6-3709-4ddc-980a-64c5c1137072.png)
+![grafik.png](/.attachments/grafik-814e64e6-3709-4ddc-980a-64c5c1137072.png =600x)
 
 ###Ansatz 2:
 Dabei wird so vorgegangen, dass der Product QR Code auf der Vorderseite des Behälters 
