@@ -6,10 +6,20 @@ Im folgenden werden die wichtigsten "3rd Party Componenten" d.h. externe Code-Li
 
 Eine ausführlichere Liste findet sich im Ordner "Sicherheitsreports" im Git-Repo [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FSicherheitsreports&version=GBmaster)] in Form von Reports der Tools "Whitesource Bolt" [[Link zu Homepage](https://bolt.whitesourcesoftware.com/)] und "OWASP dependency Check" [[Link zu Homepage](https://owasp.org/www-project-dependency-check/)]
 
-Folgende 3rd Party Components befinden sich in diesem Projekt (_Fokus erstmal auf außergewöhnliche Komponenten - also nicht sowas wie Entity Framework Core_)
+Die wichtigsten OpenSource Libraries im Überblick:
 
 
-1. [jQuery-Scanner-Detection](https://github.com/kabachello/jQuery-Scanner-Detection)
+|Name|Beschreibung|Quelle| 
+|--|--|--| 
+| jQuery.scannerdetection.js | Javascript-Datei welche erkennt ob Tastatur-Eingaben von einem Menschen oder einem QR-Code Scanner kommen |[Link](https://github.com/kabachello/jQuery-Scanner-Detection)  | 
+| MatBlazor | Implementation der Google Material Design Richtlinien für Blazor und Bereitstellung von "out-of-the-box" UI-Elementenwie z.B. Pop-ups  | [Link](https://www.matblazor.com/) |
+| Fluxor | Redux-Implementation für Blazor welche das "State-Management" der Applikation zentral steuert/ verwaltet | [Link](https://github.com/mrpmorris/blazor-fluxor) |
+| GridBlazor | Wird verwendet um Transaktionen, Items und Container in einer sortier- und filterbaren Liste/ Tabelle anzuzeigen | [Link](https://github.com/gustavnavar/Grid.Blazor) |
+
+
+
+
+1. 
 2. [PWA.Essentials](https://github.com/madskristensen/WebEssentials.AspNetCore.ServiceWorker)
 3. [Swagger](https://docs.microsoft.com/de-de/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-2.2&tabs=visual-studio)
 
