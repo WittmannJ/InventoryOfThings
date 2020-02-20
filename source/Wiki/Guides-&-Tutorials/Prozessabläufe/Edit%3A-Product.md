@@ -1,4 +1,4 @@
-Im Bereich **Products** kann über den Button **Edit** das ausgewählte Produkt editiert werden.
+Im Bereich **Products** kann über den Button **Edit** das ausgewählte Produkt editiert werden (nur als Admin möglich).
 
 ![image.png](/.attachments/image-a66d7a96-0e0a-4939-abda-b3837538bbb9.png)
 
