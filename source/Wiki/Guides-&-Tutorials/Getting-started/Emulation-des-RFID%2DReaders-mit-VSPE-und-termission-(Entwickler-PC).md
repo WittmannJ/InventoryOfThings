@@ -5,7 +5,7 @@ Am Terminal wird für den Ausleih- und Rückgabeprozess die ID des RFID-Chips ve
 Diese ID wird über den RFID-Reader "RFID-RC522" durch einen Arduino Uno ausgelesen und über die serielle Konsole an den Raspberry Pi geschickt.
 Im Raspberry läuft nun unsere App welche über einen "BackgroundWorker" auf Eingaben über die serielle Konsole wartet und diese anschließend an das Front-End weiterleitet und letztendlich den Ausleih- bzw. Rückgabeprozess ermöglicht.
 
-**Problem**: Eine Ausleihe- bzw. Rückgabe ist aktuell NUR durch den "Login" mithilfe eines eingelesenen Werts über die serielle Konsole temporär (aktuell 60 Sekunden) möglich. 
+**Problem**: Eine Ausleihe- bzw. Rückgabe ist aktuell NUR durch den "Login" mithilfe eines eingelesenen Werts über die serielle Konsole temporär (aktuell 60 Sekunden) möglich.
 
 **Lösung 1**: Entweder muss nun ein Entwickler welcher lokal (z.B. auf dem Laptop) an neuen Funktionalitäten arbeiten will ebenfalls einen Arduino Uno mit dem oben erwähnten RFID-Reader an seinen Computer anstecken oder ...
 
@@ -23,7 +23,7 @@ Mit "VSPE" wird zunächst ein virtueller COM-Port simuliert und über "termissio
 ## Einstellungsmöglichkeiten auf Seiten der App
 
 Bei der Kommunikation zwischen dem RFID-Reader in physischer (hier; Arduino Uno) oder virtueller Form (hier; VSPE + termission) ist es von großer Bedeutung den Inhalt der Dateien "appsettings.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.json&version=GBdevelopment&_a=contents)] und "appsettings.Development.json" [[Link](https://dev.azure.com/master-if/_git/Studienprojekt%20Master%20WIF?path=%2Fsource%2FCode%2FInventoryOfThings%2FInventoryOfThings%2Fappsettings.Development.json&version=GBdevelopment&_a=contents)] im Projekt "InventoryOfThings" zu werfen.
-  
+
 Hier ein Beispiel wie die "appsettings.Development.json" - Datei des "development"-Branch am 18.02.2020 ausgesehen hat:
 
 ```json
@@ -80,7 +80,7 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 
 ![image.png](/.attachments/image-724f4714-2d66-437a-924a-0eed22f4d190.png =500x)
 
-5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden. 
+5. Nun sind die erforderlichen Einstellungen in VSPE abgeschlossen. Jetzt kann der simulierte COM-Port verwendet werden um mit termission Nachrichten über diesen zu versenden.
 
 **Nun kann die .NET Core App gestartet werden!**
 
@@ -112,7 +112,7 @@ _Diese Datei enthält u.a. die verfügbaren Kommunikations-Einstellungen für di
 7. Fertig! Weitere Punkte gibt es zur Simulation des RFID-Scanners gibt es nicht zu beachten.
 
 
-# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](../Getting-started.md)
 
 
 

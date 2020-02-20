@@ -29,10 +29,10 @@ sudo docker run --restart=always -p 8080:80 -v "$PWD/database:/app/database" -i 
 ## Auslieferung einer aktualisierten Version der App _(neuer Container mit neuem Image)_
 
 1. Mit folgendem Befehl die ID des aktuellen und zu ersetzenden Docker-Containers herausfinden:
-```bash 
+```bash
 sudo docker ps
-``` 
-   
+```
+
 -> Die ersten vier Stellen der ID merken z.B. "808f"
 
 2. aktuell laufenden Container stoppen mit:
@@ -57,4 +57,4 @@ sudo docker rm 808f
 4. Nun einfach die gleichen Schritte durchführen wie im obigen Abschnitt **"Initiale Auslieferung auf einen Raspberry pi"** beschrieben
 
 
-# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](../Getting-started.md)

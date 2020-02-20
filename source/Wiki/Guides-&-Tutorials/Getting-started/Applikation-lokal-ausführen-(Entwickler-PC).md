@@ -1,6 +1,6 @@
 # 7 Applikation lokal ausführen (Entwickler PC)
 
-Dieses Dokument soll dem Entwickler dabei helfen:  
+Dieses Dokument soll dem Entwickler dabei helfen:
 1. alle notwendigen Abhängigkeiten und Tools auf seinem Computer zu installieren *(technische Voraussetzungen)*
 2. den Quellcode herunterzuladen
 3. den Quellcode lokal auszuführen
@@ -13,14 +13,14 @@ folgende minimale Abhängigkeiten müssen installiert sein:
 * .Net Core 3.1.101 (64-bit) [[Download](https://dotnet.microsoft.com/download/dotnet-core/thank-you/sdk-3.1.101-windows-x64-installer)]
 * Visual Studio Community (64-bit) [[Download](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)] mit dem "Workload" "ASP.NET und Webentwicklung" *(siehe Grafik)* installieren
 
-![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png =500x) 
+![image.png](/.attachments/image-2b62dbe1-6df6-4c11-a171-744611c4ddc4.png =500x)
 
 Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur Simulation des "RFID-card readers" benötigt:
 1. VSPE (32bit) [[Download](http://www.eterlogic.com/downloads/SetupVSPE_32.zip)]
 2. termission [[Download](https://github.com/junian/termission/releases/download/v0.1.7/Termission-v0.1.7.msi)]
 
 
-  
+
 *Der genaue Umgang mit diesen Programmen wird an späterer Stelle beschrieben*
 
 ## Quellcode herunterladen
@@ -37,7 +37,7 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 ![image.png](/.attachments/image-26a36686-3f36-4b72-a078-1ace9be936f9.png =300x)
 
 4. *Es sollte nun automatisch ein neues Tab mit einem Pop-up aufgehen (siehe Grafik)"*
-  
+
 ![image.png](/.attachments/image-0f5a8f68-31b4-4129-a038-2242875f460f.png =500x)
 
 5. Auf "Microsoft [...] Selector öffnen" klicken
@@ -52,7 +52,7 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 11. Nachdem der Klon-Prozess fertig ist findet sich alle Dateien im "Projektmappen-Explorer". Um nun das ".NET Core Projekt" zu laden die Datei "InventoryOfThings.sln" (im Pfad StudienprojektMasterWif/source/Code/InventoryOfThings) doppelklicken (siehe Grafik)
 
 ![image.png](/.attachments/image-ff252619-a081-4c04-8cb3-7f98a1f5ecfb.png =500x)
-  
+
 *Anmerkung: In diesem Fall heißt der Root-Ordner "DigitalInventory" sollte jedoch bei Ihnen "StudienprojektMasterWIF" heißen*
 
 12. Nun sollte sich im Projektmappen-Explorer die Teilprojekte der Applikation laden und folgendermaßen aussehen:
@@ -71,5 +71,5 @@ Für ein umfangreiches Testen wird darüber hinaus noch folgende Programme zur S
 
 ![image.png](/.attachments/image-ad0d4f4c-8208-403e-a2e0-e30260ed5675.png =500x)
 
-# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](../Getting-started.md)
 

@@ -12,4 +12,4 @@ Der Code für den Arduino Uno kann mithilfe der Arduino IDE auf das board geflas
 
 ![WhatsApp Image 2020-02-19 at 12.45.44.jpeg](/.attachments/WhatsApp%20Image%202020-02-19%20at%2012.45.44-711b39b5-e0cd-4c97-b2f1-4b085104e169.jpeg =500x)
 
-# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](../Getting-started.md)

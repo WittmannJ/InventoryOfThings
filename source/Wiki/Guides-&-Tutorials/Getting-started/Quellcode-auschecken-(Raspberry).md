@@ -15,4 +15,4 @@ git clone <span style="color:#01FF01">https://<span style="color:red">username</
 
 ![screenshot_1683.png](/.attachments/screenshot_1683-8e1e02a8-ecc1-42f9-a508-1a12b65a3834.png =800x)
 
-# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
+# [<<< Zurück zu Getting Started](../Getting-started.md)
