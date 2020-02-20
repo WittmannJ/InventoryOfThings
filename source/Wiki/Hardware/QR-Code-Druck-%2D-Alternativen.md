@@ -10,14 +10,13 @@ Grundsätzlich würde ein extra Etikettendrucker mit guter Qualität und Feature
 
 #Alternative 1:
 
-Erstellen von QR Codes und Vergabe des Druckauftrags an dafür spezialisierte Unternehmen
-Problem: Kostentechnisch nicht sinnvoll (Kosten würden bei einer großen Menge an QR Codes schon bis zu 500 € betragen)
+* Erstellen von QR Codes und Vergabe des Druckauftrags an dafür spezialisierte Unternehmen
+* Problem: Kostentechnisch nicht sinnvoll (Kosten würden bei einer großen Menge an QR Codes schon bis zu 500 € betragen)
 
 #Alternative 2:
 
-Drucken der QR Codes mit einem gewöhnlichem Laserdrucker auf dafür geeigneten, sich auf einer Größe von DIN A4 befindenden Etiketten
-Für die Erstellung des zu verwendenden Dokuments werden Features von Word verwendet, wodurch mit einer einfachen Vorlage und der Verwendung von Excel die einzelnen QR Codes in ein Word Dokument eingefügt und anschließend gedruckt werden können
-Dieses Vorgehen muss jedoch noch getestet werden
+* Drucken der QR Codes mit einem gewöhnlichem Laserdrucker auf dafür geeigneten, sich auf einer Größe von DIN A4 befindenden Etiketten
+* Für die Erstellung des zu verwendenden Dokuments werden Features von Word verwendet, wodurch mit einer einfachen Vorlage und der Verwendung von Excel die einzelnen QR Codes in ein Word Dokument eingefügt und anschließend gedruckt werden können. Dieses Vorgehen muss jedoch noch getestet werden
 
 #Fazit:
 
