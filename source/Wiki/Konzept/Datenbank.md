@@ -20,7 +20,7 @@ Die Entscheidung ist im Rahmen des Projekts auf die SQLite Datenbank gefallen. D
 ## Zugriff auf die Datenbestände (CRUD)
 Für die Implementierung der notwendigen CRUD-Operationen, sowie für die Verwaltung des Datenbank-Kontexts mit Entity Framework Core wurde das Repository- und Unit-Of-Work-Pattern verwendet.
 
-Genauere Erklärung bezüglich der Bestandteile und Funktionsweisen können folgender Microsoft Dokumentation entnommen werden: https://docs.microsoft.com/de-de/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-implemenation-entity-framework-core , abgerufen am 18.02.2020.
+Eine genauere Erklärung bezüglich der Bestandteile und Funktionsweisen kann folgender Microsoft Dokumentation entnommen werden: https://docs.microsoft.com/de-de/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-implemenation-entity-framework-core , abgerufen am 18.02.2020.
 
 
 ## Ausblick
