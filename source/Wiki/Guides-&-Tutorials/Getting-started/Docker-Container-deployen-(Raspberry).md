@@ -53,15 +53,5 @@ sudo docker rm 808f
 
 4. Nun einfach die gleichen Schritte durchführen wie im obigen Abschnitt **"Initiale Auslieferung auf einen Raspberry pi"** beschrieben
 
-<br>
-<br>
 
-## Autostart des UIs in Chromium im Kiosk-Mode
-
-**Ziel:** beim Neustart des Raspberries wird nach 20 Sekunden Chromium mit der URL der Applikation im Vollbild d.h. Kiosk-Mode gestartet
-
-<div style="font-size: 200px; color: red">Fehlt...</div>
-
-## Automatisches Datenbank-Backup einrichten
-
-Siehe folgenden Guide [[Link](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/79/Datenbank-Backup)]
+# [<<< Zurück zu Getting Started](https://dev.azure.com/master-if/Studienprojekt%20Master%20WIF/_wiki/wikis/Wiki%20von%20Digital%20Inventory/136/Getting-started)
