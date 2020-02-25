@@ -20,7 +20,7 @@ sudo docker build -t inventoryofthings .
 4. Navigiere zum Ordner "/home/pi/InventoryOfthings (hier sollte ein Ordner namens "database" enthalten sein)
 5. folgenden Befehl ausführen:
 ```bash
-sudo docker run --restart=always -p 8080:80 -v "$PWD/database:/app/database" -i --device=/dev/ttyUSB0 inventoryofthings
+sudo docker run --restart=always -d -p 8080:80 -v "$PWD/database:/app/database" -i --device=/dev/ttyACM0 inventoryofthings
 ```
 6. Nun kann durch starten eines Internet-Browsers die Applikation unter der Adresse "http://localhost:8080" erreicht werden. Der in 5. erstellte Docker-Container wird nun ebenfalls jedesmal starten wenn der Raspberry Pi bootet
 
